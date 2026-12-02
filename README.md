@@ -6,11 +6,11 @@ Public reports and monthly AI & cybersecurity reviews from Common DevOps.
 
 Permanent report URLs under `/reports/YYYY-MM/` are the authoritative published editions.
 
-### November 2026 · Faster AI Meets Fragile Infrastructure
+### November 2026 · A fake security update ran on about 2,950 servers
 
-[Read the report](https://www.aaronschneider.org/common-devops-reports/reports/2026-11/) · [PDF edition](reports/2026-11/common-devops-november-2026.pdf) · [Markdown source](reports/2026-11/newsletter.md)
+[Read the three-story web edition](https://www.aaronschneider.org/common-devops-reports/reports/2026-11/) · [Original ten-story PDF](reports/2026-11/common-devops-november-2026.pdf) · [Original Markdown](reports/2026-11/newsletter.md)
 
-Reporting period November 1 to 30, 2026. To rebuild the web and PDF editions after editing the source, run `python3 scripts/build_november_report.py` with ReportLab installed.
+Reporting period November 1 to 30, 2026. The revised web edition is maintained in `reports/2026-11/index.html` and `style.css`, with artwork in `assets/`. The original Markdown and PDF are retained as an archive. The original November builder regenerates the ten-story edition, so use a separate checkout to rebuild those files.
 
 ### October 2026 — Cybersecurity Must Keep Pace with AI
 
@@ -45,6 +45,8 @@ reports/
     common-devops-october-2026.pdf
   2026-11/
     index.html
+    style.css
+    assets/
     newsletter.md
     common-devops-november-2026.pdf
 ```
