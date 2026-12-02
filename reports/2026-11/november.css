@@ -22,9 +22,8 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .cover { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); background: var(--ink); color: var(--paper); }
 .cover-text { padding: clamp(25px, 4vw, 55px); align-self: center; }
 .eyebrow { font: 700 12px/1.45 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .04em; }
-.cover .eyebrow { color: var(--paper); }
 .jump { color: var(--accent); }
-h1 { margin-top: 21px; font-size: clamp(38px, 5.8vw, 80px); line-height: .98; letter-spacing: -.06em; text-wrap: balance; }
+h1 { font-size: clamp(38px, 5.8vw, 80px); line-height: .98; letter-spacing: -.06em; text-wrap: balance; }
 .deck { margin-top: 16px; max-width: 40ch; font-size: clamp(16px, 1.8vw, 20px); }
 .jump { display: inline-flex; align-items: center; gap: .5em; min-height: 44px; margin-top: 16px; font-weight: 700; }
 .cover-art { position: relative; min-width: 0; min-height: 490px; overflow: hidden; }
@@ -33,9 +32,10 @@ h1 { margin-top: 21px; font-size: clamp(38px, 5.8vw, 80px); line-height: .98; le
 .issue-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700; }
 .stories { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 28px; }
 .story { border-top: 3px solid var(--ink); padding-top: 16px; scroll-margin-top: 18px; }
-.lead { background: var(--tint); padding: clamp(20px, 4vw, 40px); }
+.story-panel { background: var(--tint); padding: clamp(20px, 4vw, 40px); }
 .story h2 { font-size: clamp(26px, 4vw, 44px); line-height: 1; letter-spacing: -.055em; margin: 9px 0 12px; text-wrap: balance; }
 .story > p:not(.eyebrow) { max-width: 66ch; }
+.story-date { display: block; margin-bottom: 12px; color: #4b5563; font-size: 13px; }
 .source { font-weight: 700; margin-top: 12px; font-size: 14px; }
 .patch li:nth-child(2) { background: var(--ink); color: var(--paper); }
 .footer { border-top: 1px solid var(--rule); font-size: 14px; }
@@ -44,7 +44,7 @@ h1 { margin-top: 21px; font-size: clamp(38px, 5.8vw, 80px); line-height: .98; le
   .cover { grid-template-columns: minmax(0, 1fr); }
   .cover { padding-bottom: 14px; }
   .cover-text { padding: 19px; }
-  h1 { font-size: clamp(35px, 10vw, 58px); margin-top: 12px; }
+  h1 { font-size: clamp(35px, 10vw, 58px); }
   .deck { margin-top: 12px; }
   .jump { margin-top: 6px; }
   .cover-art { min-height: 0; aspect-ratio: 2 / 1; }
@@ -56,8 +56,7 @@ h1 { margin-top: 21px; font-size: clamp(38px, 5.8vw, 80px); line-height: .98; le
   .bar, .skip, .cover-art, .issue-nav, .jump, .footer { display: none; }
   .shell { width: 100%; }
   .cover { display: block; color: var(--ink); background: white; }
-  .cover .eyebrow { color: var(--ink); }
-  .cover-text, .lead { padding: 0; }
+  .cover-text, .story-panel { padding: 0; }
   h1 { font-size: 30pt; }
   .stories { display: block; }
   .story { margin-block: 15px; break-inside: avoid; }
