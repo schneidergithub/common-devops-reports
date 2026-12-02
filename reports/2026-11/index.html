@@ -46,8 +46,8 @@
 <div class="stories">
 <section class="story lead" id="story-5" tabindex="-1" aria-labelledby="lead">
   <p class="eyebrow">Security · November 2 incident</p>
-  <h2 id="lead">Cleaning up meant replacing exposed credentials</h2>
-  <p>A clean update removed the malicious files. Affected operators still needed to replace exposed passwords and keys.</p>
+  <h2 id="lead">Credentials had to be replaced</h2>
+  <p>The fake cPGuard update ran with administrator privileges and exposed credentials, including SSH keys and database passwords. A clean update removed the malicious files. Operators still had to revoke and replace any exposed credentials because attackers could keep using copies.</p>
   <p class="source"><a href="https://opsshield.com/notice/security-incident-disclosure-servermanage.html">OPSSHIELD disclosure</a></p>
 </section>
 <section class="story" id="story-2" tabindex="-1" aria-labelledby="outage">
@@ -58,19 +58,19 @@
   <figure class="outage-art">
     <img src="assets/outage-global-color-icons.jpg" width="1200" height="800" loading="lazy" alt="Illustrated world map showing the disruption spreading from North America to other regions, above symbols for email, meetings, and documents.">
     <figcaption class="outage-caption">
-      <p class="outage-spread"><strong>About 2 hours to global impact</strong><span>From widespread North American failures to impact in every region.</span></p>
+      <p class="outage-spread"><strong>Global in about 2 hours</strong><span>From North American failures to worldwide impact.</span></p>
     </figcaption>
   </figure>
-  <figure class="outage-impact">
-    <img src="assets/outage-impact-minimal.png" width="1000" height="570" loading="lazy" alt="Active customer disruption lasted 23 hours 50 minutes. More than 80% of North American gateway servers were unresponsive at peak.">
-  </figure>
-  <p class="source"><a href="https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf">Microsoft incident report, hosted copy</a></p>
+  <dl class="outage-impact" aria-label="Outage impact">
+    <div><dt>Customer disruption</dt><dd>23 hr 50 min</dd></div>
+    <div><dt>North American gateways down at peak</dt><dd>More than 80%</dd></div>
+  </dl>
+  <p class="source"><a href="https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf">Microsoft incident report</a></p>
 </section>
 <section class="story announcement" id="terminal-bench-science" tabindex="-1" aria-labelledby="announcement-title">
   <p class="eyebrow">From Common DevOps</p>
-  <div class="terminal-art" aria-hidden="true"><span>&gt;_</span><span>MERGED <b>✓</b></span></div>
   <figure class="announcement-art">
-    <img src="assets/terminal-tiny-android.jpg" width="1200" height="800" loading="lazy" alt="A woman and a mustached android inspect a miniature android typing as its tiny computer catches fire.">
+    <img src="assets/terminal-bench-science-reviewers.jpg" width="1536" height="1024" loading="lazy" alt="Five smiling men with green checks and two frowning androids with red Xs gather around a TV labeled Terminal Bench Science Approval! On screen, a woman and a bronze android watch a tiny blue robot type at a burning computer.">
   </figure>
   <h2 id="announcement-title">Our work is in Terminal-Bench-Science</h2>
   <p>Our contribution on executive function in major depressive disorder was accepted into Terminal-Bench-Science, a benchmark for AI agents tackling scientific research tasks.</p>
