@@ -86,6 +86,7 @@ main a, .footer a { color: var(--link); }
 
 .announcement-art { max-width: 765px; margin: 12px 0 16px; }
 .announcement-art img { display: block; width: 100%; height: auto; }
+.announcement-video { display: block; width: 100%; max-width: 765px; aspect-ratio: 16 / 9; margin-top: 16px; border: 0; background: var(--ink); }
 @media (min-width: 701px) {
   .cover-art img { object-position: center 50%; }
 }
@@ -122,3 +123,5 @@ main a, .footer a { color: var(--link); }
 }
 .outage-impact div:nth-child(2) dd { color: #f8a999; }
 @media print { .outage-impact, .outage-impact dd, .outage-impact div:nth-child(2) dd { background: white; color: var(--ink); } }
+
+@media print { .announcement-video { display: none; } }
