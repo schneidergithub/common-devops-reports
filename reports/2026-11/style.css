@@ -31,9 +31,9 @@ h1 { margin-top: 21px; font-size: clamp(38px, 5.8vw, 80px); line-height: .98; le
 .cover-art img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
 .issue-nav { display: flex; flex-wrap: wrap; gap: 0 20px; border-bottom: 1px solid var(--rule); }
 .issue-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700; }
-.stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; margin-top: 28px; }
+.stories { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 28px; }
 .story { border-top: 3px solid var(--ink); padding-top: 16px; scroll-margin-top: 18px; }
-.lead { grid-column: 1 / -1; background: var(--tint); padding: clamp(20px, 4vw, 40px); }
+.lead { background: var(--tint); padding: clamp(20px, 4vw, 40px); }
 .story h2 { font-size: clamp(26px, 4vw, 44px); line-height: 1; letter-spacing: -.055em; margin: 9px 0 12px; text-wrap: balance; }
 .story > p:not(.eyebrow) { max-width: 66ch; }
 .source { font-weight: 700; margin-top: 12px; font-size: 14px; }
@@ -41,7 +41,7 @@ h1 { margin-top: 21px; font-size: clamp(38px, 5.8vw, 80px); line-height: .98; le
 .footer { border-top: 1px solid var(--rule); font-size: 14px; }
 @media (max-width: 700px) {
   .shell { width: calc(100% - 28px); }
-  .cover, .stories { grid-template-columns: minmax(0, 1fr); }
+  .cover { grid-template-columns: minmax(0, 1fr); }
   .cover { padding-bottom: 14px; }
   .cover-text { padding: 19px; }
   h1 { font-size: clamp(35px, 10vw, 58px); margin-top: 12px; }
@@ -79,40 +79,16 @@ main a, .footer a { color: var(--link); }
   border-top-color: var(--link);
   background: var(--tint);
 }
-.terminal-art {
-  margin-top: 15px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: end;
-  gap: 10px;
-  padding: 12px 16px;
-  background: var(--ink);
-  color: var(--accent);
-  font: 700 14px/1.25 ui-monospace, monospace;
-  letter-spacing: .06em;
-}
-.terminal-art span:first-child { font-size: clamp(32px, 6vw, 60px); line-height: 1; }
-.terminal-art b { color: var(--paper); }
 @media print {
-  .outage-art, .terminal-art { display: none; }
+  .outage-art, .announcement-art { display: none; }
   .announcement { background: white; padding: 0; }
 }
 
-/* Use the wider portrait framing for the announcement. */
-.announcement-art { overflow: hidden; margin-bottom: 16px; background: var(--ink); }
-.announcement-art img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 510px;
-  object-fit: contain;
-}
-.announcement .terminal-art { margin: 0; }
+.announcement-art { max-width: 765px; margin: 12px 0 16px; }
+.announcement-art img { display: block; width: 100%; height: auto; }
 @media (min-width: 701px) {
   .cover-art img { object-position: center 50%; }
 }
-@media print { .announcement-art { display: none; } }
 @media (max-width: 700px) {
   .cover-art { aspect-ratio: 4 / 3; }
 }
@@ -125,6 +101,24 @@ main a, .footer a { color: var(--link); }
 .outage-spread strong, .outage-spread span { display: block; }
 .outage-spread span { font-size: 13px; line-height: 1.4; }
 
-.outage-impact { margin-top: 10px; background: var(--ink); }
-.outage-impact img { display: block; width: 100%; height: auto; }
-@media print { .outage-impact { display: none; } }
+.outage-art, .outage-impact { max-width: 440px; }
+.outage-impact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 8px 0 0;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.outage-impact div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; }
+.outage-impact dt { font-size: 12px; line-height: 1.25; }
+.outage-impact dd {
+  margin: 0;
+  font-size: clamp(16px, 2.3vw, 20px);
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--accent);
+}
+.outage-impact div:nth-child(2) dd { color: #f8a999; }
+@media print { .outage-impact, .outage-impact dd, .outage-impact div:nth-child(2) dd { background: white; color: var(--ink); } }
