@@ -16,16 +16,16 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A package with a blue checkmark spills silver keys beside the fake security update headline.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="november.css?v=2">
+<link rel="stylesheet" href="november.css?v=3">
 </head>
 <body id="top">
 <a class="skip" href="#story-5">Skip to the lead story</a>
 <div class="opening"><header class="bar"><div class="shell bar-inner">
   <strong class="wordmark">Common <span>DevOps</span></strong>
+  <time class="eyebrow" datetime="2026-11">November 2026</time>
 </div></header>
 <header class="cover shell">
   <div class="cover-text">
-    <p class="eyebrow">November 2026 · Monthly review</p>
     <h1>A fake security update ran on about 2,950 servers</h1>
     <p class="deck">The fake cPGuard update collected credentials with administrator access.</p>
     <a class="jump" href="#story-5">Read what happened <span aria-hidden="true">↓</span></a>
@@ -44,15 +44,15 @@
   <a href="#terminal-bench-science">Terminal-Bench-Science</a>
 </nav>
 <div class="stories">
-<section class="story lead" id="story-5" tabindex="-1" aria-labelledby="lead">
-  <p class="eyebrow">Security · November 2 incident</p>
-  <h2 id="lead">Credentials had to be replaced</h2>
+<section class="story story-panel" id="story-5" tabindex="-1" aria-labelledby="lead">
+  <h2 id="lead">Fake update for OPSSHIELD’s cPGuard exposed server credentials</h2>
+  <time class="story-date" datetime="2026-11-02">November 2, 2026</time>
   <p>The fake cPGuard update ran with administrator privileges and exposed credentials, including SSH keys and database passwords. A clean update removed the malicious files. Operators still had to revoke and replace any exposed credentials because attackers could keep using copies.</p>
   <p class="source"><a href="https://opsshield.com/notice/security-incident-disclosure-servermanage.html">OPSSHIELD disclosure</a></p>
 </section>
-<section class="story" id="story-2" tabindex="-1" aria-labelledby="outage">
-  <p class="eyebrow">Infrastructure · November 12 to 14</p>
+<section class="story story-panel" id="story-2" tabindex="-1" aria-labelledby="outage">
   <h2 id="outage">How a gateway failure spread across Microsoft 365</h2>
+  <div class="story-date"><time datetime="2026-11-12">November 12</time> to <time datetime="2026-11-14">14, 2026</time></div>
   <p>Nearly 14% of gateway capacity was offline for planned maintenance when rerouted Teams traffic met peak North American demand. Under that load, a dormant Windows bug made Exchange Online gateways unresponsive. Automatic traffic shifts then spread the disruption to other regions.</p>
   <p>Outlook users lost mailbox access or saw delays. Features in Teams, SharePoint, and OneDrive that rely on Exchange Online were also affected. Microsoft patched and restarted the gateways. Active disruption ended just under 24 hours after it began. Microsoft declared the incident resolved on November 14 and said all queued email was delivered.</p>
   <figure class="outage-art">
