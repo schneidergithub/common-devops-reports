@@ -6,6 +6,12 @@ Public reports and monthly AI & cybersecurity reviews from Common DevOps.
 
 Permanent report URLs under `/reports/YYYY-MM/` are the authoritative published editions.
 
+### November 2026 · Faster AI Meets Fragile Infrastructure
+
+[Read the report](https://www.aaronschneider.org/common-devops-reports/reports/2026-11/) · [PDF edition](reports/2026-11/common-devops-november-2026.pdf) · [Markdown source](reports/2026-11/newsletter.md)
+
+Reporting period November 1 to 30, 2026. To rebuild the web and PDF editions after editing the source, run `python3 scripts/build_november_report.py` with ReportLab installed.
+
 ### October 2026 — Cybersecurity Must Keep Pace with AI
 
 **Canonical publication:**
@@ -37,6 +43,10 @@ reports/
     index.html
     newsletter.md
     common-devops-october-2026.pdf
+  2026-11/
+    index.html
+    newsletter.md
+    common-devops-november-2026.pdf
 ```
 
 Each monthly issue receives a permanent `reports/YYYY-MM/` URL. The repository root is an archive/index rather than a duplicate copy of the latest report.
