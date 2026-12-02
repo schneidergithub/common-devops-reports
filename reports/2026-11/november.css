@@ -17,14 +17,15 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .skip:focus { transform: translateY(0); }
 .opening, .bar { background: var(--ink); color: var(--paper); }
 .bar-inner, .footer { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-.wordmark { font-size: clamp(18px, 3vw, 27px); letter-spacing: -.055em; }
-.wordmark span { color: inherit; }
+.wordmark { font: 700 clamp(25px, 3.4vw, 39px)/1 "Barlow Condensed", Arial, sans-serif; letter-spacing: .025em; }
+.wordmark span { color: var(--accent); }
 .cover { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); background: var(--ink); color: var(--paper); }
 .cover-text { padding: clamp(25px, 4vw, 55px); align-self: center; }
 .eyebrow { font: 700 12px/1.45 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .04em; }
 .jump { color: var(--accent); }
-h1 { font-size: clamp(38px, 5.8vw, 80px); line-height: .98; letter-spacing: -.06em; text-wrap: balance; }
-.deck { margin-top: 16px; max-width: 40ch; font-size: clamp(16px, 1.8vw, 20px); }
+h1 { font: 700 clamp(38px, 5.8vw, 80px)/.98 "Barlow Condensed", Arial, sans-serif; letter-spacing: -.02em; text-wrap: balance; }
+h1 span { color: var(--accent); white-space: nowrap; }
+.deck { font-family: Inter, Arial, sans-serif; margin-top: 16px; max-width: 40ch; font-size: clamp(16px, 1.8vw, 20px); }
 .jump { display: inline-flex; align-items: center; gap: .5em; min-height: 44px; margin-top: 16px; font-weight: 700; }
 .cover-art { position: relative; min-width: 0; min-height: 490px; overflow: hidden; }
 .cover-art img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
@@ -55,6 +56,7 @@ h1 { font-size: clamp(38px, 5.8vw, 80px); line-height: .98; letter-spacing: -.06
   .cover { display: block; color: var(--ink); background: white; }
   .cover-text, .story-panel { padding: 0; }
   h1 { font-size: 30pt; }
+  h1 span { color: inherit; }
   .stories { display: block; }
   .story { margin-block: 15px; break-inside: avoid; }
 }
