@@ -63,7 +63,7 @@
   .timeline-clock { display: block; margin: 0; }
   .timeline-body > strong { font-size: 10pt; }
   .timeline-body p { font-size: 9.5pt; margin-top: 1mm; }
-  .model-releases { margin-top: 5mm; padding: 5mm 0; border-top: .75pt solid var(--lab); }
+  .model-releases { margin-top: 5mm; padding: 5mm 0; border-top: .75pt solid var(--lab); break-inside: avoid; }
   .model-releases h2 { font-size: 17pt; break-after: avoid; }
   .reference-roundup { font-size: 9pt; margin-top: 2mm; }
   .release-list { display: block; margin-top: 4mm; }
@@ -84,7 +84,7 @@
   .story-film { display: block; margin-top: 3mm; max-width: none; break-inside: avoid; }
   .story-film iframe { display: none !important; }
   .story-film figcaption { display: block; }
-  .story-links { margin-top: 3mm; gap: 2mm 6mm; font-size: 9pt; break-inside: avoid; }
+  .story-links { margin-top: 3mm; gap: 2mm 6mm; font-size: 9pt; break-before: avoid; break-inside: avoid; }
   .story-links a { min-height: 0; }
   .issue-takeaways { break-inside: avoid; }
   .issue-takeaways h2, .reporting-notes h2, .issue-briefs h2 { font-size: 15pt; margin-bottom: 3mm; break-after: avoid; }
