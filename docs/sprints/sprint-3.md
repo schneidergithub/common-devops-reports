@@ -29,3 +29,5 @@ The exporter uses an isolated browser, local assets, and system-font fallbacks. 
 ## Review, release, and retrospective
 
 Independent editorial review accepted the figure relationships, metric definitions, direct cost sentence, and requested removals. Export artifact inspection and final candidate checks remain.
+
+The first export matched all 69 checked content items and retained public HTTPS links. Visual review found a crowded label in the printed Microsoft figure; the print column gap was increased before the final export. The initial draft CI correctly flagged the PDF/share references until the reviewed artifacts are committed.

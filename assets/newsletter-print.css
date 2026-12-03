@@ -36,7 +36,7 @@
   figcaption { font-size: 9pt; line-height: 1.4; color: #3c4654; max-width: none; margin-top: 2mm; }
   .process-figure { margin-top: 4mm; padding: 4mm; border: 1pt solid #b7bec9; background: #fff; break-inside: avoid; }
   .figure-title { font-size: 11pt; margin-bottom: 3mm; }
-  .process-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm 5mm; }
+  .process-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm 10mm; }
   .process-steps li { padding-left: 6mm; }
   .process-steps strong { font-size: 10pt; line-height: 1.3; }
   .process-steps span, .process-steps li::before { font-size: 9pt; line-height: 1.4; }
