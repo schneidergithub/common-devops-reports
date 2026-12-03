@@ -326,5 +326,37 @@
     "basis": "Recorded pilot task spans and the observed need for a visual correction cycle; not a measured end-to-end monthly production duration.",
     "calibration": "Record assembly, automation, review, corrections and waiting separately in the next three real issues, then revise the allowance from the observed median and range."
   },
-  "open_blocking_defects": []
+  "open_blocking_defects": [],
+  "release": {
+    "pull_request": 28,
+    "merge_commit": "1889aa149b9bca483b968b0534a15fbf75319bd2",
+    "final_quality_run": 47221688342,
+    "main_quality_run": 47221929618,
+    "pages_run": 47221927242,
+    "all_runs_succeeded": true,
+    "live_verified_at_utc": "2026-12-03T22:55:15.467425+00:00",
+    "live_url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/",
+    "live_observations": {
+      "stylesheet_version": 4,
+      "loaded_images": 3,
+      "model_entries": 5,
+      "final_feature_links": [
+        2,
+        2,
+        2
+      ],
+      "category_accents": [
+        "#84352c",
+        "#265b55",
+        "#254eb1"
+      ],
+      "disabled_public_blocks": 0
+    },
+    "live_pdf": {
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/common-devops-november-2026-current.pdf",
+      "bytes": 1014751,
+      "sha256": "311134ee263cb231c509d7f0655398232d69e84afbbabf3064e0ac3e2df72d3a",
+      "matches_reviewed_artifact": true
+    }
+  }
 }

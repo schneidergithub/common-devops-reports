@@ -1,6 +1,6 @@
 # Newsletter Sprint 7
 
-Date: December 3, 2026. Status: accepted for release; deployment verification pending.
+Date: December 3, 2026. Status: released.
 
 ## Planning
 
@@ -26,7 +26,9 @@ Independent AI-assisted QA accepted the corrected proof after inspecting all fiv
 
 The [pilot review](../qa/production-pilot-2026-12-03.md) and [measurement record](../qa/production-pilot-2026-12-03.json) retain the prioritized defect disposition and actual timings. Initial fixture authoring took 248 seconds of observed task span; standards/comparison/brief authoring took 587 seconds; visual reviews took 131 and 43 seconds. The corrected automated rehearsal took 5.236 seconds. These scopes are recorded separately. The provisional monthly allowance is 30–60 minutes for AI-assisted assembly and QA after verified copy and approved art are ready, including one bounded correction pass.
 
-Final quality, merge, Pages deployment and live verification remain the release steps. NQ08, NQ09 and NQ12 have passed implementation and visual acceptance.
+Final [quality run 47221688342](https://github.com/schneidergithub/common-devops-reports/actions/runs/47221688342) passed, and PR #28 merged as `1889aa1`. Main [quality run 47221929618](https://github.com/schneidergithub/common-devops-reports/actions/runs/47221929618) and [Pages deployment 47221927242](https://github.com/schneidergithub/common-devops-reports/actions/runs/47221927242) passed. Live browser inspection verified stylesheet version 4, the cover and both body illustrations loaded, all three category accents, five model entries, exactly two final links per feature, and no disabled public closing sections. The PDF downloaded from the live site's navigation matches the accepted artifact byte-for-byte: 1,014,751 bytes, SHA-256 `311134ee263cb231c509d7f0655398232d69e84afbbabf3064e0ac3e2df72d3a`.
+
+NQ08, NQ09 and NQ12 are complete. All twelve items in the approved design-quality backlog have passed their delivery and release criteria.
 
 ## Retrospective and handover
 

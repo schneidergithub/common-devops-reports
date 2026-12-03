@@ -2,7 +2,7 @@
 
 Approved December 3, 2026. This continues the completed four-sprint roadmap with three AI-assisted delivery increments. The stakeholder authorized implementation, review, and release of Sprints 5 through 7.
 
-The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b3367) contains the original review, detailed acceptance criteria, and planning estimates. This repository record maps delivery to source and release evidence.
+The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b3367) contains the original review, detailed acceptance criteria, and planning estimates. This repository record maps delivery to source and release evidence. All twelve items are complete through PRs #26, #27 and #28; the three sprint records contain review, retrospective and live release evidence.
 
 ## Delivery board
 
@@ -17,9 +17,9 @@ The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b33
 | NQ06 | Reusable timeline | 6 | Designer, frontend, subject SME | Done · PR #27 |
 | NQ07 | Sequence, decision, and feedback workflows | 6 | Designer, technical SME, frontend | Done · PR #27 |
 | NQ10 | Visual authoring playbook and examples | 6 | Editor, designer, frontend | Done · PR #27 |
-| NQ08 | Comparison and key-fact formats | 7 | Editor and designer | In progress |
-| NQ09 | Illustration and caption standards | 7 | Art director and editor | In progress |
-| NQ12 | Complete draft production pilot | 7 | Editor, AI model SME, frontend, QA | In progress |
+| NQ08 | Comparison and key-fact formats | 7 | Editor and designer | Done · PR #28 |
+| NQ09 | Illustration and caption standards | 7 | Art director and editor | Done · PR #28 |
+| NQ12 | Complete draft production pilot | 7 | Editor, AI model SME, frontend, QA | Done · PR #28 |
 
 ## Sprint goals and planning estimates
 
@@ -28,6 +28,8 @@ The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b33
 - **Sprint 7:** standardize comparisons and artwork, then execute the next-issue draft pilot; 7–11 person-hours forecast.
 
 These ranges are planning estimates, not measured labor or elapsed calendar sprints. Each iteration records its own planning, refinement, implementation, review, release, and retrospective.
+
+The [executed pilot review](../qa/production-pilot-2026-12-03.md) records prioritized defects, actual authoring/review/automation intervals, and a provisional 30–60 minute monthly AI-assisted assembly/QA allowance after verified copy and approved art are ready. The next three real issues will refine that operational allowance; it is separate from the implementation estimates above.
 
 ## Definition of done
 

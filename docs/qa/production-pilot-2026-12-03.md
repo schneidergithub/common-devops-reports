@@ -10,6 +10,8 @@ The comparison adds concrete inclusion decisions to the Lab feature. Its decisio
 
 The final functional candidate is `f447ce1c51d2d059e634b966de981cee9b83edf4`, exercised by [quality run 47220887087](https://github.com/schneidergithub/common-devops-reports/actions/runs/47220887087). All functional stages pass: 20 unit tests, generated-output/static checks, responsive acceptance, the complete rehearsal and seven reader journeys. The export gate requires the separately reviewed distribution files and manifest before release.
 
+The reviewed PDF and source manifest then passed [final quality run 47221688342](https://github.com/schneidergithub/common-devops-reports/actions/runs/47221688342). [PR #28](https://github.com/schneidergithub/common-devops-reports/pull/28) merged as `1889aa1`; main quality and Pages deployment passed. Live inspection confirmed the restored artwork and colors, concise feature links and removed closing sections. The public PDF download matches the reviewed file's byte count and SHA-256 hash. The [Sprint 7 record](../sprints/sprint-7.md) contains the release identifiers.
+
 ## Prioritized defect disposition
 
 P1 identifies a publication or reader-meaning blocker. P2 identifies a bounded composition defect. The table includes the earlier findings that shaped the production rules used by this pilot.
