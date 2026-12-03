@@ -8,15 +8,15 @@ The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b33
 
 | Story | Outcome | Sprint | Role owner | Status |
 | --- | --- | --- | --- | --- |
-| NQ01 | Simplify separators and surfaces | 5 | Frontend and art direction | In progress |
-| NQ02 | Strengthen hierarchy and topic navigation | 5 | Editorial, marketing, frontend | In progress |
-| NQ03 | Remove repeated explanations | 5 | Editor and technical SME | In progress |
-| NQ04 | Compose the PDF as a publication | 5 | Frontend, newspaper editor, QA | In progress |
-| NQ11 | Add visual quality acceptance | 5 | QA and art direction | In progress |
-| NQ05 | Restore the monthly model digest | 6 | Editor, AI model SME, frontend | Ready |
-| NQ06 | Reusable timeline | 6 | Designer, frontend, subject SME | Ready |
-| NQ07 | Sequence, decision, and feedback workflows | 6 | Designer, technical SME, frontend | Ready |
-| NQ10 | Visual authoring playbook and examples | 6 | Editor, designer, frontend | Ready |
+| NQ01 | Simplify separators and surfaces | 5 | Frontend and art direction | Done · PR #26; refinements in Sprint 6 |
+| NQ02 | Strengthen hierarchy and topic navigation | 5 | Editorial, marketing, frontend | Done · PR #26; refinements in Sprint 6 |
+| NQ03 | Remove repeated explanations | 5 | Editor and technical SME | Done · PR #26; refinements in Sprint 6 |
+| NQ04 | Compose the PDF as a publication | 5 | Frontend, newspaper editor, QA | Done · PR #26; refinements in Sprint 6 |
+| NQ11 | Add visual quality acceptance | 5 | QA and art direction | Done · PR #26; refinements in Sprint 6 |
+| NQ05 | Restore the monthly model digest | 6 | Editor, AI model SME, frontend | In progress |
+| NQ06 | Reusable timeline | 6 | Designer, frontend, subject SME | In progress |
+| NQ07 | Sequence, decision, and feedback workflows | 6 | Designer, technical SME, frontend | In progress |
+| NQ10 | Visual authoring playbook and examples | 6 | Editor, designer, frontend | In progress |
 | NQ08 | Comparison and key-fact formats | 7 | Editor and designer | Ready |
 | NQ09 | Illustration and caption standards | 7 | Art director and editor | Ready |
 | NQ12 | Complete draft production pilot | 7 | Editor, AI model SME, frontend, QA | Ready |

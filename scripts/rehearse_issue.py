@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import time
@@ -40,7 +41,14 @@ def digest(path):
 
 
 def shared_snapshot():
-    return {name: digest(ROOT / name) for name in SHARED_FILES}
+    names = list(SHARED_FILES)
+    fixture = json.loads(STARTER.read_text(encoding="utf-8"))
+    reference_issue = fixture.get("model_releases", {}).get("source_issue")
+    if reference_issue:
+        if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", reference_issue):
+            raise ValueError("Model reference issue must be YYYY-MM")
+        names.append(f"content/issues/{reference_issue}.json")
+    return {name: digest(ROOT / name) for name in names}
 
 
 def decoded(value):
@@ -129,9 +137,9 @@ def rehearse(output, browser_executable=None):
     except (ValueError, KeyError, OSError) as exc:
         report.update(passed=False, runner_error=str(exc))
     finally:
-        after = {name: digest(ROOT / name) if (ROOT / name).is_file() else None for name in SHARED_FILES}
+        after = {name: digest(ROOT / name) if (ROOT / name).is_file() else None for name in before}
         report["shared_source_sha256_after"] = after
-        report["changed_shared_files"] = [name for name in SHARED_FILES if before[name] != after[name]]
+        report["changed_shared_files"] = [name for name in before if before[name] != after[name]]
         report["shared_files_unchanged"] = not report["changed_shared_files"]
         report["passed"] = report.get("passed", False) and report["shared_files_unchanged"]
         report["unrun_stages"] = report["planned_stages"][len(report["stages"]):]

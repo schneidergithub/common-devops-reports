@@ -1,6 +1,6 @@
 # Newsletter Sprint 5
 
-Date: December 3, 2026. Status: visual review accepted; release candidate.
+Date: December 3, 2026. Status: released; stakeholder refinements carried into Sprint 6.
 
 ## Planning
 
@@ -27,7 +27,9 @@ Candidate `49bfbc3` passed export, static, responsive, rehearsal, and reader che
 
 The AI-assisted review inspected all three PDF pages, desktop/mobile captures, 200% text, and the sharing preview. It found one mobile crop defect; the final candidate restores the native 4:3 framing. Final PDF pages 1 and 2 are pixel-identical to the inspected first proof; page 3 was reinspected after the final copy edit. The PDF is three pages versus the five-page baseline. The 375px capture is 7,260px tall versus 9,832px. These are composition measurements, not reading-speed claims.
 
-Delivery: [pull request #26](https://github.com/schneidergithub/common-devops-reports/pull/26). Final quality and Pages deployment are checked before this item is closed.
+Delivery: [pull request #26](https://github.com/schneidergithub/common-devops-reports/pull/26). [Final quality run 47215385932](https://github.com/schneidergithub/common-devops-reports/actions/runs/47215385932) passed. The PR merged as `a843632`; [Pages deployment 47215697878](https://github.com/schneidergithub/common-devops-reports/actions/runs/47215697878) and the main quality run passed. Live browser inspection confirmed the deployed v2 layout and loaded cover.
+
+Subsequent stakeholder review rejected removing the two body illustrations and reducing color. Sprint 6 restores both illustrations and useful color accents. The stakeholder also directed the public issue to omit takeaways, reporting notes, counting detail, and the repeated footer, replacing feature source clutter with two concise links. These refinements supersede the earlier visual acceptance choices; the supporting material remains in the repository.
 
 ## Retrospective
 

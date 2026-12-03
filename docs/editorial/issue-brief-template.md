@@ -18,10 +18,24 @@ Complete this brief before drafting. Keep it short enough to guide selection and
 | --- | --- | --- | --- | --- | --- |
 | Lead | | | | | |
 | Supporting story | | | | | |
+| Monthly model releases | | | | | |
 | Lab, if warranted | | | | | |
 | In brief, if warranted | | | | | |
 
-Use [the selection criteria](story-selection.md). Remove empty optional slots. For Lab work, identify the contributors, inspectable work product, actual milestone, and lesson. For brief items, state one event and one practical implication with a direct source.
+Use [the selection criteria](story-selection.md). Keep the model-release decision in every brief; when no entries qualify, record that decision here and omit the empty published module. Remove empty optional slots. For Lab work, identify the contributors, inspectable work product, actual milestone, and lesson. For brief items, state one event and one practical implication with a direct source.
+
+## Monthly model releases
+
+- **Calendar-month coverage window:**
+- **Selection and verification cutoff:**
+- **Editor / AI model verification owner:**
+- **Selected events or decision to omit the module:**
+- **Primary announcement and release-documentation sources:**
+- **Exact model/version, practical change, status, and access route checked:**
+- **Announcement, availability, and source-publication dates distinguished:**
+- **Presentation:** Compact digest by default; use a timeline when chronology answers the reader's question.
+
+Use the [model-release contract](../design-system.md#monthly-model-release-contract). A draft may demonstrate verified records from a completed month using the visible reference-coverage treatment. Keep those dates attached to their original month.
 
 ## Evidence and visual plan
 
@@ -29,18 +43,24 @@ Use [the selection criteria](story-selection.md). Remove empty optional slots. F
 - **Claims or numbers needing verification:**
 - **Metric population, units, cutoff, and missing-value rule:**
 - **Lead visual and the relationship it explains:**
+- **Format selected:** Prose, key fact, comparison, sequence, decision, feedback, timeline, or model digest.
+- **Timeline precision, timezone, and interval endpoints:**
+- **Workflow input, output, branch outcomes, and return paths:**
 - **Supporting visuals / text equivalents:**
 - **Artwork to reuse and required attribution:**
 - **Unresolved evidence and planned disposition:**
 
+Use the [visual authoring playbook](../design-system.md#visual-authoring-playbook). A diagram should reveal a relationship; its caption should add context. Record a source beside each figure or release entry and keep essential labels as real text.
+
 ## Writing and release decisions
 
-- **Opening:** Connect the selected stories in roughly 60–100 words.
+- **Opening:** Connect the selected stories in one or two useful sentences, followed by compact topic navigation.
 - **Main prose:** State the event or contribution directly, then explain the mechanism and consequence. Keep lengthy counting rules in source notes.
 - **Takeaways:** Write two to four concrete engineering implications supported by the issue.
 - **Navigation:** Confirm the archive, previous issue, and all retained story IDs.
 - **Distribution:** Identify the current PDF path, preview image, social summary, caption, and discussion outline.
-- **Review:** Assign factual review, layout/accessibility review, and release verification.
+- **Review:** Assign the editor, art/graphic-design reviewer, frontend developer, QA, and relevant SME. Include the SME in planning, label/relationship refinement, and review of the rendered result.
+- **Proof set:** Desktop and mobile views, enlarged text, every PDF page and page transition, and the share preview. Record functional and visual acceptance separately.
 - **Late additions:** Accept corrections and consequential developments; move routine additions beyond the cutoff to the next issue.
 
 ## Completion record

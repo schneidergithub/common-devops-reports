@@ -9,6 +9,7 @@
   .opening { color: #191d24; background: #fff; break-inside: avoid; }
   .bar-inner { min-height: 0; padding: 0 0 3mm; border-color: #b7bec9; }
   .wordmark, .wordmark span, .issue-date, .issue-year, h1 span { color: #191d24; }
+  .wordmark span, h1 span { color: var(--lab); }
   .wordmark { font-size: 17pt; }
   .issue-date, .issue-month { font-size: 11pt; }
   .cover { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 7mm; padding-top: 5mm; }
@@ -21,7 +22,7 @@
   .issue-intro, .issue-takeaways, .reporting-notes, .issue-briefs { margin: 0; padding: 5mm 0; }
   .issue-intro p, .issue-takeaways ul, .issue-briefs ul, .reporting-notes p { max-width: none; }
   .stories { display: block; margin: 0; }
-  .story { margin: 4mm 0 0; padding: 5mm 0; border-top: .6pt solid #b7bec9; break-inside: auto; }
+  .story { margin: 4mm 0 0; padding: 5mm 0; background: #fff; border-top: .75pt solid var(--story-accent); break-inside: auto; }
   .story-heading { margin-bottom: 3mm; max-width: none; break-inside: avoid; break-after: avoid; }
   .eyebrow { font-size: 8.5pt; margin-bottom: 2mm; }
   .story h2 { font-size: 18pt; line-height: 1.16; letter-spacing: -.3pt; }
@@ -35,7 +36,7 @@
   .story-art picture, .story-art img { display: block; width: 100%; height: auto; }
   .story-art img { max-height: 53mm; object-fit: contain; object-position: left; }
   figcaption { font-size: 9pt; line-height: 1.4; color: #3c4654; max-width: none; margin-top: 2mm; }
-  .process-figure { margin-top: 4mm; max-width: none; break-inside: avoid; }
+  .process-figure { margin-top: 4mm; padding: 3.5mm; max-width: none; background: var(--story-tint); break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .figure-title { font-size: 11pt; margin-bottom: 3mm; }
   .process-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm 10mm; }
   .process-steps li { padding-inline-start: 6mm; break-inside: avoid; }
@@ -43,6 +44,35 @@
   .process-steps span, .process-steps li::before { font-size: 9pt; line-height: 1.4; }
   .diagram-feedback { font-size: 9pt; margin-top: 3mm; }
   .process-figure figcaption { margin-top: 3mm; }
+  .workflow--sequence .workflow-steps, .workflow--feedback .workflow-steps { grid-template-columns: repeat(var(--workflow-count), minmax(0, 1fr)); gap: 3mm 6mm; }
+  .workflow--sequence .workflow-node:not(:last-child)::after, .workflow--feedback .workflow-node:not(:last-child)::after { content: "→"; inset: -.2mm -4.5mm auto auto; font-size: 11pt; }
+  .workflow-return { display: block; height: 7mm; }
+  .workflow-return-label { margin-top: 2mm; font-size: 9pt; }
+  .workflow--decision .workflow-steps { gap: 4mm 6mm; }
+  .workflow--decision .workflow-branch-label { margin-bottom: 1.5mm; font-size: 8.5pt; }
+  .workflow--decision [data-step="input"]::after, .workflow--decision [data-step="pass"]::after { bottom: -4mm; font-size: 11pt; }
+  .workflow-branch-arrows { height: 8mm; margin-top: 2mm; margin-bottom: -4mm; }
+  .timeline-figure { max-width: none; margin-top: 4mm; break-inside: avoid; }
+  .timeline-zone, .timeline-event-type, .timeline-source { font-size: 8.5pt; }
+  .timeline-interval { margin: 2mm 0 3mm; gap: 1mm 3mm; }
+  .timeline-interval strong { font-size: 15pt; }
+  .timeline-interval span { font-size: 9.5pt; }
+  .timeline-events { margin-top: 3mm; }
+  .timeline-event { grid-template-columns: 31mm minmax(0, 1fr); gap: 4mm; padding: 0 0 3mm 4mm; break-inside: avoid; }
+  .timeline-event time { font-size: 9pt; }
+  .timeline-clock { display: block; margin: 0; }
+  .timeline-body > strong { font-size: 10pt; }
+  .timeline-body p { font-size: 9.5pt; margin-top: 1mm; }
+  .model-releases { margin-top: 5mm; padding: 5mm 0; border-top: .75pt solid var(--lab); }
+  .model-releases h2 { font-size: 17pt; break-after: avoid; }
+  .reference-roundup { font-size: 9pt; margin-top: 2mm; }
+  .release-list { display: block; margin-top: 4mm; }
+  .release-entry { grid-template-columns: 15mm minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1.15fr); gap: 4mm; margin-bottom: 5mm; break-inside: avoid; }
+  .release-date { grid-row: auto; font-size: 9pt; }
+  .release-date span { display: block; margin: 1mm 0 0; font-size: 8pt; }
+  .release-identity h3 { font-size: 10pt; }
+  .release-identity p, .release-identity a { font-size: 8.5pt; }
+  .release-change, .release-access { grid-column: auto; font-size: 9pt; }
   .story-followup { margin-top: 4mm; }
   .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4mm 8mm; margin-top: 4mm; max-width: none; break-inside: avoid; }
   .metrics--1 { grid-template-columns: minmax(0, 1fr); }
@@ -54,6 +84,8 @@
   .story-film { display: block; margin-top: 3mm; max-width: none; break-inside: avoid; }
   .story-film iframe { display: none !important; }
   .story-film figcaption { display: block; }
+  .story-links { margin-top: 3mm; gap: 2mm 6mm; font-size: 9pt; break-inside: avoid; }
+  .story-links a { min-height: 0; }
   .issue-takeaways { break-inside: avoid; }
   .issue-takeaways h2, .reporting-notes h2, .issue-briefs h2 { font-size: 15pt; margin-bottom: 3mm; break-after: avoid; }
   .issue-takeaways li + li { margin-top: 3mm; }

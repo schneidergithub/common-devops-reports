@@ -1,6 +1,6 @@
 # November 2026 source register
 
-Verification date: December 3, 2026. This register supports the revised three-story [November web edition](https://www.aaronschneider.org/common-devops-reports/reports/2026-11/). Incident facts remain attributed to the reporting organizations. Engineering takeaways are Common DevOps interpretation.
+Verification date: December 3, 2026. This register supports the three features and monthly model-release digest in the [November web edition](https://www.aaronschneider.org/common-devops-reports/reports/2026-11/). Incident findings and model capability claims remain attributed to the reporting organizations. Engineering takeaways are Common DevOps interpretation.
 
 ## Security incident
 
@@ -33,6 +33,39 @@ Source: Microsoft-authored [post-incident report EX1550543/MO1550821](https://ww
 
 The report also excludes malicious activity and AI tooling as causes. The concise article attributes the infrastructure defect directly rather than adding an unrelated AI-causation discussion. The testing takeaway is editorial interpretation.
 
+### Incident timeline and feedback figure
+
+The timeline uses the report's explicit timestamps for impact, recovery, and closure. Report publication is a date-only event. The impact interval ends at customer recovery, before monitoring and backlog recovery finished.
+
+| Event | Source value | Evidence location |
+| --- | --- | --- |
+| Customer disruption begins | November 12, 2026, 16:20 UTC | Page 5, Incident Start Date and Time |
+| Active customer impact ends | November 13, 2026, 16:10 UTC | Page 5, final customer-impact recovery milestone |
+| Incident declared resolved | November 14, 2026, 04:15 UTC | Page 5, extended monitoring and service stability |
+| Report published | November 20, 2026; date only | Page 1, Report Date |
+
+The renderer calculates **23 hours 50 minutes** from the impact and recovery timestamps. It does not use incident closure as the duration endpoint. Date-only publication has no invented time of day.
+
+The feedback figure maps the report's mechanism on pages 6–8: reduced gateway capacity and heavier traffic expose the defect; failed gateways trigger traffic redistribution; requests add load to the remaining gateways. The return connection is labeled **Adds load**. The caption records the distinct testing gap: older hardware, fewer cores, and different traffic conditions.
+
+## November model releases
+
+The digest covers November 1–30, 2026. Each record retains event, announcement, availability, source-publication, and verification dates separately. Access describes the launch announcement or dated release note. Capability and efficiency descriptions summarize the providers' release claims.
+
+| Model | Release event | Access at launch | Primary evidence |
+| --- | --- | --- | --- |
+| GPT-6 Cyber | November 5, 2026 | API and Codex for selected approved Daybreak Red customers | [OpenAI announcement](https://openai.com/index/introducing-gpt-6-cyber/), publication date and Expanding access to trusted defenders |
+| Claude Fable 5.2 | November 9, 2026 | Claude apps, Claude Code, API, and cloud platforms | [Anthropic announcement](https://www.anthropic.com/claude-fable-and-mythos-5-2), introduction and Availability |
+| Claude Mythos 5.2 | November 9, 2026 | Cyber and Life Sciences Verification Programs | [Anthropic announcement](https://www.anthropic.com/claude-fable-and-mythos-5-2), introduction and Availability |
+| GPT-6.2 Astra | November 17, 2026 | API available; ChatGPT Work and Codex desktop preview | [OpenAI announcement](https://openai.com/index/introducing-gpt-6-2-astra-sol/), [Model Release Notes](https://help.openai.com/en/articles/9624314-model-release-notes), and [ChatGPT release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) |
+| GPT-6.2 Sol | November 17, 2026 | API available; ChatGPT Work and Codex desktop preview | The same OpenAI launch article and November 17 release-note entries |
+
+Anthropic states that Fable and Mythos use the same underlying model. Fable has the broadly available safeguards configuration; Mythos access requires verification for the described cybersecurity or life-sciences applications. The two records represent named release variants.
+
+OpenAI's [Product index](https://openai.com/news/product-releases/?display=list) separately confirms that the Astra/Sol launch article was published on November 17. Its Model Release Notes date the API release; the ChatGPT release notes identify the Work and Codex desktop experiences as previews. These access states remain explicit in the digest.
+
+The Sol pricing statement names its comparison baseline: **GPT-6.1 Sol's standard API token prices**. The Astra statement compares token prices with GPT-6 Astra. The digest does not convert vendor-specific capability or price statements into a cross-provider ranking.
+
 ## Scientific contribution
 
 - [PR 1513](https://github.com/harbor-framework/terminal-bench-science/pull/1513): opened August 18, 2026 at 19:49:17 UTC; merged November 7 at 04:47:14 UTC. Elapsed time is approximately 80.37 days.
@@ -60,7 +93,7 @@ The [dated evidence snapshot](../../reports/2026-11/pr1513-evidence-2026-12-03.j
 | Entries without numeric costs | 12 | Unknown; excluded from the cost total |
 | Reported cost total | $569.47 USD | Sum of displayed trial costs, using decimal arithmetic |
 
-The previous 117-entry total of $568.79 exactly matches the dollar-formatted subset. Seven entries used cent notation: four zeros plus 16.6, 33.7, and 17.7 cents. Those add $0.68 and bring the result to 124 priced entries and $569.47. The correction is explained in the web edition.
+The previous 117-entry total of $568.79 exactly matches the dollar-formatted subset. Seven entries used cent notation: four zeros plus 16.6, 33.7, and 17.7 cents. Those add $0.68 and bring the result to 124 priced entries and $569.47. This register preserves the correction and links the evidence used to reproduce it.
 
 These are development runs across task revisions, including ordinary, hinted, and adversarial runs. The sum excludes aggregate averages, automated analysis costs, CI, human time, and unreported expenses. It is not total project expenditure or a controlled model comparison.
 

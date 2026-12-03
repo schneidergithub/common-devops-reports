@@ -4,9 +4,9 @@
   "issue": "2026-12",
   "month": "December",
   "year": 2026,
-  "title": "Rehearsal: trace a release from evidence to recovery",
-  "deck": "A fictional release drill for exercising the newsletter workflow.",
-  "description": "Clearly marked sample content for a Common DevOps publishing rehearsal. This is not a published December newsletter.",
+  "title": "Rehearsal: recover, validate, and control retries",
+  "deck": "Three fictional engineering exercises and a verified November model-release reference.",
+  "description": "An unpublished Common DevOps pilot with synthetic exercises, three workflow patterns, and a November model-release reference.",
   "canonical": "https://www.aaronschneider.org/common-devops-reports/reports/2026-12/",
   "updated": "2026-12-03",
   "cover": {
@@ -34,127 +34,317 @@
     }
   ],
   "intro": [
-    "This is a publishing rehearsal with fictional scenarios and synthetic measurements. The sample issue follows a team testing whether its release records contain enough information to recover a service. A rollback drill examines the connection between application versions and configuration, while a sample Lab exercise checks how reviewers apply an inclusion rule. Three brief items demonstrate the optional roundup format. The purpose is to exercise the real build, reading checks, export, and review steps before the next issue is assembled."
+    "This draft contains three fictional exercises with synthetic measurements: recover a complete release, validate its evidence, and control retry load. The model timeline references verified November 2026 announcements."
   ],
   "stories": [
     {
       "id": "sample-release-drill",
       "heading_id": "sample-release-title",
-      "title": "A rollback drill exposed a missing configuration snapshot",
+      "title": "A rollback needs its matching configuration",
       "category": "Delivery · Fictional exercise",
       "category_key": "reliability",
-      "date_html": "Fictional exercise · December 2026",
+      "date_html": "Synthetic exercise · December 1–3, 2026",
       "paragraphs": [
-        "In this fictional training scenario, a team rehearsed recovery from a failed application release. The deployment record identified the previous application image but did not retain the matching configuration snapshot. Restoring the image alone left the service using settings from the newer release.",
-        "The team added configuration identity to the release record and repeated the drill. The exercise then followed one sequence: select the previous release, restore its application and configuration together, and verify a representative request against the expected result.",
-        "The engineering lesson is concrete: a rollback target needs all the state required to reproduce the intended behavior. An image tag is useful, but the recovery procedure also needs the configuration and dependency versions that belonged to that release.",
-        "The sample measurements below are scenario inputs chosen to exercise the statistic layout. A real article would replace them with measured results, a collection date, and the supporting execution record."
+        "In this fictional drill, the restored application used the newer release’s configuration. The mismatch kept the training service unavailable. Adding configuration identity to the release record gave recovery a complete target."
       ],
-      "sources_html": "Reading reference: <a href=\"../2026-11/#story-2\">November’s Microsoft 365 reporting and production-testing lesson</a>. The fictional exercise is defined in this draft.",
-      "figure": {
-        "src": "../2026-11/assets/outage-global-color-icons.jpg",
-        "width": 1200,
-        "height": 800,
-        "alt": "World map and service icons from the November issue, reused as illustrative artwork for the fictional release drill.",
-        "caption": "Reused editorial illustration. The exercise asks whether recovery instructions restore a complete release."
-      },
       "diagram": {
+        "variant": "sequence",
         "title": "Sample recovery procedure",
         "steps": [
           {
+            "id": "identify",
             "label": "Identify the release",
-            "description": "Find the application version and its recorded configuration."
+            "description": "Find the recorded application and configuration versions."
           },
           {
+            "id": "restore",
             "label": "Restore the pair",
-            "description": "Apply the two recorded versions to the training environment."
+            "description": "Apply both versions to the training environment."
           },
           {
+            "id": "verify",
             "label": "Check behavior",
-            "description": "Run a representative request and inspect the result."
+            "description": "Compare a representative request with its expected result."
           }
         ],
-        "caption": "Fictional training sequence used to demonstrate the shared educational-figure pattern.",
         "source_url": "#sample-method",
         "source_label": "Sample-content method"
       },
+      "metrics_label": "Synthetic recovery check",
       "metrics": [
-        {
-          "value": "18 min",
-          "label": "Synthetic recovery duration",
-          "note": "Scenario input for the repeated training drill.",
-          "source_url": "#sample-method",
-          "source_label": "How this sample is defined"
-        },
         {
           "value": "4 of 4",
           "label": "Synthetic checks passing after recovery",
-          "note": "Four invented verification cases; no production system was measured.",
+          "note": "Four invented verification cases.",
+          "source_url": "#sample-method",
+          "source_label": "Sample-content method"
+        }
+      ],
+      "timeline": {
+        "title": "Synthetic recovery timeline",
+        "timezone": "UTC",
+        "events": [
+          {
+            "id": "plan",
+            "at": "2026-12-01",
+            "event_type": "planning",
+            "label": "Drill approved",
+            "source_url": "#sample-method",
+            "source_label": "Sample-content method"
+          },
+          {
+            "id": "impact",
+            "at": "2026-12-02T09:00:00Z",
+            "event_type": "impact",
+            "label": "Training service becomes unavailable",
+            "source_url": "#sample-method",
+            "source_label": "Sample-content method"
+          },
+          {
+            "id": "diagnosis",
+            "at": "2026-12-02T09:00:00Z",
+            "event_type": "diagnosis",
+            "label": "Configuration identity is missing from the recorded recovery target",
+            "source_url": "#sample-method",
+            "source_label": "Sample-content method"
+          },
+          {
+            "id": "recovery",
+            "at": "2026-12-02T09:18:00Z",
+            "event_type": "recovery",
+            "label": "Representative requests pass",
+            "source_url": "#sample-method",
+            "source_label": "Sample-content method"
+          },
+          {
+            "id": "closure",
+            "at": "2026-12-02T09:30:00Z",
+            "event_type": "closure",
+            "label": "Monitoring completes and drill closes",
+            "source_url": "#sample-method",
+            "source_label": "Sample-content method"
+          },
+          {
+            "id": "report",
+            "at": "2026-12-03",
+            "event_type": "report-publication",
+            "label": "Exercise report issued",
+            "source_url": "#sample-method",
+            "source_label": "Sample-content method"
+          }
+        ],
+        "interval": {
+          "start": "impact",
+          "end": "recovery",
+          "label": "Synthetic active disruption"
+        }
+      }
+    },
+    {
+      "id": "sample-lab",
+      "heading_id": "sample-lab-title",
+      "title": "Make every validation decision reproducible",
+      "category": "From the Common DevOps Lab · Fictional exercise",
+      "category_key": "lab",
+      "date_html": "Synthetic Lab exercise · December 2026",
+      "paragraphs": [
+        "This fictional Lab tests whether reviewers reach the same decision from the same release evidence. Each rejected record retains the reason for correction, so its next review starts with an explicit requirement."
+      ],
+      "diagram": {
+        "variant": "decision",
+        "title": "Sample release-evidence validation",
+        "steps": [
+          {
+            "id": "input",
+            "label": "Read the record",
+            "description": "Inspect its release evidence."
+          },
+          {
+            "id": "decision",
+            "label": "Both fields present?",
+            "description": "Configuration identity and completed recovery check."
+          },
+          {
+            "id": "pass",
+            "label": "Accept the evidence",
+            "description": "Record the validation result."
+          },
+          {
+            "id": "fail",
+            "label": "Correct the record",
+            "description": "Supply the missing evidence."
+          },
+          {
+            "id": "output",
+            "label": "Add to the approved set",
+            "description": "Retain the record and its review history."
+          }
+        ],
+        "connections": [
+          {
+            "from": "input",
+            "to": "decision"
+          },
+          {
+            "from": "decision",
+            "to": "pass",
+            "label": "Yes"
+          },
+          {
+            "from": "decision",
+            "to": "fail",
+            "label": "No"
+          },
+          {
+            "from": "pass",
+            "to": "output"
+          },
+          {
+            "from": "fail",
+            "to": "decision",
+            "label": "Correct and recheck"
+          }
+        ],
+        "source_url": "#sample-method",
+        "source_label": "Sample-content method"
+      },
+      "metrics_label": "Synthetic validation inputs",
+      "metrics": [
+        {
+          "value": "6",
+          "label": "Synthetic records reviewed",
+          "note": "Invented release records.",
+          "source_url": "#sample-method",
+          "source_label": "Sample-content method"
+        },
+        {
+          "value": "2",
+          "label": "Synthetic records returned for correction",
+          "note": "Missing evidence on the first review.",
           "source_url": "#sample-method",
           "source_label": "Sample-content method"
         }
       ]
     },
     {
-      "id": "sample-lab",
-      "heading_id": "sample-lab-title",
-      "title": "A comparison rule that reviewers can reproduce",
-      "category": "From the Common DevOps Lab · Sample",
-      "category_key": "lab",
-      "date_html": "Sample Lab entry · December 2026",
+      "id": "sample-capacity",
+      "heading_id": "sample-capacity-title",
+      "title": "Retries return work to a busy service",
+      "category": "Reliability · Fictional exercise",
+      "category_key": "reliability",
+      "date_html": "Synthetic load exercise · December 2026",
       "paragraphs": [
-        "This sample Lab entry describes an invented evaluation exercise. Reviewers are given four fictional records and one explicit rule: include only records with both a recorded configuration identity and a completed recovery check.",
-        "The prototype output is a short decision table containing the record identifier, the inclusion decision, and the evidence supporting that decision. The exercise tests whether another reviewer can reproduce each decision from the same inputs.",
-        "The useful pattern is to make the rule and the evidence visible together. For a real Lab contribution, this section would identify the contributors, link the work product, and report the observed review outcome."
+        "In this fictional load drill, synchronized retries add work to a busy worker pool. The exercise sets a retry limit and observes queue growth as demand rises."
       ],
-      "sources_html": "Pattern reference: <a href=\"../2026-11/#terminal-bench-science\">November’s Terminal-Bench-Science contribution</a>. This sample does not announce additional research.",
-      "figure": {
-        "src": "../2026-11/assets/terminal-bench-science-book-of-criticisms.jpg",
-        "width": 1536,
-        "height": 1024,
-        "alt": "People and android reviewers watch a small robot at a computer. Existing November illustration reused in the sample Lab section.",
-        "caption": "Reused November artwork illustrates review; this Lab entry is fictional."
-      }
+      "diagram": {
+        "variant": "feedback",
+        "title": "Sample retry feedback loop",
+        "steps": [
+          {
+            "id": "load",
+            "label": "Workers stay busy",
+            "description": "Incoming requests occupy the worker pool."
+          },
+          {
+            "id": "queue",
+            "label": "Requests wait",
+            "description": "Waiting requests reach the client timeout."
+          },
+          {
+            "id": "retry",
+            "label": "Clients retry",
+            "description": "Timed-out requests are sent again."
+          }
+        ],
+        "connections": [
+          {
+            "from": "load",
+            "to": "queue",
+            "label": "Creates waiting work"
+          },
+          {
+            "from": "queue",
+            "to": "retry",
+            "label": "Triggers timeout"
+          },
+          {
+            "from": "retry",
+            "to": "load",
+            "label": "Adds requests"
+          }
+        ],
+        "source_url": "#sample-method",
+        "source_label": "Sample-content method"
+      },
+      "metrics_label": "Synthetic load inputs",
+      "metrics": [
+        {
+          "value": "8",
+          "label": "Synthetic worker count",
+          "note": "Fixed pool for this exercise.",
+          "source_url": "#sample-method",
+          "source_label": "Sample-content method"
+        },
+        {
+          "value": "120/min",
+          "label": "Synthetic incoming requests",
+          "note": "New requests before retries.",
+          "source_url": "#sample-method",
+          "source_label": "Sample-content method"
+        },
+        {
+          "value": "2",
+          "label": "Synthetic retry limit",
+          "note": "Additional attempts per original request.",
+          "source_url": "#sample-method",
+          "source_label": "Sample-content method"
+        }
+      ]
     }
   ],
   "briefs": [
     {
-      "title": "Sample brief: identify the configuration",
-      "text": "A fictional team adds a configuration identifier beside the application image in its release record. The pair gives a recovery operator a precise target and gives a reviewer a way to check that the selected components belonged together.",
+      "title": "Sample brief: expire obsolete recovery targets",
+      "text": "The fictional release registry retires a recovery target when its dependencies become unavailable.",
       "source_url": "#sample-method",
-      "source_label": "Fictional scenario definition"
+      "source_label": "Sample-content method"
     },
     {
-      "title": "Sample brief: keep one representative check",
-      "text": "The training procedure includes a request that exercises the behavior the release is intended to provide. Recording its input and expected result makes the recovery check repeatable and gives the next operator a concrete starting point.",
+      "title": "Sample brief: name the clock",
+      "text": "The exercise log records UTC beside each timestamp so reviewers compare one time standard.",
       "source_url": "#sample-method",
-      "source_label": "Fictional scenario definition"
+      "source_label": "Sample-content method"
     },
     {
-      "title": "Sample brief: preserve the review decision",
-      "text": "The sample evaluation table records why each fictional case was included or excluded. The purpose is to make a disagreement inspectable: reviewers can discuss the rule and evidence without inferring the reasoning from the final count.",
+      "title": "Sample brief: retain the correction history",
+      "text": "The sample review record keeps the first result when a corrected submission passes.",
       "source_url": "#sample-method",
-      "source_label": "Fictional scenario definition"
+      "source_label": "Sample-content method"
     }
   ],
   "takeaways": [
-    "<strong>Record a complete recovery target.</strong> Keep the application and configuration identities together.",
-    "<strong>Exercise the procedure.</strong> Check the restored service through representative behavior.",
-    "<strong>Make review decisions reproducible.</strong> Put the rule, evidence, and decision in the same record."
+    "<strong>Record a complete recovery target.</strong> Pair application and configuration identities.",
+    "<strong>Make corrections traceable.</strong> Preserve the reason a record failed validation.",
+    "<strong>Bound repeated work.</strong> Set a retry limit and observe queue growth."
   ],
-  "takeaways_note": "These takeaways summarize the fictional training scenario and demonstrate the reusable editorial pattern.",
   "reporting_notes": [
-    "This is a production rehearsal prepared on December 3, 2026. Every event, team, outcome, and measurement in the sample stories is fictional. December is the planned issue identifier; this draft does not report actual December news.",
-    "The November links provide real reading references for the layout. The original November artwork is reused only to exercise image references and export behavior.",
-    "The canonical URL is reserved as planned metadata for the next issue. This draft must remain within repository tmp/ or _build/ and must not receive an archive entry."
+    "Prepared December 3, 2026. The stories and their measurements are fictional. The cover reuses November artwork; the model timeline retains verified November coverage.",
+    "The December URL is planned metadata. Keep this draft and its exports under tmp/ or _build/ without adding an archive entry."
   ],
   "research_method": {
     "id": "sample-method",
     "title": "Sample-content method",
     "paragraphs": [
-      "The recovery duration of 18 minutes and the result of four passing checks out of four were invented for this publishing rehearsal. They are scenario inputs, not measured outcomes.",
-      "The sample Lab uses four invented records to demonstrate an inclusion rule. It does not claim a new Common DevOps research contribution or external review.",
-      "Replace the sample text and numbers with verified reporting before creating a published issue. Keep the rehearsal HTML and exports in tmp/rehearsal/."
+      "All counts, rates, limits, dates, and times in the three feature stories are synthetic inputs for this publishing pilot.",
+      "Recovery inputs: planning on December 1; disruption and diagnosis at 09:00 UTC on December 2; recovery at 09:18; closure at 09:30; report publication on December 3. The 18-minute interval runs from disruption to recovery. Four invented verification checks pass after recovery.",
+      "Lab inputs: six fictional records, including two that fail the first review. An accepted record contains both a configuration identity and a completed recovery check. Incomplete records return for correction and revalidation.",
+      "Capacity inputs: eight workers, 120 new requests per minute before retries, and a maximum of two additional attempts per original request.",
+      "The model module reads the maintained November 2026 release records directly. These source-verified announcements demonstrate the timeline format with November reference coverage; they do not report December model news."
     ]
+  },
+  "model_releases": {
+    "source_issue": "2026-11",
+    "reference": true,
+    "presentation": "timeline"
   }
 }
