@@ -5,6 +5,7 @@ Complete this brief before drafting. Keep it short enough to guide selection and
 ## Issue and purpose
 
 - **Issue month:**
+- **Status:** Published issue or isolated draft pilot.
 - **Coverage window:**
 - **Content cutoff and timezone:**
 - **Planned publication date:**
@@ -35,7 +36,7 @@ Use [the selection criteria](story-selection.md). Keep the model-release decisio
 - **Announcement, availability, and source-publication dates distinguished:**
 - **Presentation:** Compact digest by default; use a timeline when chronology answers the reader's question.
 
-Use the [model-release contract](../design-system.md#monthly-model-release-contract). A draft may demonstrate verified records from a completed month using `source_issue`, `reference: true`, and the visible reference-coverage treatment. Keep those dates attached to their original month and reuse the source records directly.
+Use the [model-release contract](../design-system.md#monthly-model-release-contract). A draft may demonstrate verified records from a completed month using the visible reference-coverage treatment. Keep those dates attached to their original month.
 
 ## Evidence and visual plan
 
@@ -47,31 +48,54 @@ Use the [model-release contract](../design-system.md#monthly-model-release-contr
 - **Timeline precision, timezone, and interval endpoints:**
 - **Workflow input, output, branch outcomes, and return paths:**
 - **Supporting visuals / text equivalents:**
-- **Artwork to reuse and required attribution:**
-- **Illustrations, brand/category colors, and figure tints to retain:**
-- **Any artwork replacement, removal, or substantial crop and its editorial reason:**
-- **Each feature's final two links:** Primary source and repository evidence or method.
+- **Comparison columns, common population, units, conditions, and review period:**
+- **Existing prose or repeated result replaced by each new visual:**
 - **Unresolved evidence and planned disposition:**
 
-Use the [visual authoring playbook](../design-system.md#visual-authoring-playbook). A diagram should reveal a relationship; its caption should add context. Preserve figure sources in the content data and repository evidence material, linked from the feature's final row. Keep each model record's primary source beside it and essential labels as real text. Review valued illustrations and colors explicitly when simplifying the layout.
+| Feature / module | Principal explanatory format | Reader question | Evidence and scope | Distinct purpose of any second visual | Verification owner |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
+
+Use the [visual authoring playbook](../design-system.md#visual-authoring-playbook). Choose one principal explanatory graphic per feature. Add a second only for a separate question, such as mechanism versus chronology or a decision rule versus worked examples. A caption adds context; it does not restate the steps. Keep essential labels as real text and follow the issue's source-link convention.
+
+## Artwork and color decisions
+
+| Asset path / version | Role and purpose | Alt text and caption decision | Focal elements and crop by medium | Source / recorded credit |
+| --- | --- | --- | --- | --- |
+| Cover | | | Desktop, mobile, print, share | |
+| Story artwork, if used | | | Web and print | |
+
+- **Illustrations retained and why:**
+- **Category accents, panel tints, and artwork colors to preserve:**
+- **Meaning conveyed without color:**
+- **Caption and source placement in web / PDF:**
+- **Cover and body-image proof owner:**
+
+Use the [illustration standards](../design-system.md#illustration-caption-and-crop-standards). Keep approved supporting artwork when it has a distinct editorial role. Record known attribution accurately. Check crop focal points on the actual exported PDF as well as desktop and mobile views.
 
 ## Writing and release decisions
 
 - **Opening:** Connect the selected stories in one or two useful sentences, followed by compact topic navigation.
-- **Main prose:** State the event or contribution directly, then explain the mechanism and consequence. Keep lengthy counting rules in repository source notes.
-- **Public ending:** Use exactly two descriptive links at each feature's end. Set `show_takeaways`, `show_reporting_notes`, and `show_footer` to `false` for the preferred public presentation; the renderer defaults remain `true` for legacy compatibility.
-- **Repository detail:** Retain the engineering takeaways, reporting notes, and counting method in the source data and evidence documentation reached through those links.
+- **Main prose:** State the event or contribution directly, then explain the mechanism and consequence. Keep lengthy counting rules in the linked repository evidence.
+- **Key facts and comparisons:** Label units, populations, time basis, and missing values. Keep the selected one/two/three fact group distinct from the explanatory graphic.
+- **Takeaways:** Retain supported engineering implications in the editorial record; choose explicitly whether they appear in the issue.
+- **Public section policy:** Record `show_takeaways`, `show_reporting_notes`, and `show_footer`; preserve the stakeholder's removals for the current edition.
+- **Feature links:** Choose the primary source and relevant supporting record for the two-link row; retain underlying figure evidence in source data.
 - **Navigation:** Confirm the archive, previous issue, and all retained story IDs.
 - **Distribution:** Identify the current PDF path, preview image, social summary, caption, and discussion outline.
 - **Review:** Assign the editor, art/graphic-design reviewer, frontend developer, QA, and relevant SME. Include the SME in planning, label/relationship refinement, and review of the rendered result.
-- **Proof set:** Desktop and mobile views, enlarged text, every PDF page and page transition, and the share preview. Check retained illustrations and color in both web and PDF and inspect a grayscale proof. Confirm the absence of public closing notes and the reader's access to evidence through each feature's two final links. Record functional review, AI-assisted visual review, and stakeholder feedback separately.
+- **Proof set:** Desktop and mobile views, enlarged text, every PDF page and page transition, grayscale, and the share preview. Keep source rows and model headings/reference labels with their content. Record functional and visual acceptance separately; distinguish AI-assisted QA from stakeholder aesthetic approval.
 - **Late additions:** Accept corrections and consequential developments; move routine additions beyond the cutoff to the next issue.
+- **Draft isolation, if applicable:** Record synthetic inputs, reference-month coverage, output directory, and exclusion from the public archive.
 
 ## Completion record
 
 - **PR / deployed revision / workflow run:**
 - **Evidence and visual review outcome:**
 - **Reader tasks and defects resolved:**
-- **Actual preparation / review / automation-wait time:**
+- **Observed UTC start/end, elapsed task span, and included work:**
+- **Automation time, review time, and interruptions distinguished:**
 - **Remaining improvement, owner, and reason:**
 - **One process change for the next issue:**
+
+Record timing as observed elapsed work or automation spans. Identify AI-assisted editing and any interleaved tasks; do not report those spans as measured human labor.

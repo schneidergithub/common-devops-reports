@@ -88,6 +88,13 @@ figcaption { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-t
 .process-steps span { display: block; font-size: .9375rem; line-height: 1.55; margin-top: .35rem; }
 .diagram-feedback { margin-top: 1rem; font-size: .9375rem; }
 .process-figure figcaption { margin-top: 1rem; }
+.comparison-figure { max-width: 58rem; margin-top: 1.75rem; }
+.comparison-basis { max-width: var(--measure); margin-bottom: 1rem; font-size: .9375rem; line-height: 1.5; }
+.comparison-table { width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.45; text-align: left; }
+.comparison-table th, .comparison-table td { padding: .65rem .75rem; vertical-align: top; overflow-wrap: anywhere; }
+.comparison-table thead { background: var(--story-tint); }
+.comparison-table th { color: var(--story-accent); font-weight: 700; }
+.comparison-table tbody tr { border-bottom: 1px solid var(--rule); }
 .story-links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1.25rem; font-size: .9375rem; }
 .story-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .workflow-steps { grid-template-columns: repeat(var(--workflow-count), minmax(0, 1fr)); gap: 1rem 2rem; }
@@ -177,6 +184,7 @@ figcaption { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-t
   .story { padding-block: 1.5rem; }
   .process-steps { grid-template-columns: minmax(0, 1fr); }
   .process-figure { padding: 1rem; }
+  .comparison-table th, .comparison-table td { padding: .6rem .3rem; }
   .workflow--decision .workflow-steps { gap: 1.5rem 1.25rem; }
   .timeline-event { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
   .timeline-clock { display: inline; margin-left: .5rem; }

@@ -305,6 +305,28 @@ def validate(data):
             if value in ids:
                 raise ValueError(f"Duplicate generated section ID: {value}")
             ids.add(value)
+        if "comparison" in story:
+            item = story["comparison"]
+            if not isinstance(item, dict):
+                raise ValueError("Comparison must be an object")
+            text_field(item, "title", "Comparison")
+            columns, rows = item.get("columns"), item.get("rows")
+            if not isinstance(columns, list) or not columns or any(not isinstance(label, str) or not label.strip() for label in columns):
+                raise ValueError("Comparison columns must contain nonempty headers")
+            if not isinstance(rows, list) or not rows:
+                raise ValueError("Comparison needs at least one row")
+            for row in rows:
+                if not isinstance(row, list) or len(row) != len(columns) or any(not isinstance(cell, str) for cell in row):
+                    raise ValueError("Each comparison row must contain one string cell per column")
+            for key in ("basis", "caption", "source_label"):
+                if key in item and not isinstance(item[key], str):
+                    raise ValueError(f"Comparison {key} must be plain text")
+            if item.get("source_url"):
+                source_url(item["source_url"], draft)
+            value = f'{story["id"]}-comparison-title'
+            if value in ids:
+                raise ValueError(f"Duplicate generated section ID: {value}")
+            ids.add(value)
     model_releases = resolve_model_releases(data)
     if model_releases:
         validate_model_releases(model_releases, data)
@@ -455,6 +477,23 @@ def render_issue(data, output_path=None):
             content = '<ol class="release-list">' + "".join(rows) + '</ol>'
         return f'<section class="model-releases" id="model-releases" aria-labelledby="model-releases-title"><h2 id="model-releases-title">{esc(module["title"])}</h2>{reference}{content}</section>'
 
+    def comparison(item, scope, show_sources=True):
+        if not item:
+            return ""
+        heading_id = f"{scope}-comparison-title"
+        heading = f'<p class="figure-title" id="{esc(heading_id)}">{esc(item["title"])}</p>'
+        basis = f'<p class="comparison-basis">{esc(item["basis"])}</p>' if item.get("basis") else ""
+        headers = "".join(f'<th scope="col">{esc(label)}</th>' for label in item["columns"])
+        rows = []
+        for row in item["rows"]:
+            cells = f'<th scope="row">{esc(row[0])}</th>' + "".join(f'<td>{esc(cell)}</td>' for cell in row[1:])
+            rows.append(f"<tr>{cells}</tr>")
+        caption = esc(item.get("caption", ""))
+        if show_sources and item.get("source_url"):
+            caption += f' <a href="{esc(rebase(item["source_url"]))}">{esc(item.get("source_label", "Source"))}</a>'
+        caption = f"<figcaption>{caption}</figcaption>" if caption else ""
+        return f'<figure class="comparison-figure" aria-labelledby="{esc(heading_id)}">{heading}{basis}<table class="comparison-table" aria-labelledby="{esc(heading_id)}"><thead><tr>{headers}</tr></thead><tbody>{"".join(rows)}</tbody></table>{caption}</figure>'
+
     def story_html(story):
         category = re.sub(r"[^a-z-]", "", story.get("category_key", "general"))
         date = f'<p class="story-date">{rich(story["date_html"])}</p>' if story.get("date_html") else ""
@@ -466,6 +505,7 @@ def render_issue(data, output_path=None):
         prose = paragraphs(story["paragraphs"]) + source + related
         chronology = timeline(story.get("timeline"), story["id"], show_sources)
         explanation = diagram(story.get("diagram"), story["id"], show_sources)
+        comparison_table = comparison(story.get("comparison"), story["id"], show_sources)
         figures = metrics(story.get("metrics", []), story.get("metrics_label", f'{story["title"]}: key figures'), show_sources)
         after = f'<div class="story-followup">{paragraphs(story["after_content"])}</div>' if story.get("after_content") else ""
         video = ""
@@ -476,7 +516,7 @@ def render_issue(data, output_path=None):
         return f'''<section class="story category-{category}" id="{esc(story["id"])}" tabindex="-1" aria-labelledby="{esc(story["heading_id"])}">
 <header class="story-heading"><p class="eyebrow">{esc(story["category"])}</p><h2 id="{esc(story["heading_id"])}">{esc(story["title"])}</h2>{date}</header>
 <div class="story-layout{media_class}"><div class="story-copy">{prose}</div>{art}</div>
-{chronology}{explanation}{after}{figures}{video}{links}
+{chronology}{explanation}{comparison_table}{after}{figures}{video}{links}
 </section>'''
 
     nav = []
@@ -536,8 +576,8 @@ def render_issue(data, output_path=None):
         "page_title":esc(data["title"] + " | Common DevOps"), "description":esc(data["description"]),
         "canonical":esc(data["canonical"]), "social_metadata":"\n".join(social),
         "robots_metadata":'<meta name="robots" content="noindex, nofollow">' if draft else "",
-        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=3",
-        "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=3",
+        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=4",
+        "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=4",
         "draft_banner":'<aside class="draft-banner">Production rehearsal · Sample content · Not a published issue</aside>' if draft else "",
         "archive_url":esc(rebase("../../")), "issue":esc(data["issue"]), "month":esc(data["month"]), "year":esc(data["year"]),
         "title_html":rich(data.get("title_html", esc(data["title"]))), "deck":esc(data["deck"]), "cover":picture(data.get("cover"), cover=True),

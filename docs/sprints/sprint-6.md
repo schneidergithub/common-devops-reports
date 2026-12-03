@@ -1,6 +1,6 @@
 # Newsletter Sprint 6
 
-Date: December 3, 2026. Status: visual review accepted; release candidate.
+Date: December 3, 2026. Status: released.
 
 ## Planning
 
@@ -32,6 +32,8 @@ The AI-assisted review inspected all 4 published and 5 draft PDF pages, desktop/
 The published PDF now contains the restored illustrations and colors, incident chronology, feedback diagram, and five-model digest in 4 pages. It contains 18 links, no local preview URLs, and no blank text pages. The public closing notes are absent. Both web and print retain exactly two final feature-reference links. Source provenance includes the builder and the referenced November issue for the draft.
 
 The executed rehearsal took 5.961 seconds in its first run, excluding research, authoring, installation, queue and visual review. The draft authoring log records 248 seconds of elapsed AI-assisted task time, including interleaved stakeholder corrections; it is not a labor estimate. Sprint 7 adds the comparison specimen and final production measurement.
+
+Final [quality run 47218903571](https://github.com/schneidergithub/common-devops-reports/actions/runs/47218903571) passed, and PR #27 merged as `5b9de80`. [Pages deployment 47219163630](https://github.com/schneidergithub/common-devops-reports/actions/runs/47219163630) and main quality run 47219166296 passed. Live browser inspection verified all three images loaded, five model entries, restored category colors, exactly two final links per feature, and no public takeaways/reporting/method/footer blocks.
 
 ## Retrospective
 

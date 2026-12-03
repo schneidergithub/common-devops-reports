@@ -195,6 +195,17 @@ def draft_journey(page, base, output, relative):
               "metrics": 6, "workflow_patterns": ["sequence", "decision", "feedback"],
               "reference_model_events": 5, "missing_images": missing, "page_width": width,
               "screenshot": snapshot(page, output, "reader-draft-top")}
+    comparison = page.locator("#sample-lab .comparison-table")
+    expect(comparison.locator("thead th")).to_have_count(4)
+    expect(comparison.locator("tbody tr")).to_have_count(3)
+    headers = comparison.locator("thead th").all_inner_texts()
+    assert headers == ["Record", "Config ID", "Check", "Decision"], headers
+    rows = comparison.locator("tbody tr").all_inner_texts()
+    assert "R01" in rows[0] and "Include" in rows[0], rows
+    assert "R05" in rows[1] and "Missing" in rows[1], rows
+    assert "R06" in rows[2] and "Missing" in rows[2], rows
+    result["comparison"] = {"headers": headers, "rows": rows,
+        "screenshot": snapshot(page, output, "reader-draft-comparison", comparison)}
     page.locator('nav[aria-label="Report navigation"] a[rel="prev"]').click()
     expect(page.locator("h1")).to_contain_text("A fake security update")
     result["previous_issue_destination"] = urlsplit(page.url).path

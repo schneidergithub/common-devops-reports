@@ -125,6 +125,31 @@ class ComponentContracts(unittest.TestCase):
         self.assertIn('class="process-figure workflow workflow--sequence"', result)
         self.assertIn("Read → Publish.", result)
 
+    def test_comparison_headers_rows_and_final_links(self):
+        data = issue()
+        story = data["stories"][0]
+        story["comparison"] = {
+            "title": "Record decisions", "columns": ["Record", "Decision"],
+            "rows": [["<R01>", "Include"], ["R05", "Return for correction"]],
+            "basis": "Two of the same six records.", "caption": "First review.",
+            "source_url": "https://example.org/comparison", "source_label": "Review record",
+        }
+        result = render_issue(data)
+        self.assertIn('<table class="comparison-table" aria-labelledby="sample-comparison-title">', result)
+        self.assertIn('<th scope="col">Record</th>', result)
+        self.assertIn('<th scope="row">&lt;R01&gt;</th><td>Include</td>', result)
+        self.assertIn('href="https://example.org/comparison"', result)
+        story["links"] = [{"label": "Primary source", "url": "https://example.org/source"}, {"label": "Supporting record", "url": "https://example.org/record"}]
+        result = render_issue(data)
+        self.assertNotIn("https://example.org/comparison", result)
+        self.assertIn("Two of the same six records.", result)
+        self.assertIn("First review.", result)
+        for replacement, message in (({"columns": ["Record", " "]}, "nonempty headers"), ({"rows": [["R01"]]}, "one string cell per column"), ({"rows": [["R01", 1]]}, "one string cell per column")):
+            invalid = deepcopy(data)
+            invalid["stories"][0]["comparison"].update(replacement)
+            with self.subTest(replacement=replacement), self.assertRaisesRegex(ValueError, message):
+                validate(invalid)
+
     def test_reader_controls_keep_two_final_links(self):
         data = issue()
         data.update(show_takeaways=False, show_reporting_notes=False, show_footer=False,
