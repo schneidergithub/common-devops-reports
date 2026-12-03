@@ -199,3 +199,13 @@ The legacy November generator is not part of this build path. It produces the ea
 ## Review scope
 
 Release review checks 320, 375, 768, and 1280 CSS-pixel widths, 200% text enlargement, heading order, keyboard reachability and focus visibility, diagram reading order, contrast, source links, preserved anchors, and archive navigation. Automated results support manual visual review; they do not establish complete accessibility conformance.
+
+## Editorial identity and navigation (Sprint 8)
+
+Keep the dark masthead, blue Common DevOps highlight, prominent month/year, Inter body and Barlow Condensed display faces, approved cover artwork, and written category names with their accents. The recurring descriptor is “Monthly engineering briefing.” Web fonts retain fallbacks; print deliberately uses Arial for reproducible exports.
+
+Place the contents beneath the lead deck and before the cover artwork in source order. Each story supplies a concise `nav_label`; fallback is its title. Keep stable story IDs, visible keyboard focus, a focusable contents target, and a return link in the story header, separate from the two final source links. The model module may supply `nav_label`; all records and full access statements remain unchanged.
+
+Use `--measure` for prose, `--editorial-width` for feature layouts/graphics, and `--digest-columns` for aligned desktop bulletin headings and rows. Mobile entries stack. The print timeline uses four chronological columns to keep the outage story, statistic and source links together.
+
+Visual guards run within `qa_site.py`: exact approved art identities, visible rendering, category colors, workflow tints, typography, model-field/source parity and keyboard anchor behavior. Screenshots and actual PDF inspection remain necessary; guards are not a pixel-perfect comparison or full accessibility certification.

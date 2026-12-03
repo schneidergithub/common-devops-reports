@@ -97,7 +97,8 @@
           "label": "Security evidence",
           "url": "https://github.com/schneidergithub/common-devops-reports/blob/main/docs/editorial/2026-11-source-register.md#security-incident"
         }
-      ]
+      ],
+      "nav_label": "Compromised security update"
     },
     {
       "id": "story-2",
@@ -220,7 +221,8 @@
         "height": 800,
         "alt": "World map with arcs extending from North America, above symbols for email, meetings, and documents.",
         "caption": "One infrastructure failure affected mail, meetings, and documents."
-      }
+      },
+      "nav_label": "Microsoft 365 outage"
     },
     {
       "id": "terminal-bench-science",
@@ -293,7 +295,8 @@
         "height": 1024,
         "alt": "Five smiling men and two frowning androids watch a tiny blue robot type at a burning computer. The men have green checks, the androids have red Xs, and one holds a thick Book of Criticisms.",
         "caption": "Review examines the reasoning behind a result."
-      }
+      },
+      "nav_label": "Terminal-Bench-Science"
     }
   ],
   "briefs": [],
@@ -418,7 +421,8 @@
           "https://openai.com/news/product-releases/?display=list"
         ]
       }
-    ]
+    ],
+    "nav_label": "November AI model releases"
   },
   "show_takeaways": false,
   "show_reporting_notes": false,

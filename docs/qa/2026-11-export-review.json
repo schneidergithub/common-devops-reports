@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
   "issue": "2026-11",
-  "generated_at_utc": "2026-12-03T22:46:47.833966+00:00",
-  "browser_version": "158.0.8127.88",
+  "generated_at_utc": "2026-12-03T23:11:34.129144+00:00",
+  "browser_version": "158.0.8127.89",
   "source_sha256": {
-    "assets/newsletter-print.css": "839d8fdc415f21a987116eed9a310b4ddf31e8c4041bcc75e152a3216914693a",
-    "assets/newsletter.css": "d51ae4d1387b5068ee6ad0263315c4d249f0976c95a4dcbfbd7c6e46e23ed508",
-    "content/issues/2026-11.json": "4b6928f51a1724c3f76e51a31ffdb3e4b71836a398dc9dd9288be443e938675f",
+    "assets/newsletter-print.css": "c4d16199f4200361de3d553a72ed154a558214bb3accc86549211cb77d095075",
+    "assets/newsletter.css": "3490a5141f67442cff92cbd3cfb2e66cd0d7b01e081b6b1dcc0005efeef131da",
+    "content/issues/2026-11.json": "e3be0f77fb4506b2388dcfebd207b768b69ff6069cdc7116003614faf9471730",
     "reports/2026-11/assets/fake-update-cover.jpg": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122",
     "reports/2026-11/assets/fake-update-phone.jpg": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500",
     "reports/2026-11/assets/outage-global-color-icons.jpg": "5eaca9a62da4ae85702b8aa961d61268d6959b4ce90cef5944862443633f59be",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
-    "reports/2026-11/index.html": "4238b202b4d878a4065b144cf8faec81d58a1c07a663c5c6a1b4f8b6fe46059a",
-    "scripts/build_issue.py": "d4f59922fb905b732ce924c2449adc0ce25124e9556ec3a6c35d2b3fd4759dad",
+    "reports/2026-11/index.html": "ed7363c076190aa5e1368200baa380e330d74ae6c54aa2850a5d2486225867a8",
+    "scripts/build_issue.py": "faca16aa90490ee58b7d248f094866b052f6d4d6e6d68df4637d807b51136b87",
     "scripts/export_issue.py": "55e8a15f7c9904167284c2293c1cc73e78e6319620664deee9766f87d72eacae",
-    "templates/issue.html": "7806202d49090bca77a6a51458e1bdd7a2cfcfbec3ca3d35eb13c857b66138dc",
+    "templates/issue.html": "0b9fd258f3149d2477bfdece26b065ebefbcc049af39794357eb4ad325eb63dc",
     "templates/share.html": "7d3ecc7cb107226211583243ebc9dcdb4bb8cfae4b825498443b0e43cdfc18a6"
   },
   "pdf_structure": {
@@ -24,29 +24,27 @@
     "local_preview_links": 0,
     "blank_text_pages": []
   },
-  "source_revision": "f447ce1c51d2d059e634b966de981cee9b83edf4",
-  "workflow_run": 47220887087,
+  "source_revision": "Sprint 8 candidate based on 02c3ab6; exact sources pinned by source_sha256",
   "artifacts": {
     "reports/2026-11/common-devops-november-2026-current.pdf": {
-      "bytes": 1014751,
-      "sha256": "311134ee263cb231c509d7f0655398232d69e84afbbabf3064e0ac3e2df72d3a"
+      "bytes": 1281697,
+      "sha256": "93019d604a15d1a2fe03d07b6cb4e8036736fa2bda5022893a85430da8eb6926"
     },
     "reports/2026-11/assets/november-share-v3.png": {
-      "bytes": 371149,
-      "sha256": "c29297695e83e53047a0f6481737543230a63296fa2a1aafabe25f4d68ef90bb"
+      "bytes": 417207,
+      "sha256": "507022b161444f230ac044dc64a90198d7898af229361ca62dac1253ca7d1434"
     }
   },
   "visual_review": {
     "status": "accepted",
-    "reviewer": "AI-assisted editorial, art direction, frontend and independent QA review",
-    "reviewed_at_utc": "2026-12-03T22:50:44.539625+00:00",
+    "reviewer": "AI-assisted editorial and simulated specialist review",
+    "reviewed_at_utc": "2026-12-03T23:12:16.188161+00:00",
     "notes": [
-      "All four published PDF pages render pixel-identically to the accepted Sprint 6 PDF using the same renderer and settings. The restored illustrations and colors are preserved.",
-      "Public takeaways, reporting notes, counting-method disclosure and repeated footer remain absent; each feature ends with two concise source links.",
-      "Independent QA inspected all five draft PDF pages, affected page transitions, 320/375 px and 200% text, grayscale and sharing proofs.",
-      "The small comparison now keeps its title, basis, three records, caption and source together. Words and identifiers remain intact on narrow and enlarged views.",
-      "The named comparison scroll region has visible keyboard focus and reaches the Decision column with no page-wide horizontal overflow.",
-      "Published PDF: four pages, eighteen links, no local preview URLs and no blank text pages. Sharing image hash is unchanged from the accepted proof."
+      "Inspected all four actual PDF pages and joins; final render pixels match the inspected proof.",
+      "Outage timeline, statistic and both final links now remain together on page 2.",
+      "Cover, both body illustrations, category colors, workflow tints and direct copy retained. Five complete model records, sources and 18 PDF links intact.",
+      "Desktop/mobile and enlarged-text proofs inspected; visual mutation guards supplement review.",
+      "Share image retains the existing approved cover composition. Print uses system fonts; no reader-study or engagement claim."
     ]
   }
 }

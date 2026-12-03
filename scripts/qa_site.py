@@ -24,8 +24,145 @@ from playwright.sync_api import sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-WIDTHS = [320, 375, 768, 1280]
+WIDTHS = [320, 375, 640, 768, 960, 1280]
 DEFAULT_PAGES = [f"reports/2026-{month}/index.html" for month in ["11", "10", "09"]]
+
+# Deliberately independent of content JSON: removing an approved image from the
+# source must not silently redefine a passing visual contract. New artwork or
+# optimized derivatives require a reviewed update to this explicit contract.
+NOVEMBER_IMAGES = {
+    "fake-update-cover.jpg": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122",
+    "fake-update-phone.jpg": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500",
+    "outage-global-color-icons.jpg": "5eaca9a62da4ae85702b8aa961d61268d6959b4ce90cef5944862443633f59be",
+    "terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
+}
+NOVEMBER_RELEASE_IDS = ["gpt-6-cyber", "claude-fable-5-2", "claude-mythos-5-2", "gpt-6-2-astra", "gpt-6-2-sol"]
+
+
+def november_source_contract(root):
+    data = json.loads((root / "content/issues/2026-11.json").read_text())
+    errors = []
+    for name, expected in NOVEMBER_IMAGES.items():
+        path = root / "reports/2026-11/assets" / name
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            errors.append(f"Approved illustration changed or missing: {name}")
+    records = data["model_releases"]["records"]
+    if [item["id"] for item in records] != NOVEMBER_RELEASE_IDS:
+        errors.append("November must retain all five approved model-release records")
+    return data, errors
+
+
+VISUAL_CONTRACT = r"""({data, media}) => {
+  const errors=[], images=[], categories=[], models=[];
+  const check=(ok,message)=>{if(!ok)errors.push(message);};
+  const visible=el=>{
+    if(!el)return false;
+    const r=el.getBoundingClientRect();
+    if(r.width<1||r.height<1)return false;
+    for(let n=el;n;n=n.parentElement){const s=getComputedStyle(n);
+      if(s.display==='none'||s.visibility!=='visible'||Number(s.opacity)===0||s.contentVisibility==='hidden')return false;}
+    return true;
+  };
+  const norm=value=>(value||'').replace(/\s+/g,' ').trim();
+  const imageContracts=[
+    ['.cover-art img','fake-update-cover.jpg',['fake-update-cover.jpg','fake-update-phone.jpg']],
+    ['#story-2 .story-art img','outage-global-color-icons.jpg',['outage-global-color-icons.jpg']],
+    ['#terminal-bench-science .story-art img','terminal-bench-science-book-of-criticisms.jpg',['terminal-bench-science-book-of-criticisms.jpg']]
+  ];
+  for(const [selector,original,allowed] of imageContracts){
+    const nodes=document.querySelectorAll(selector),img=nodes[0];
+    check(nodes.length===1,`Exactly one approved image required: ${selector}`);
+    if(!img)continue;
+    const src=new URL(img.src).pathname.split('/').pop();
+    const selected=img.currentSrc?new URL(img.currentSrc).pathname.split('/').pop():'';
+    const rect=img.getBoundingClientRect();
+    const usable=visible(img)&&rect.width>=48&&rect.height>=48&&img.complete&&img.naturalWidth>0;
+    check(src===original&&allowed.includes(selected),`Approved image replaced: ${selector}`);
+    check(usable,`Approved image hidden, missing or too small: ${selector}`);
+    for(let n=img;n;n=n.parentElement)check(getComputedStyle(n).filter==='none',`Image filter requires review: ${selector}`);
+    images.push({selector,src,currentSrc:selected,visible:usable,width:rect.width,height:rect.height});
+  }
+  const palettes=[
+    ['security','rgb(132, 53, 44)','rgb(247, 238, 235)'],
+    ['reliability','rgb(38, 91, 85)','rgb(234, 242, 238)'],
+    ['lab','rgb(37, 78, 177)','rgb(237, 241, 248)']
+  ];
+  for(const [key,color,tint] of palettes){
+    const story=document.querySelector(`.story.category-${key}`);
+    check(visible(story),`Missing visible ${key} story`);
+    if(!story)continue;
+    const border=getComputedStyle(story);
+    check(border.borderTopColor===color&&parseFloat(border.borderTopWidth)>0,`${key} story boundary color lost`);
+    for(const selector of ['.eyebrow','.figure-title','.metrics strong']){
+      const nodes=Array.from(story.querySelectorAll(selector));
+      check(nodes.length>0&&nodes.every(el=>visible(el)&&getComputedStyle(el).color===color),`${key} ${selector} accent lost`);
+    }
+    const panel=story.querySelector('.process-figure');
+    check(visible(panel)&&getComputedStyle(panel).backgroundColor===tint,`${key} workflow tint lost`);
+    if(media==='print'&&panel)check(getComputedStyle(panel).printColorAdjust==='exact',`${key} print color preservation lost`);
+    const links=Array.from(story.querySelectorAll('.story-links a'));
+    const expected=data.stories.find(item=>item.id===story.id)?.links||[];
+    check(links.length===2&&expected.length===2&&links.every((a,i)=>visible(a)&&a.href===expected[i].url&&norm(a.textContent)===norm(expected[i].label)),`${key} final source links changed`);
+    categories.push({category:key,border:border.borderTopColor,panel:panel?getComputedStyle(panel).backgroundColor:null});
+  }
+  const body=getComputedStyle(document.body),headline=document.querySelector('h1');
+  const h1=headline?getComputedStyle(headline):null;
+  check(visible(headline), 'Main headline is hidden or missing');
+  check(body.fontFamily.includes(media==='print'?'Arial':'Inter'),`${media} body type family lost`);
+  check(h1&&h1.fontFamily.includes(media==='print'?'Arial':'Barlow Condensed')&&Number(h1.fontWeight)>=700,`${media} display type hierarchy lost`);
+  check(parseFloat(body.fontSize)>=(media==='print'?13:18),`${media} body text shrank below baseline`);
+  const brand=document.querySelector('.wordmark span'),accent=media==='print'?'rgb(37, 78, 177)':'rgb(170, 195, 255)';
+  check(visible(brand)&&getComputedStyle(brand).color===accent,`${media} brand highlight lost`);
+  const entries=Array.from(document.querySelectorAll('#model-releases .release-entry'));
+  const expected=[...data.model_releases.records].sort((a,b)=>a.event_date.localeCompare(b.event_date));
+  check(entries.length===5&&expected.length===5,'All five model releases must remain visible');
+  for(const [i,record] of expected.entries()){
+    const el=entries[i];
+    if(!el){errors.push(`Missing release: ${record.id}`);continue;}
+    check(el.dataset.releaseId===record.id&&visible(el),`Release identity/visibility changed: ${record.id}`);
+    const fields={'.release-identity h3':record.model,'.release-identity p':record.provider,
+      '.release-change':record.change,'.release-access strong':record.status,'.release-access p':record.access,
+      '.release-date span':record.event_type[0].toUpperCase()+record.event_type.slice(1)};
+    for(const [selector,text] of Object.entries(fields)){
+      const node=el.querySelector(selector);
+      check(visible(node)&&norm(node.textContent)===norm(text),`Release ${record.id} field differs: ${selector}`);
+    }
+    const source=el.querySelector('.release-identity a'),date=el.querySelector('time');
+    check(visible(source)&&source.href===record.source_url&&norm(source.textContent)===norm(record.source_label||'Source'),`Release source differs: ${record.id}`);
+    check(visible(date)&&date.getAttribute('datetime')===record.event_date,`Release date differs: ${record.id}`);
+    models.push({id:record.id,source:source?.href});
+  }
+  check(!document.querySelector('.issue-takeaways,.reporting-notes,.research-method,.footer'),'Removed public closing sections returned');
+  return {passed:!errors.length,media,errors,images,categories,models,
+    typography:{body:body.fontFamily,bodySize:body.fontSize,headline:h1?.fontFamily},
+    limitation:'Computed style and content guards supplement actual screenshot and PDF proof review; they are not pixel comparisons or a human usability study.'};
+}"""
+
+
+def story_navigation_check(page, data):
+    """Keyboard-activate authored contents links and verify focusable targets."""
+    results = []
+    # Download checks use pointer clicks. Restore keyboard input modality before
+    # programmatically selecting each link for its Enter/focus-target exercise.
+    page.keyboard.press("Tab")
+    expected = [(story["id"], story.get("nav_label", story["title"])) for story in data["stories"]]
+    expected.append(("model-releases", data["model_releases"].get("nav_label", data["model_releases"]["title"])))
+    for identifier, label in expected:
+        link = page.locator(f'.issue-contents a[href="#{identifier}"]')
+        result = {"target": identifier, "expected_label": label, "passed": False}
+        if link.count() == 1:
+            link.focus()
+            result["label"] = link.inner_text()
+            result["focus_visible"] = link.evaluate("el=>{const s=getComputedStyle(el);return el.matches(':focus-visible')&&s.outlineStyle!=='none'&&parseFloat(s.outlineWidth)>=1;}")
+            link.press("Enter")
+            target = page.locator(f'#{identifier}')
+            result["target_count"] = target.count()
+            if target.count() == 1:
+                result.update(target.evaluate("el=>{const r=el.getBoundingClientRect();return {focused:document.activeElement===el,visible:r.width>0&&r.height>0,within_view:r.top>=-1&&r.top<innerHeight,fragment:location.hash};}"))
+                result["passed"] = (result["label"] == label and result["focus_visible"] and result["focused"]
+                                    and result["visible"] and result["within_view"] and result["fragment"] == f"#{identifier}")
+        results.append(result)
+    return {"passed": all(item["passed"] for item in results), "targets": results}
 
 
 @contextmanager
@@ -189,7 +326,9 @@ def run(root, pages, output, browser_executable=None):
     output.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
     result = {"scope": "Focused newsletter acceptance checks, not a full accessibility audit",
-              "widths": WIDTHS, "pages": [], "passed": True}
+              "widths": WIDTHS, "pages": [], "passed": True,
+              "reflow_method": "640 CSS pixels approximates the layout viewport of a 1280-pixel browser at 200% zoom; browser zoom itself is not automated",
+              "text_enlargement_method": "Computed text sizes doubled separately; this is not browser zoom"}
     with local_server(root) as base, sync_playwright() as playwright:
         options = {"headless": True}
         if browser_executable:
@@ -200,6 +339,12 @@ def run(root, pages, output, browser_executable=None):
             slug = re.sub(r"[^a-zA-Z0-9_-]+", "-", relative.removesuffix("/index.html"))
             record = {"path": relative, "viewports": [], "screenshots": []}
             url = f"{base}/{relative}"
+            maintained = relative == "reports/2026-11/index.html"
+            data = None
+            if maintained:
+                data, errors = november_source_contract(root)
+                record["approved_source_assets"] = {"passed": not errors, "errors": errors}
+                record["protected_visuals"] = []
             for width in WIDTHS:
                 context = browser.new_context(viewport={"width": width, "height": 900},
                                               reduced_motion="reduce", accept_downloads=True)
@@ -208,6 +353,10 @@ def run(root, pages, output, browser_executable=None):
                 load_page(page, url)
                 reading = page.evaluate(READING_CHECK)
                 reading["passed"] = not reading["horizontalOverflow"] and not reading["missingImages"]
+                if maintained:
+                    contract = page.evaluate(VISUAL_CONTRACT, {"data": data, "media": "screen"})
+                    contract["viewport"] = width
+                    record["protected_visuals"].append(contract)
                 record["viewports"].append(reading)
                 image_path = output / f"{slug}-{width}.png"
                 page.screenshot(path=str(image_path), full_page=True)
@@ -222,6 +371,11 @@ def run(root, pages, output, browser_executable=None):
                     for summary in page.locator("details:not([open]) > summary").all():
                         summary.click()
                     record["downloads"] = download_checks(page, base)
+                    if maintained:
+                        record["story_navigation"] = story_navigation_check(page, data)
+                        page.emulate_media(media="print")
+                        record["protected_print_styles"] = page.evaluate(VISUAL_CONTRACT, {"data": data, "media": "print"})
+                        page.emulate_media(media="screen")
                 context.close()
 
             # Freeze computed text sizes before doubling; this exercises the
@@ -232,7 +386,7 @@ def run(root, pages, output, browser_executable=None):
             load_page(page, url)
             page.evaluate("""() => {const sizes=Array.from(document.querySelectorAll('body,body *')).map(e=>[e,parseFloat(getComputedStyle(e).fontSize)]);for(const [e,size] of sizes){if(!e.closest('svg'))e.style.setProperty('font-size',`${size*2}px`,'important');}}""")
             text_check = page.evaluate(READING_CHECK)
-            text_check["method"] = "Every element's pre-enlargement computed font size doubled in an isolated test document"
+            text_check["method"] = "Every element's pre-enlargement computed font size doubled in an isolated test document; text enlargement, not browser zoom"
             text_check["passed"] = not text_check["horizontalOverflow"] and not text_check["missingImages"]
             record["text_200_percent"] = text_check
             enlarged_path = output / f"{slug}-text-200.png"
@@ -244,6 +398,11 @@ def run(root, pages, output, browser_executable=None):
                                 and text_check["passed"]
                                 and all(p["passes"] for p in record["contrast"]["pairs"])
                                 and all(d["passed"] for d in record["downloads"]))
+            if maintained:
+                record["passed"] = (record["passed"] and record["approved_source_assets"]["passed"]
+                                    and all(item["passed"] for item in record["protected_visuals"])
+                                    and record["protected_print_styles"]["passed"]
+                                    and record["story_navigation"]["passed"])
             result["pages"].append(record)
             result["passed"] = result["passed"] and record["passed"]
         browser.close()

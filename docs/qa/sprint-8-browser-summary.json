@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "browser_version": "158.0.8127.89",
+  "widths": [
+    320,
+    375,
+    640,
+    768,
+    960,
+    1280
+  ],
+  "elapsed_seconds": 11.29,
+  "pages": [
+    {
+      "path": "reports/2026-11/index.html",
+      "passed": true
+    },
+    {
+      "path": "reports/2026-10/index.html",
+      "passed": true
+    },
+    {
+      "path": "reports/2026-09/index.html",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Focused automated and simulated visual checks; not a reader study or full accessibility audit.",
+    "640 CSS px models 1280px at 200% zoom; text enlargement is tested separately."
+  ]
+}
