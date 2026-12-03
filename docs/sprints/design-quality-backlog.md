@@ -2,7 +2,7 @@
 
 Approved December 3, 2026. This continues the completed four-sprint roadmap with six AI-assisted delivery increments. The stakeholder authorized implementation, review and publication through Sprint 10.
 
-The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b3367) contains the original review, detailed acceptance criteria, and planning estimates. This repository record maps delivery to source and release evidence. NQ01–NQ12 are complete through PRs #26, #27 and #28; NQ13–NQ22 are delivered through PRs #29 and #30; the sprint records contain review, retrospective and live release evidence.
+The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b3367) contains the original review, detailed acceptance criteria, and planning estimates. This repository record maps delivery to source and release evidence. All 27 items are delivered. PRs #26–30 cover NQ01–NQ22. [Sprint 10](sprint-10.md) records the release and live verification of NQ23–NQ27.
 
 ## Delivery board
 
@@ -31,11 +31,11 @@ The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b33
 | NQ19 | Story-specific sharing assets | 9 | Paid media, ad creative, growth | Done · PR #30; live verified |
 | NQ21 | Measured loading optimization | 9 | Frontend and design engineer | Done · PR #30; live verified |
 | NQ22 | Archive discovery and existing follow channel | 9 | Growth and merchandising | Done · PR #30; live verified |
-| NQ23 | Generate the archives and rehearse a fourth issue | 10 | Design engineer and frontend | Candidate verified locally |
-| NQ24 | Digest context, return route and model-specific sources | 10 | Interaction and UX | Candidate verified locally |
-| NQ25 | Start the research video on reader activation | 10 | Frontend and UI | Candidate verified locally |
-| NQ26 | Read the model card at 300 pixels | 10 | Ad creative and visual | Candidate verified locally |
-| NQ27 | Increase model digest type in the PDF | 10 | Presentation and systems | Candidate verified locally |
+| NQ23 | Generate the archives and rehearse a fourth issue | 10 | Design engineer and frontend | Done · [PR #32](https://github.com/schneidergithub/common-devops-reports/pull/32) · live verified |
+| NQ24 | Digest context, return route and model-specific sources | 10 | Interaction and UX | Done · [PR #32](https://github.com/schneidergithub/common-devops-reports/pull/32) · live verified |
+| NQ25 | Start the research video on reader activation | 10 | Frontend and UI | Done · [PR #32](https://github.com/schneidergithub/common-devops-reports/pull/32) · live verified |
+| NQ26 | Read the model card at 300 pixels | 10 | Ad creative and visual | Done · [PR #32](https://github.com/schneidergithub/common-devops-reports/pull/32) · live verified |
+| NQ27 | Increase model digest type in the PDF | 10 | Presentation and systems | Done · [PR #32](https://github.com/schneidergithub/common-devops-reports/pull/32) · live verified |
 
 ## Sprint goals and planning estimates
 

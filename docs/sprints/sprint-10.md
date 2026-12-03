@@ -1,6 +1,6 @@
 # Newsletter Sprint 10
 
-December 3, 2026 · Release candidate · Based on main `f54158d`
+December 3, 2026 · Released and verified live · Based on main `f54158d`
 
 The stakeholder approved all five items from the [previous sprint review](sprint-10-proposal.md). November remains the current public issue. The December publication exercise used a disposable site copy.
 
@@ -24,3 +24,17 @@ The stakeholder approved all five items from the [previous sprint review](sprint
 - These measurements came from desktop Chrome, including mobile-sized windows. The work included no human reader study or physical-device testing. Request counts and font sizes do not establish engagement or comprehension.
 
 The [candidate evidence](../qa/sprint-10-review.json) includes the archive transitions, browser measurements and playback observations. The [accepted export manifest](../qa/2026-11-export-review.json) identifies the reviewed files.
+
+## Release and live verification
+
+[PR #32](https://github.com/schneidergithub/common-devops-reports/pull/32) passed its [release checks](https://github.com/schneidergithub/common-devops-reports/actions/runs/47231389867) and merged as `a99865a`. The [main quality run](https://github.com/schneidergithub/common-devops-reports/actions/runs/47231654565) and [Pages deployment](https://github.com/schneidergithub/common-devops-reports/actions/runs/47231652953) succeeded.
+
+All 16 checked public URLs returned the reviewed bytes, including both archive indexes, the November issue, shared styles, player script, current PDF, all four cards and their thumbnails. The downloaded PDF contained four pages, 18 links, all five complete model records and their source annotations. The downloaded model thumbnail measured 300×158 pixels.
+
+On the live issue the direct digest link returned keyboard focus to contents at 320 pixels, across 1440, 1920 and 2560 pixel desktops, and at native 200% Chrome zoom. The three illustrations loaded, three category colors were present, and each feature ended in two sources. Both public archive routes still listed November first.
+
+The live video check observed zero player-related requests before activation at both 375×812 and 1920×1080. Playback time advanced after a pointer click on mobile and Enter on desktop. The host's separate Cloudflare script was recorded independently. The scripting-disabled reader retained the direct watch link. The [live verification record](../qa/sprint-10-live.json) contains file hashes, dimensions, accessible names, focus checks and playback observations.
+
+## Retrospective
+
+The fourth-issue rehearsal exercises the publishing transition that a static November snapshot could miss. A second visual run exposed a timing problem in the print test, and waiting for picture decoding made the artwork assertion reliable. The native-size thumbnail proof exposed how much model information a reader can actually see at feed size.
