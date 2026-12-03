@@ -1,0 +1,36 @@
+/* Scoped reading and navigation improvements for historical editions. */
+body.archive-issue { font-size: 1.125rem; line-height: 1.65; }
+.archive-issue a { overflow-wrap: anywhere; text-underline-offset: .2em; }
+.archive-issue a:focus-visible, .archive-issue [tabindex="-1"]:focus-visible { outline: 3px solid #254eb1; outline-offset: 4px; }
+.archive-issue .masthead a:focus-visible { outline-color: #aac3ff; }
+.archive-issue .archive-skip { position: absolute; left: 1rem; top: .5rem; z-index: 10; padding: .65em 1em; background: white; color: #17253b; transform: translateY(-200%); }
+.archive-issue .archive-skip:focus { transform: translateY(0); }
+.archive-issue .publication-links { font-size: .9375rem; line-height: 1.5; gap: .5rem 1.25rem; justify-content: flex-start; }
+.archive-issue .publication-links a { min-height: 2.75rem; }
+.archive-issue .story p, .archive-issue .intro, .archive-issue .record-panel p, .archive-issue .spotlight p, .archive-issue .takeaways p, .archive-issue .models-intro { max-width: 72ch; }
+.archive-issue .story h2, .archive-issue .story h3, .archive-issue h1 { overflow-wrap: anywhere; }
+.archive-issue .intro { font-size: 1.125rem; line-height: 1.65; }
+.archive-issue .reporting, .archive-issue .sources, .archive-issue .source, .archive-issue footer, .archive-issue .label, .archive-issue .release-note { font-size: .875rem; line-height: 1.6; }
+.archive-issue .source-grid, .archive-issue .grid, .archive-issue .stories { min-width: 0; }
+.archive-issue .source-grid > *, .archive-issue .grid > *, .archive-issue .stories > * { min-width: 0; }
+.archive-issue .table-wrap { max-width: 100%; }
+.archive-issue .brand, .archive-issue .tracks, .archive-issue .pagehead { flex-wrap: wrap; }
+.archive-issue img, .archive-issue iframe { max-width: 100%; }
+@media (max-width: 48rem) {
+  .archive-issue .grid, .archive-issue .stories, .archive-issue .source-grid { grid-template-columns: minmax(0, 1fr); }
+  .archive-issue .wrap { margin: 0; box-shadow: none; }
+  .archive-issue .brand { gap: .5rem 1rem; }
+  .archive-issue .watch-links { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 23.4375rem) {
+  .archive-issue .sheet { padding-inline: 1rem; }
+  .archive-issue .sheet .masthead { margin-inline: -1rem; padding-inline: 1rem; }
+  .archive-issue .content, .archive-issue > .wrap > article > .masthead { padding-inline: 1rem; }
+  .archive-issue .publication-links { gap: .25rem 1rem; }
+  .archive-issue .watch-panel, .archive-issue .spotlight, .archive-issue .record-panel { padding-inline: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  body.archive-issue { font-size: 10pt; line-height: 1.45; }
+  .archive-issue .archive-skip { display: none; }
+}

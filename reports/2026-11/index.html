@@ -4,134 +4,78 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A fake security update ran on nearly 3,000 servers | Common DevOps</title>
-<meta name="description" content="A fake security update, a Microsoft 365 outage, and our Terminal-Bench-Science announcement.">
+<meta name="description" content="A compromised security update, Microsoft 365 resilience lessons, and our Terminal-Bench-Science research contribution.">
 <link rel="canonical" href="https://www.aaronschneider.org/common-devops-reports/reports/2026-11/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Common DevOps">
 <meta property="og:title" content="A fake security update ran on nearly 3,000 servers">
-<meta property="og:description" content="The fake cPGuard update used administrator privileges to collect SSH keys and database passwords.">
+<meta property="og:description" content="A compromised security update, Microsoft 365 resilience lessons, and our Terminal-Bench-Science research contribution.">
 <meta property="og:url" content="https://www.aaronschneider.org/common-devops-reports/reports/2026-11/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A fake security update ran on nearly 3,000 servers">
+<meta name="twitter:description" content="A compromised security update, Microsoft 365 resilience lessons, and our Terminal-Bench-Science research contribution.">
 <meta property="og:image" content="https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/november-share-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Common DevOps cover. A fake security update ran on nearly 3,000 servers. A package marked with a blue check spills silver keys.">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/november-share-v2.jpg">
+<meta name="twitter:image:alt" content="Common DevOps cover. A fake security update ran on nearly 3,000 servers. A package marked with a blue check spills silver keys.">
+<meta property="article:modified_time" content="2026-12-03">
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;family=Inter:wght@400;500;700&amp;display=swap">
-<link rel="stylesheet" href="november.css?v=11">
+<link rel="stylesheet" href="../../assets/newsletter.css?v=1">
 </head>
-<body id="top">
+<body class="newsletter" id="top">
 <a class="skip" href="#cover-title">Skip to the report headline</a>
-<header class="opening"><div class="bar"><div class="shell bar-inner">
-  <strong class="wordmark">Common <span>DevOps</span></strong>
-  <time class="issue-date" datetime="2026-11"><span class="issue-month">November</span> <span class="issue-year">2026</span></time>
-</div></div>
-<div class="cover shell">
-  <div class="cover-text">
-    <h1 id="cover-title" tabindex="-1">A fake security update ran on <span>nearly 3,000</span> servers</h1>
-    <p class="deck">The fake cPGuard update used administrator privileges to collect SSH keys and database passwords.</p>
-  </div>
-  <figure class="cover-art">
-    <picture>
-      <source media="(max-width: 900px)" srcset="assets/fake-update-phone.jpg">
-      <img src="assets/fake-update-cover.jpg" width="960" height="1200" fetchpriority="high" alt="A box marked as approved spills silver keys through a red-lit opening.">
-    </picture>
-  </figure>
-</div></header>
-<main class="shell"><article>
-<nav class="issue-nav" aria-label="Report navigation">
-  <a href="../../">Newsletter archive</a>
-  <a href="../2026-10/" rel="prev">Previous issue: October 2026</a>
-</nav>
-<div class="issue-intro">
-  <p>November’s stories ask what makes a system worth trusting. A compromised update channel turned security software into a route for credential theft. A Microsoft 365 outage exposed a gap between testing and production. Our Terminal-Bench-Science contribution brings the same question to AI research: how do we check the process behind an apparently correct result? This issue looks at how teams can validate the systems they depend on.</p>
-</div>
-<div class="stories">
-<section class="story story-panel" id="story-5" tabindex="-1" aria-labelledby="lead">
-  <div class="lead-heading">
-    <h2 id="lead">Fake update for OPSSHIELD’s cPGuard exposed server credentials</h2>
-    <time class="story-date" datetime="2026-11-02">Nov <span class="day">2</span><span class="sr-only">, 2026</span></time>
-  </div>
-  <div class="lead-details">
-    <p>OPSSHIELD says an attacker compromised its billing and licensing server, stole an update-storage key, and used it to publish a malicious cPGuard update. About 2,950 customer servers ran it between 02:08 and 03:20 UTC on November 2.</p>
-    <p>Running as root, the script copied sensitive files, including SSH keys and database credentials. OPSSHIELD also reported the theft of about 7,900 billing-account records. Its logs did not capture the exact request used to gain initial access.</p>
-    <p>Corrective updates removed known malicious components. The vendor also advises rotating exposed credentials, replacing affected SSH keys, and removing the old public keys from systems that trusted them. Deleting malware does not invalidate copies of a secret.</p>
-    <p class="source"><a href="https://opsshield.com/notice/security-incident-disclosure-servermanage.html">OPSSHIELD incident disclosure, November 3</a></p>
-    <p class="related">Earlier coverage: <a href="../2026-09/#node-ipc">the node-ipc investigation</a> and <a href="../2026-10/#story-7">LiteLLM’s compromised release process</a>.</p>
-  </div>
-</section>
-<section class="story story-panel" id="story-2" tabindex="-1" aria-labelledby="outage">
-  <h2 id="outage">How a gateway failure spread across Microsoft 365</h2>
-  <div class="story-date"><time datetime="2026-11-12">Nov <span class="day">12</span></time><span class="day" aria-hidden="true">–</span><span class="sr-only"> through November </span><time datetime="2026-11-14"><span class="day">14</span><span class="sr-only">, 2026</span></time></div>
-  <div class="outage-layout">
-    <div class="outage-copy">
-      <p>Outlook users lost mailbox access or faced delayed messages. Microsoft says a Windows defect on Exchange Online’s gateways was exposed by reduced capacity, redirected Teams traffic, and peak demand. Nearly 14% of gateway capacity was offline for routine updates. Automatic rerouting pushed more traffic to remaining gateways, spreading failures worldwide in about two hours.</p>
-      <p>Active customer disruption lasted from November 12 at 16:20 UTC to November 13 at 16:10 UTC. Microsoft declared the incident resolved on November 14 after monitoring. All queued enterprise messages were delivered; some messages sent to consumer mailboxes inactive for more than 30 days expired.</p>
-      <p>The defect affected newer hardware. Microsoft’s load tests used older machines with fewer cores and different traffic conditions, reducing the chance of exposing it.</p>
-      <p class="source"><a href="https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf">Microsoft report EX1550543/MO1550821, November 20 (PDF hosted by 365fanatic)</a></p>
+
+<header class="opening">
+  <div class="bar"><div class="shell bar-inner">
+    <a class="wordmark" href="../../" aria-label="Common DevOps newsletter archive">Common <span>DevOps</span></a>
+    <time class="issue-date" datetime="2026-11"><span class="issue-month">November</span> <span class="issue-year">2026</span></time>
+  </div></div>
+  <div class="cover shell">
+    <div class="cover-text">
+      <h1 id="cover-title" tabindex="-1">A fake security update ran on <span>nearly 3,000</span> servers</h1>
+      <p class="deck">The fake cPGuard update used administrator privileges to collect SSH keys and database passwords.</p>
     </div>
-    <div class="outage-visual">
-      <figure class="outage-art">
-        <img src="assets/outage-global-color-icons.jpg" width="1200" height="800" loading="lazy" alt="World map with arcs extending from North America, above symbols for email, meetings, and documents.">
-        <figcaption class="outage-caption">
-          <p class="outage-spread"><strong>Global in about 2 hours</strong><span>The arcs illustrate how disruption spread from North America.</span></p>
-        </figcaption>
-      </figure>
-      <dl class="outage-impact" aria-label="Outage impact">
-        <div><dt>Active customer disruption</dt><dd>23 hr 50 min</dd></div>
-        <div><dt>North American gateways down at peak</dt><dd>More than 80%</dd></div>
-      </dl>
-    </div>
+    <figure class="cover-art"><picture><source media="(max-width: 900px)" srcset="assets/fake-update-phone.jpg"><img src="assets/fake-update-cover.jpg" width="960" height="1200" fetchpriority="high" alt="A box marked as approved spills silver keys through a red-lit opening."></picture></figure>
   </div>
+</header>
+<main class="shell" id="main-content"><article>
+  <nav class="issue-nav" aria-label="Report navigation"><a href="../../">Newsletter archive</a>
+<a href="../2026-10/" rel="prev">Previous issue: October 2026</a></nav>
+  <div class="issue-intro"><p>November’s stories ask what makes a system worth trusting. A compromised update channel turned security software into a route for credential theft. A Microsoft 365 outage exposed a gap between testing and production. Our Terminal-Bench-Science contribution brings the same question to AI research: how do we check the process behind an apparently correct result? This issue looks at how teams can validate the systems they depend on.</p></div>
+  <div class="stories"><section class="story category-security" id="story-5" tabindex="-1" aria-labelledby="lead">
+<header class="story-heading"><p class="eyebrow">Security</p><h2 id="lead">Fake update for OPSSHIELD’s cPGuard exposed server credentials</h2><p class="story-date"><time datetime="2026-11-02">November 2, 2026</time></p></header>
+<div class="story-layout"><div class="story-copy"><p>OPSSHIELD says an attacker compromised its billing and licensing server, stole an update-storage key, and used it to publish a malicious cPGuard update. About 2,950 customer servers ran it between 02:08 and 03:20 UTC on November 2.</p>
+<p>Running as root, the script copied sensitive files, including SSH keys and database credentials. OPSSHIELD also reported the theft of about 7,900 billing-account records. Its logs did not capture the exact request used to gain initial access.</p>
+<p>Corrective updates removed known malicious components. The vendor also advises rotating exposed credentials, replacing affected SSH keys, and removing the old public keys from systems that trusted them. Deleting malware does not invalidate copies of a secret.</p><p class="source"><a href="https://opsshield.com/notice/security-incident-disclosure-servermanage.html">OPSSHIELD incident disclosure, November 3</a></p><p class="related">Earlier coverage: <a href="../2026-09/#node-ipc">the node-ipc investigation</a> and <a href="../2026-10/#story-7">LiteLLM’s compromised release process</a>.</p></div></div>
+
 </section>
-<section class="story announcement" id="terminal-bench-science" tabindex="-1" aria-labelledby="announcement-title">
-  <div class="bench-heading">
-    <p class="eyebrow">From the Common DevOps Lab</p>
-    <h2 id="announcement-title">Our work is in <span>Terminal-Bench-Science</span></h2>
-    <div class="story-date"><span class="sr-only">Merged </span><time datetime="2026-11-07T04:47:14Z">Nov <span class="day">7</span><span class="sr-only">, 2026 (UTC)</span></time><span class="merge-note" aria-hidden="true"> · Merged (UTC)</span>
-    </div>
-  </div>
-  <div class="bench-opening">
-    <p>Could an AI agent reconstruct a published finding about <a href="https://www.youtube.com/watch?v=e26_SSPpOP0">executive function in major depressive disorder</a> by going back to the original studies?</p>
-    <p>That’s the task we built for Terminal-Bench-Science, a benchmark for AI agents doing scientific research. Agents retrace part of a 2013 meta-analysis of executive function in people with major depressive disorder. They have to find the original papers, decide which comparisons qualify, and calculate the differences between groups.</p>
-    <p><a href="https://github.com/harbor-framework/terminal-bench-science/pull/1513">MDD Executive Function</a>, co-authored by <a href="https://github.com/harbor-framework/terminal-bench-science/blob/0c9b52723f35d39505b57e349c403dc9bdc66e46/tasks/life-sciences/neuroscience/mdd-executive-function/task.toml">Ian Miller and Aaron Schneider</a>, was accepted into the project through this merged pull request. Task acceptance is a separate milestone from the release of the full benchmark and its research paper.</p>
-    <p>A correct calculation can still use an ineligible comparison. The review examined both agent behavior and the evaluation: whether the instructions made the required decisions discoverable, and whether the grader accepted defensible interpretations.</p>
-    <p class="source"><a href="https://github.com/harbor-framework/terminal-bench-science/blob/0c9b52723f35d39505b57e349c403dc9bdc66e46/tasks/life-sciences/neuroscience/mdd-executive-function/instruction.md">Merged task instructions</a> · <a href="https://github.com/harbor-framework/terminal-bench-science/pull/1513#issuecomment-6702081852">Review discussion of an alternative interpretation</a></p>
-  </div>
-  <figure class="announcement-art">
-      <img src="assets/terminal-bench-science-book-of-criticisms.jpg" width="1536" height="1024" loading="lazy" alt="Five smiling men and two frowning androids watch a tiny blue robot type at a burning computer. The men have green checks, the androids have red Xs, and one holds a thick Book of Criticisms.">
-  </figure>
-  <div class="bench-review">
-    <p>From opening to merge, the pull request took about 80 days. Our December 3 snapshot captured 230 discussion comments and 41 automated job-analysis summaries, including partial or failed analyses.</p>
-    <p>Across 136 reported trial entries, 124 included numeric costs totaling <strong>$569.47 USD</strong>. Twelve entries had no reported cost. These development-run costs are not the project’s total expenditure.</p>
-    <p class="source"><a href="#research-method">Research data and counting method</a></p>
-  </div>
-  <figure class="announcement-film">
-    <iframe class="announcement-video" src="https://www.youtube.com/embed/Qt2BdoXe4QI" title="Common DevOps discusses its acceptance into Terminal-Bench-Science" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-  </figure>
+<section class="story category-reliability" id="story-2" tabindex="-1" aria-labelledby="outage">
+<header class="story-heading"><p class="eyebrow">Reliability</p><h2 id="outage">How a gateway failure spread across Microsoft 365</h2><p class="story-date"><time datetime="2026-11-12">November 12</time>–<time datetime="2026-11-14">14, 2026</time></p></header>
+<div class="story-layout has-art"><div class="story-copy"><p>Outlook users lost mailbox access or faced delayed messages. Microsoft says a Windows defect on Exchange Online’s gateways was exposed by reduced capacity, redirected Teams traffic, and peak demand. Nearly 14% of gateway capacity was offline for routine updates. Automatic rerouting pushed more traffic to remaining gateways, spreading failures worldwide in about two hours.</p>
+<p>Active customer disruption lasted from November 12 at 16:20 UTC to November 13 at 16:10 UTC. Microsoft declared the incident resolved on November 14 after monitoring. All queued enterprise messages were delivered; some messages sent to consumer mailboxes inactive for more than 30 days expired.</p>
+<p>The defect affected newer hardware. Microsoft’s load tests used older machines with fewer cores and different traffic conditions, reducing the chance of exposing it.</p><p class="source"><a href="https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf">Microsoft report EX1550543/MO1550821, November 20 (PDF hosted by 365fanatic)</a></p></div><figure class="story-art"><picture><img src="assets/outage-global-color-icons.jpg" width="1200" height="800" loading="lazy" alt="World map with arcs extending from North America, above symbols for email, meetings, and documents."></picture><figcaption><strong>Global in about 2 hours.</strong> The arcs illustrate how disruption spread from North America.</figcaption></figure></div>
+<dl class="metrics" aria-label="How a gateway failure spread across Microsoft 365: key figures"><div><dt>Active customer disruption</dt><dd><strong>23 hr 50 min</strong><span class="metric-note">November 12, 16:20 UTC to November 13, 16:10 UTC.</span></dd></div><div><dt>North American gateways unresponsive at peak</dt><dd><strong>More than 80%</strong><span class="metric-note">Peak regional impact in Microsoft’s incident report.</span></dd></div></dl>
 </section>
-</div>
-<section class="issue-takeaways" aria-labelledby="takeaways-title">
-  <h2 id="takeaways-title">Engineering takeaways</h2>
-  <ul>
-    <li><strong>Follow the exposed trust.</strong> A compromised credential can still work after malware is removed. Recovery must cover the systems that accepted it.</li>
-    <li><strong>Test the conditions that fail together.</strong> Include production-like hardware, peak demand, reduced capacity, and rerouted traffic in resilience exercises.</li>
-    <li><strong>Review the method behind the answer.</strong> Scientific evaluation needs explicit inclusion rules and traceable evidence alongside numerical checks.</li>
-  </ul>
-  <p class="reporting-note">These takeaways are Common DevOps editorial analysis of the sources linked above.</p>
-</section>
-<section class="reporting-notes" aria-labelledby="reporting-title">
-  <h2 id="reporting-title">Sources and reporting notes</h2>
-  <p>Coverage: November 1–30, 2026. Incident findings are attributed to the reporting organizations. Event dates and source publication dates are identified separately; times are UTC where shown.</p>
-  <p>Updated <time datetime="2026-12-03">December 3, 2026</time>: clarified Microsoft’s mail-delivery exceptions and recovery timeline. The research cost total now includes seven entries displayed in cents, correcting $568.79 across 117 entries to $569.47 across 124 entries with reported costs.</p>
-  <details class="research-method" id="research-method">
-    <summary>Research data and counting method</summary>
-    <p>The research figures use public pull-request records collected on December 3, 2026. Included trial-result posts were created between August 18 and November 7, before the merge, but their current text may contain later edits.</p>
-    <p>We count reported trial entries across ordinary, hinted, and adversarial development runs. Numeric costs include dollar and cent formats and four explicit zero values. Missing costs remain unknown. The total excludes aggregate averages, automated analysis costs, CI costs, human time, and other unreported expenses. Available identifiers showed no duplicates, but do not establish an independent execution count for every entry.</p>
-    <p><a href="./pr1513-evidence-2026-12-03.json" download>Public evidence snapshot (JSON)</a> · <a href="https://github.com/schneidergithub/common-devops-reports/blob/main/docs/editorial/2026-11-source-register.md">Source register and metric definitions</a></p>
-  </details>
-</section>
-</article>
-</main>
+<section class="story category-lab" id="terminal-bench-science" tabindex="-1" aria-labelledby="announcement-title">
+<header class="story-heading"><p class="eyebrow">From the Common DevOps Lab</p><h2 id="announcement-title">Our work is in Terminal-Bench-Science</h2><p class="story-date">Task merged · <time datetime="2026-11-07T04:47:14Z">November 7, 2026 UTC</time></p></header>
+<div class="story-layout has-art"><div class="story-copy"><p>Could an AI agent reconstruct a published finding about <a href="https://www.youtube.com/watch?v=e26_SSPpOP0">executive function in major depressive disorder</a> by going back to the original studies?</p>
+<p>That’s the task we built for Terminal-Bench-Science, a benchmark for AI agents doing scientific research. Agents retrace part of a 2013 meta-analysis of executive function in people with major depressive disorder. They have to find the original papers, decide which comparisons qualify, and calculate the differences between groups.</p>
+<p><a href="https://github.com/harbor-framework/terminal-bench-science/pull/1513">MDD Executive Function</a>, co-authored by <a href="https://github.com/harbor-framework/terminal-bench-science/blob/0c9b52723f35d39505b57e349c403dc9bdc66e46/tasks/life-sciences/neuroscience/mdd-executive-function/task.toml">Ian Miller and Aaron Schneider</a>, was accepted into the project through this merged pull request.</p></div><figure class="story-art"><picture><img src="assets/terminal-bench-science-book-of-criticisms.jpg" width="1536" height="1024" loading="lazy" alt="Five smiling men and two frowning androids watch a tiny blue robot type at a burning computer. The men have green checks, the androids have red Xs, and one holds a thick Book of Criticisms."></picture><figcaption>Review examines the reasoning behind a result.</figcaption></figure></div>
+<div class="story-followup"><p>From opening to merge, the pull request took about 80 days. Our December 3 snapshot captured 230 discussion comments and 41 automated job-analysis summaries, including partial or failed analyses.</p>
+<p>The 124 trial entries with reported costs totaled <strong>$569.47</strong>.</p>
+<p><a href="#research-method">Research data and counting method</a></p></div><figure class="story-film"><iframe src="https://www.youtube.com/embed/Qt2BdoXe4QI" title="Common DevOps discusses its acceptance into Terminal-Bench-Science" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe><figcaption><a href="https://www.youtube.com/watch?v=Qt2BdoXe4QI">Common DevOps discusses its acceptance into Terminal-Bench-Science</a></figcaption></figure>
+</section></div>
+
+<section class="issue-takeaways" aria-labelledby="takeaways-title"><h2 id="takeaways-title">Engineering takeaways</h2><ul><li><strong>Follow the exposed trust.</strong> A compromised credential can still work after malware is removed. Recovery must cover the systems that accepted it.</li><li><strong>Test the conditions that fail together.</strong> Include production-like hardware, peak demand, reduced capacity, and rerouted traffic in resilience exercises.</li><li><strong>Review the method behind the answer.</strong> Scientific evaluation needs explicit inclusion rules and traceable evidence alongside numerical checks.</li></ul><p class="reporting-note">These takeaways are Common DevOps editorial analysis of the sources linked above.</p></section>
+<section class="reporting-notes" aria-labelledby="reporting-title"><h2 id="reporting-title">Sources and reporting notes</h2><p>Coverage: November 1–30, 2026. Incident findings are attributed to the reporting organizations. Event dates and source publication dates are identified separately; times are UTC where shown.</p>
+<p>Updated <time datetime="2026-12-03">December 3, 2026</time>: clarified Microsoft’s mail-delivery exceptions and recovery timeline. The research cost total now includes seven entries displayed in cents, correcting $568.79 across 117 entries to $569.47 across 124 entries with reported costs.</p>
+<p>Research milestone: the MDD Executive Function task was accepted through pull request #1513. The benchmark and its research paper have separate release milestones.</p><details class="research-method" id="research-method"><summary>Research data and counting method</summary><p>The research figures use public pull-request records collected on December 3, 2026. Included trial-result posts were created between August 18 and November 7, before the merge, but their current text may contain later edits.</p>
+<p>We count reported trial entries across ordinary, hinted, and adversarial development runs. Numeric costs include dollar and cent formats and four explicit zero values. Missing costs remain unknown. The total excludes aggregate averages, automated analysis costs, CI costs, human time, and other unreported expenses. Available identifiers showed no duplicates, but do not establish an independent execution count for every entry.</p>
+<p><a href="pr1513-evidence-2026-12-03.json" download>Public evidence snapshot (JSON)</a> · <a href="https://github.com/schneidergithub/common-devops-reports/blob/main/docs/editorial/2026-11-source-register.md">Source register and metric definitions</a></p></details></section>
+</article></main>
 <footer class="shell footer"><strong>Common DevOps</strong><a href="../../">Newsletter archive</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
