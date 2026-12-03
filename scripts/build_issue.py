@@ -270,7 +270,7 @@ def validate(data):
             raise ValueError(f"{key} must be a boolean")
     if not data["canonical"].startswith("https://"):
         raise ValueError("canonical must be an absolute HTTPS URL")
-    ids = {"top", "cover-title", "main-content", "takeaways-title", "reporting-title", "briefs-title", "model-releases", "model-releases-title"}
+    ids = {"top", "cover-title", "main-content", "takeaways-title", "reporting-title", "briefs-title", "model-releases", "model-releases-title", "issue-contents"}
     draft = data.get("status", "draft") == "draft"
     for story in data["stories"]:
         for key in ("id", "heading_id", "title", "category", "paragraphs"):
@@ -474,8 +474,8 @@ def render_issue(data, output_path=None):
             for row in records:
                 when = calendar_date(row["event_date"], "event_date")
                 rows.append(f'<li class="release-entry" data-release-id="{esc(row["id"])}"><div class="release-date"><time datetime="{esc(row["event_date"])}">{calendar.month_abbr[when.month]} {when.day}</time><span>{esc(row["event_type"].capitalize())}</span></div><div class="release-identity"><h3>{esc(row["model"])}</h3><p>{esc(row["provider"])}</p><a href="{esc(rebase(row["source_url"]))}">{esc(row.get("source_label", "Source"))}</a></div><p class="release-change">{esc(row["change"])}</p><div class="release-access"><strong>{esc(row["status"])}</strong><p>{esc(row["access"])}</p></div></li>')
-            content = '<ol class="release-list">' + "".join(rows) + '</ol>'
-        return f'<section class="model-releases" id="model-releases" aria-labelledby="model-releases-title"><h2 id="model-releases-title">{esc(module["title"])}</h2>{reference}{content}</section>'
+            content = '<div class="release-headings" aria-hidden="true"><span>Event date</span><span>Model / provider</span><span>Practical change</span><span>Status / access</span></div><ol class="release-list">' + "".join(rows) + '</ol>'
+        return f'<section class="model-releases" id="model-releases" tabindex="-1" aria-labelledby="model-releases-title"><h2 id="model-releases-title">{esc(module["title"])}</h2>{reference}{content}</section>'
 
     def comparison(item, scope, show_sources=True):
         if not item:
@@ -514,7 +514,7 @@ def render_issue(data, output_path=None):
             video = f'<figure class="story-film"><iframe src="{esc(v["src"])}" title="{esc(v["title"])}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe><figcaption><a href="{esc(v["url"])}">{esc(v["title"])}</a></figcaption></figure>'
         links = '<div class="story-links">' + "".join(f'<a href="{esc(rebase(link["url"]))}">{esc(link["label"])}</a>' for link in story["links"]) + '</div>' if "links" in story else ""
         return f'''<section class="story category-{category}" id="{esc(story["id"])}" tabindex="-1" aria-labelledby="{esc(story["heading_id"])}">
-<header class="story-heading"><p class="eyebrow">{esc(story["category"])}</p><h2 id="{esc(story["heading_id"])}">{esc(story["title"])}</h2>{date}</header>
+<header class="story-heading"><p class="eyebrow">{esc(story["category"])}</p><h2 id="{esc(story["heading_id"])}">{esc(story["title"])}</h2>{date}<a class="back-to-contents" href="#issue-contents">In this issue</a></header>
 <div class="story-layout{media_class}"><div class="story-copy">{prose}</div>{art}</div>
 {chronology}{explanation}{comparison_table}{after}{figures}{video}{links}
 </section>'''
@@ -527,16 +527,16 @@ def render_issue(data, output_path=None):
     if pdf:
         nav.append(f'<a href="{esc(rebase(pdf["href"]))}" download>{esc(pdf.get("label", "Download current PDF"))}</a>')
     topics = [
-        f'<li><a href="#{esc(story["id"])}">{esc(story.get("nav_label", story["category"]))}</a></li>'
+        f'<li class="category-{esc(story.get("category_key", "general"))}"><a href="#{esc(story["id"])}">{esc(story.get("nav_label", story["title"]))}</a></li>'
         for story in data["stories"]
     ]
     if model_releases:
-        topics.append('<li><a href="#model-releases">Model releases</a></li>')
+        topics.append(f'<li class="category-lab"><a href="#model-releases">{esc(model_releases.get("nav_label", model_releases["title"]))}</a></li>')
     if data.get("briefs"):
         topics.append('<li><a href="#briefs-title">In brief</a></li>')
     if data.get("takeaways") and data.get("show_takeaways", True):
         topics.append('<li><a href="#takeaways-title">Takeaways</a></li>')
-    contents = '<nav class="issue-contents" aria-label="In this issue"><span>In this issue</span><ul>' + "".join(topics) + '</ul></nav>'
+    contents = '<nav class="issue-contents" id="issue-contents" tabindex="-1" aria-label="In this issue"><span>In this issue</span><ul>' + "".join(topics) + '</ul></nav>'
     takeaways = ""
     if data.get("takeaways") and data.get("show_takeaways", True):
         items = "".join(f"<li>{rich(item)}</li>" for item in data["takeaways"])
@@ -576,8 +576,8 @@ def render_issue(data, output_path=None):
         "page_title":esc(data["title"] + " | Common DevOps"), "description":esc(data["description"]),
         "canonical":esc(data["canonical"]), "social_metadata":"\n".join(social),
         "robots_metadata":'<meta name="robots" content="noindex, nofollow">' if draft else "",
-        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=4",
-        "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=4",
+        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=5",
+        "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=5",
         "draft_banner":'<aside class="draft-banner">Production rehearsal · Sample content · Not a published issue</aside>' if draft else "",
         "archive_url":esc(rebase("../../")), "issue":esc(data["issue"]), "month":esc(data["month"]), "year":esc(data["year"]),
         "title_html":rich(data.get("title_html", esc(data["title"]))), "deck":esc(data["deck"]), "cover":picture(data.get("cover"), cover=True),
