@@ -95,11 +95,8 @@ main a, .footer a { color: var(--link); }
 }
 
 .announcement-art { max-width: 765px; margin: var(--media-gap) 0; }
-.announcement-art a { display: block; text-decoration: none; }
 .announcement-art img { display: block; width: 100%; height: auto; }
-.announcement-art a span { display: block; padding-top: 6px; font-size: 14px; line-height: 1.4; text-decoration: underline; }
 .announcement-film { max-width: 66ch; margin-top: var(--media-gap); }
-.video-caption { margin-bottom: 6px; font-size: 14px; line-height: 1.4; font-weight: 700; }
 .announcement-video { display: block; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; background: var(--ink); }
 
 .story > p + p:not(.source) { margin-top: 16px; }
