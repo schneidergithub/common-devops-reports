@@ -9,70 +9,92 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Common DevOps">
 <meta property="og:title" content="A fake security update ran on nearly 3,000 servers">
-<meta property="og:description" content="A fake security update, a Microsoft 365 outage, and our Terminal-Bench-Science announcement.">
+<meta property="og:description" content="The fake cPGuard update used administrator privileges to collect SSH keys and database passwords.">
 <meta property="og:url" content="https://www.aaronschneider.org/common-devops-reports/reports/2026-11/">
-<meta property="og:image" content="https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/november-share.jpg">
+<meta property="og:image" content="https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/november-share-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A package with a blue checkmark spills silver keys beside the fake security update headline.">
+<meta property="og:image:alt" content="Common DevOps cover. A fake security update ran on nearly 3,000 servers. A package marked with a blue check spills silver keys.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;family=Inter:wght@400;500;700&amp;display=swap">
-<link rel="stylesheet" href="november.css?v=5">
+<link rel="stylesheet" href="november.css?v=7">
 </head>
 <body id="top">
-<a class="skip" href="#story-5">Skip to the lead story</a>
-<div class="opening"><header class="bar"><div class="shell bar-inner">
+<a class="skip" href="#cover-title">Skip to the report headline</a>
+<header class="opening"><div class="bar"><div class="shell bar-inner">
   <strong class="wordmark">Common <span>DevOps</span></strong>
-  <time class="issue-date" datetime="2026-11">November 2026</time>
-</div></header>
-<header class="cover shell">
+  <time class="issue-date" datetime="2026-11"><span class="issue-month">November</span> <span class="issue-year">2026</span></time>
+</div></div>
+<div class="cover shell">
   <div class="cover-text">
-    <h1>A fake security update ran on <span>nearly 3,000</span> servers</h1>
+    <h1 id="cover-title" tabindex="-1">A fake security update ran on <span>nearly 3,000</span> servers</h1>
     <p class="deck">The fake cPGuard update used administrator privileges to collect SSH keys and database passwords.</p>
-    <a class="jump" href="#story-5">Read what happened <span aria-hidden="true">↓</span></a>
   </div>
   <figure class="cover-art">
     <picture>
-      <source media="(max-width: 700px)" srcset="assets/fake-update-phone.jpg">
+      <source media="(max-width: 900px)" srcset="assets/fake-update-phone.jpg">
       <img src="assets/fake-update-cover.jpg" width="960" height="1200" fetchpriority="high" alt="A box marked as approved spills silver keys through a red-lit opening.">
     </picture>
   </figure>
-</header></div>
+</div></header>
 <main class="shell"><article>
 <div class="stories">
 <section class="story story-panel" id="story-5" tabindex="-1" aria-labelledby="lead">
-  <h2 id="lead">Fake update for OPSSHIELD’s cPGuard exposed server credentials</h2>
-  <time class="story-date" datetime="2026-11-02">November 2, 2026</time>
-  <p>The fake cPGuard update ran with administrator privileges and exposed credentials, including SSH keys and database passwords. A clean update removed the malicious files. Operators still had to revoke and replace any exposed credentials because attackers could keep using copies.</p>
-  <p class="source"><a href="https://opsshield.com/notice/security-incident-disclosure-servermanage.html">OPSSHIELD disclosure</a></p>
+  <div class="lead-heading">
+    <h2 id="lead">Fake update for OPSSHIELD’s cPGuard exposed server credentials</h2>
+    <time class="story-date" datetime="2026-11-02">Nov <span class="day">2</span><span class="sr-only">, 2026</span></time>
+  </div>
+  <div class="lead-details">
+    <p>A clean update removed the malicious files. Operators still had to revoke and replace the exposed credentials because attackers could keep using copies.</p>
+    <p class="source"><a href="https://opsshield.com/notice/security-incident-disclosure-servermanage.html">OPSSHIELD disclosure</a></p>
+  </div>
 </section>
 <section class="story story-panel" id="story-2" tabindex="-1" aria-labelledby="outage">
   <h2 id="outage">How a gateway failure spread across Microsoft 365</h2>
-  <div class="story-date"><time datetime="2026-11-12">November 12</time> to <time datetime="2026-11-14">14, 2026</time></div>
-  <p>Nearly 14% of gateway capacity was offline for planned maintenance when rerouted Teams traffic met peak North American demand. Under that load, a dormant Windows bug made Exchange Online gateways unresponsive. Automatic traffic shifts then spread the disruption to other regions.</p>
-  <p>Outlook users lost mailbox access or saw delays. Features in Teams, SharePoint, and OneDrive that rely on Exchange Online were also affected. Microsoft patched and restarted the gateways. Active disruption ended just under 24 hours after it began. Microsoft declared the incident resolved on November 14 and said all queued email was delivered.</p>
-  <figure class="outage-art">
-    <img src="assets/outage-global-color-icons.jpg" width="1200" height="800" loading="lazy" alt="Illustrated world map showing the disruption spreading from North America to other regions, above symbols for email, meetings, and documents.">
-    <figcaption class="outage-caption">
-      <p class="outage-spread"><strong>Global in about 2 hours</strong><span>From North American failures to worldwide impact.</span></p>
-    </figcaption>
-  </figure>
-  <dl class="outage-impact" aria-label="Outage impact">
-    <div><dt>Customer disruption</dt><dd>23 hr 50 min</dd></div>
-    <div><dt>North American gateways down at peak</dt><dd>More than 80%</dd></div>
-  </dl>
-  <p class="source"><a href="https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf">Microsoft incident report</a></p>
+  <div class="story-date"><time datetime="2026-11-12">Nov <span class="day">12</span></time><span class="day" aria-hidden="true">–</span><span class="sr-only"> through November </span><time datetime="2026-11-14"><span class="day">14</span><span class="sr-only">, 2026</span></time></div>
+  <div class="outage-layout">
+    <div class="outage-copy">
+      <p>Outlook users lost access to their mailboxes or waited for messages to arrive. Within about two hours, the disruption had spread worldwide. Features in Teams, SharePoint, and OneDrive that depend on Exchange Online were affected too.</p>
+      <p>Nearly 14% of gateway capacity was offline for maintenance when rerouted Teams traffic hit peak North American demand. The load triggered a Windows bug that stopped Exchange Online gateways from responding. As traffic shifted to working gateways, the failure spread.</p>
+      <p>Microsoft patched and restarted the gateways. It declared the incident resolved on November 14 and said all queued email had been delivered.</p>
+      <p class="source"><a href="https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf">Microsoft incident report</a></p>
+    </div>
+    <div class="outage-visual">
+      <figure class="outage-art">
+        <img src="assets/outage-global-color-icons.jpg" width="1200" height="800" loading="lazy" alt="World map with arcs extending from North America, above symbols for email, meetings, and documents.">
+        <figcaption class="outage-caption">
+          <p class="outage-spread"><strong>Global in about 2 hours</strong><span>The arcs illustrate how disruption spread from North America.</span></p>
+        </figcaption>
+      </figure>
+      <dl class="outage-impact" aria-label="Outage impact">
+        <div><dt>Customer disruption</dt><dd>23 hr 50 min</dd></div>
+        <div><dt>North American gateways down at peak</dt><dd>More than 80%</dd></div>
+      </dl>
+    </div>
+  </div>
 </section>
 <section class="story announcement" id="terminal-bench-science" tabindex="-1" aria-labelledby="announcement-title">
-  <p class="eyebrow">From Common DevOps</p>
-  <h2 id="announcement-title">Our work is in Terminal-Bench-Science</h2>
-  <p>Our contribution on <a href="https://www.youtube.com/watch?v=e26_SSPpOP0">executive function in major depressive disorder</a> was accepted into Terminal-Bench-Science, a benchmark for AI agents tackling scientific research tasks.</p>
-  <figure class="announcement-art">
-    <img src="assets/terminal-bench-science-book-of-criticisms.jpg" width="1536" height="1024" loading="lazy" alt="Five smiling men with green checks and two frowning androids with red Xs gather around a TV labeled Terminal Bench Science Approval! On screen, a tiny blue robot types at a burning computer. The android on the right rests a hand on a thick Book of Criticisms.">
+  <div class="bench-opening">
+    <p class="eyebrow">From Common DevOps</p>
+    <h2 id="announcement-title">Our work is in <span>Terminal-Bench-Science</span></h2>
+    <div class="story-date"><span class="sr-only">Merged </span><time datetime="2026-11-07">Nov <span class="day">7</span><span class="sr-only">, 2026</span></time><span class="merge-note" aria-hidden="true"> · Merged</span>
+  </div>
+  <p>Could an AI agent reconstruct a published finding about <a href="https://www.youtube.com/watch?v=e26_SSPpOP0">executive function in major depressive disorder</a> by going back to the original studies?</p>
+  <p>That’s the task we built for Terminal-Bench-Science, a benchmark for AI agents doing scientific research. Agents retrace part of a 2013 meta-analysis on how depression affects skills like attention and working memory. They have to find the original papers, decide which comparisons qualify, and calculate the differences between groups.</p>
+  </div>
+  <div class="bench-review">
+    <figure class="announcement-art">
+      <a href="assets/terminal-bench-science-book-of-criticisms.jpg" aria-labelledby="view-illustration">
+        <img src="assets/terminal-bench-science-book-of-criticisms.jpg" width="1536" height="1024" loading="lazy" alt="Five smiling men and two frowning androids watch a tiny blue robot type at a burning computer. The men have green checks, the androids have red Xs, and one holds a thick Book of Criticisms.">
+        <span id="view-illustration">View full-size illustration</span>
+      </a>
+    </figure>
+    <p>Our pull request took 80 days to merge. The timeline has more than 450 entries across comments, commits, and formal reviews. Of those, 230 were comments. Automated posts included 41 model-written trial analyses. The 117 trials with reported costs came to $568.79.</p>
+  </div>
+  <figure class="announcement-film">
+    <figcaption class="video-caption">Our discussion of the Terminal-Bench-Science acceptance</figcaption>
+    <iframe class="announcement-video" src="https://www.youtube.com/embed/Qt2BdoXe4QI" title="Common DevOps discusses its acceptance into Terminal-Bench-Science" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
   </figure>
-  <p>The task asks agents to reconstruct part of a 2013 meta-analysis on how depression affects skills like attention and working memory. Agents have to find the original papers, decide which comparisons qualify, and calculate how large the differences are between groups.</p>
-  <p>It took 80 days to get our pull request merged. The timeline shows more than 450 entries from comments, commits, and formal reviews alone. That includes 230 comments, with 41 model-written trial analyses tucked inside automated posts. The 117 trials with reported costs came to $568.79.</p>
-  <iframe class="announcement-video" src="https://www.youtube.com/embed/Qt2BdoXe4QI" title="Video accompanying the Terminal-Bench-Science announcement" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
 </section>
 </div>
 </article>
