@@ -35,7 +35,7 @@
     }
   ],
   "intro": [
-    "November’s stories ask what makes a system worth trusting. A compromised update channel turned security software into a route for credential theft. A Microsoft 365 outage exposed a gap between testing and production. Our Terminal-Bench-Science contribution brings the same question to AI research: how do we check the process behind an apparently correct result? This issue looks at how teams can validate the systems they depend on."
+    "This month: a compromised security update, a cascading Microsoft 365 outage, and our contribution to scientific AI evaluation. Each story examines the systems that engineers depend on—and how to test them."
   ],
   "stories": [
     {
@@ -46,44 +46,41 @@
       "category_key": "security",
       "date_html": "<time datetime=\"2026-11-02\">November 2, 2026</time>",
       "paragraphs": [
-        "OPSSHIELD says an attacker compromised its billing and licensing server, stole an update-storage key, and used it to publish a malicious cPGuard update. About 2,950 customer servers ran it between 02:08 and 03:20 UTC on November 2.",
-        "Running as root, the script copied sensitive files, including SSH keys and database credentials. OPSSHIELD also reported the theft of about 7,900 billing-account records. Its logs did not capture the exact request used to gain initial access.",
+        "A malicious cPGuard update ran as root on customer servers, collecting SSH keys and database credentials. OPSSHIELD traced the update to a compromise of its billing and licensing server.",
+        "The attacker also stole about 7,900 billing-account records.",
         "Corrective updates removed known malicious components. The vendor also advises rotating exposed credentials, replacing affected SSH keys, and removing the old public keys from systems that trusted them. Deleting malware does not invalidate copies of a secret."
       ],
-      "sources_html": "<a href=\"https://opsshield.com/notice/security-incident-disclosure-servermanage.html\">OPSSHIELD incident disclosure, November 3</a>",
       "related_html": "Earlier coverage: <a href=\"../2026-09/#node-ipc\">the node-ipc investigation</a> and <a href=\"../2026-10/#story-7\">LiteLLM’s compromised release process</a>.",
       "diagram": {
         "title": "How the update channel exposed server credentials",
         "steps": [
           {
             "label": "Billing server compromised",
-            "description": "An attacker reached OPSSHIELD’s billing and licensing server."
+            "description": "The attacker gained access to the licensing infrastructure."
           },
           {
             "label": "Update key stolen",
-            "description": "The attacker obtained a key for update storage."
+            "description": "The key granted access to update storage."
           },
           {
             "label": "Malicious update published",
-            "description": "The stolen key enabled a fake cPGuard update."
+            "description": "Customer servers received the attacker’s package."
           },
           {
             "label": "Servers ran the update as root",
-            "description": "The script copied sensitive files, including SSH keys and database credentials."
+            "description": "The script collected server credentials."
           }
         ],
-        "caption": "The compromised update channel delivered attacker-controlled code with root privileges. OPSSHIELD’s recovery guidance covered credential rotation and SSH trust replacement.",
+        "caption": "The stolen key turned a trusted update channel into the route to customer servers.",
         "source_url": "https://opsshield.com/notice/security-incident-disclosure-servermanage.html",
-        "source_label": "OPSSHIELD incident disclosure"
+        "source_label": "OPSSHIELD disclosure · November 3"
       },
       "metrics_label": "cPGuard malicious-update impact",
       "metrics": [
         {
           "value": "About 2,950",
           "label": "Customer servers that ran the malicious update",
-          "note": "November 2, 2026 · 02:08–03:20 UTC.",
-          "source_url": "https://opsshield.com/notice/security-incident-disclosure-servermanage.html",
-          "source_label": "OPSSHIELD impact and timeline"
+          "note": "Execution window: November 2, 2026 · 02:08–03:20 UTC."
         }
       ]
     },
@@ -93,34 +90,21 @@
       "title": "How a gateway failure spread across Microsoft 365",
       "category": "Reliability",
       "category_key": "reliability",
-      "date_html": "<time datetime=\"2026-11-12\">November 12</time>–<time datetime=\"2026-11-14\">14, 2026</time>",
+      "date_html": "Impact: <time datetime=\"2026-11-12\">November 12</time>–<time datetime=\"2026-11-13\">13, 2026</time> · Closed November 14",
       "paragraphs": [
-        "Outlook users lost mailbox access or faced delayed messages. Microsoft says a Windows defect on Exchange Online’s gateways was exposed by reduced capacity, redirected Teams traffic, and peak demand. Nearly 14% of gateway capacity was offline for routine updates. Automatic rerouting pushed more traffic to remaining gateways, spreading failures worldwide in about two hours.",
-        "Active customer disruption lasted from November 12 at 16:20 UTC to November 13 at 16:10 UTC. Microsoft declared the incident resolved on November 14 after monitoring. All queued enterprise messages were delivered; some messages sent to consumer mailboxes inactive for more than 30 days expired.",
-        "The defect affected newer hardware. Microsoft’s load tests used older machines with fewer cores and different traffic conditions, reducing the chance of exposing it."
+        "Microsoft says a Windows defect in Exchange Online’s gateways interrupted mailbox access and delayed messages across Microsoft 365. Failures spread worldwide in about two hours.",
+        "All queued enterprise messages were delivered; some messages sent to consumer mailboxes inactive for more than 30 days expired. Microsoft closed the incident on November 14 after monitoring."
       ],
-      "sources_html": "<a href=\"https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf\">Microsoft report EX1550543/MO1550821, November 20 (PDF hosted by 365fanatic)</a>",
-      "figure": {
-        "src": "assets/outage-global-color-icons.jpg",
-        "width": 1200,
-        "height": 800,
-        "alt": "World map with arcs extending from North America, above symbols for email, meetings, and documents.",
-        "caption": "<strong>Global in about 2 hours.</strong> The arcs illustrate how disruption spread from North America."
-      },
       "metrics": [
         {
           "value": "23 hr 50 min",
           "label": "Active customer disruption",
-          "note": "November 12, 16:20 to November 13, 16:10 UTC.",
-          "source_url": "https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf",
-          "source_label": "Microsoft recovery timeline, page 5"
+          "note": "November 12, 16:20 to November 13, 16:10 UTC."
         },
         {
           "value": "More than 80%",
           "label": "North American gateways unresponsive at peak",
-          "note": "Peak unresponsiveness during the November 12–13 disruption.",
-          "source_url": "https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf",
-          "source_label": "Microsoft gateway impact, page 8"
+          "note": "Peak impact during the November 12–13 disruption."
         }
       ],
       "diagram": {
@@ -132,17 +116,17 @@
           },
           {
             "label": "Gateway defect exposed",
-            "description": "A Windows defect affected Exchange Online gateways on newer hardware."
+            "description": "The increased load triggered a Windows defect on newer gateway hardware."
           },
           {
             "label": "Traffic moved to remaining gateways",
-            "description": "Automatic rerouting increased load on gateways still serving requests."
+            "description": "Automatic rerouting moved requests off failed gateways."
           }
         ],
-        "feedback": "<strong>More load, more gateway failures.</strong> Rerouting fed load back into the remaining gateways.",
-        "caption": "Reduced capacity and heavier traffic exposed the gateway defect. Automatic rerouting amplified the failures, spreading disruption worldwide in about two hours.",
+        "feedback": "<strong>The feedback loop:</strong> rerouted traffic increased load on the gateways still serving requests.",
+        "caption": "Microsoft’s load tests used older machines with fewer cores and different traffic conditions.",
         "source_url": "https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf",
-        "source_label": "Microsoft report, pages 6–8 (hosted by 365fanatic)"
+        "source_label": "Microsoft report · November 20 (PDF hosted by 365fanatic)"
       },
       "metrics_label": "Microsoft 365 active disruption and gateway impact"
     },
@@ -155,18 +139,11 @@
       "date_html": "Task merged · <time datetime=\"2026-11-07T04:47:14Z\">November 7, 2026 UTC</time>",
       "paragraphs": [
         "Could an AI agent reconstruct a published finding about <a href=\"https://www.youtube.com/watch?v=e26_SSPpOP0\">executive function in major depressive disorder</a> by going back to the original studies?",
-        "That’s the task we built for Terminal-Bench-Science, a benchmark for AI agents doing scientific research. Agents retrace part of a 2013 meta-analysis of executive function in people with major depressive disorder. They have to find the original papers, decide which comparisons qualify, and calculate the differences between groups.",
+        "That’s the task we built for Terminal-Bench-Science, a benchmark for AI agents doing scientific research. Agents retrace part of a 2013 meta-analysis of executive function in people with major depressive disorder.",
         "<a href=\"https://github.com/harbor-framework/terminal-bench-science/pull/1513\">MDD Executive Function</a>, co-authored by <a href=\"https://github.com/harbor-framework/terminal-bench-science/blob/0c9b52723f35d39505b57e349c403dc9bdc66e46/tasks/life-sciences/neuroscience/mdd-executive-function/task.toml\">Ian Miller and Aaron Schneider</a>, was accepted into the project through this merged pull request."
       ],
-      "figure": {
-        "src": "assets/terminal-bench-science-book-of-criticisms.jpg",
-        "width": 1536,
-        "height": 1024,
-        "alt": "Five smiling men and two frowning androids watch a tiny blue robot type at a burning computer. The men have green checks, the androids have red Xs, and one holds a thick Book of Criticisms.",
-        "caption": "Review examines the reasoning behind a result."
-      },
       "after_content": [
-        "From opening to merge, the pull request took about 80 days. Our December 3 snapshot captured 230 discussion comments and 41 automated job-analysis summaries, including partial or failed analyses.",
+        "Our December 3 snapshot captured 230 discussion comments and 41 automated job-analysis summaries, including partial or failed analyses.",
         "The 124 trial entries with reported costs totaled <strong>$569.47</strong>.",
         "<a href=\"#research-method\">Research data and counting method</a>"
       ],
@@ -180,18 +157,18 @@
         "steps": [
           {
             "label": "Find the original studies",
-            "description": "Trace the relevant evidence behind the 2013 meta-analysis."
+            "description": "Retrieve the relevant papers."
           },
           {
             "label": "Apply the inclusion rules",
-            "description": "Select admissible study comparisons."
+            "description": "Select the eligible comparisons."
           },
           {
             "label": "Calculate the group differences",
-            "description": "Reconstruct effect sizes from the selected evidence."
+            "description": "Reconstruct the effect sizes."
           }
         ],
-        "caption": "The task retraces the original studies, selects the required comparisons, and reconstructs group differences from a 2013 meta-analysis.",
+        "caption": "The workflow connects original research papers to a reproducible calculation.",
         "source_url": "https://github.com/harbor-framework/terminal-bench-science/pull/1513",
         "source_label": "MDD Executive Function contribution"
       },
@@ -203,20 +180,6 @@
           "note": "August 18–November 7, 2026 UTC.",
           "source_url": "https://github.com/harbor-framework/terminal-bench-science/pull/1513",
           "source_label": "Pull request #1513"
-        },
-        {
-          "value": "124",
-          "label": "Trial entries with reported costs",
-          "note": "Public PR records captured December 3, 2026.",
-          "source_url": "#research-method",
-          "source_label": "Research data and counting method"
-        },
-        {
-          "value": "$569.47 USD",
-          "label": "Sum of reported trial costs",
-          "note": "Across the same 124 entries in the December 3 snapshot.",
-          "source_url": "#research-method",
-          "source_label": "Cost calculation and evidence"
         }
       ]
     }
