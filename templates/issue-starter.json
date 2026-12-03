@@ -148,7 +148,7 @@
       "category_key": "lab",
       "date_html": "Synthetic Lab exercise · December 2026",
       "paragraphs": [
-        "This fictional Lab tests whether reviewers reach the same decision from the same release evidence. Each rejected record retains the reason for correction, so its next review starts with an explicit requirement."
+        "This fictional Lab tests whether reviewers reach the same decision from the same release evidence."
       ],
       "diagram": {
         "variant": "decision",
@@ -224,7 +224,40 @@
           "source_url": "#sample-method",
           "source_label": "Sample-content method"
         }
-      ]
+      ],
+      "comparison": {
+        "title": "Synthetic first-review decisions",
+        "columns": [
+          "Record",
+          "Config ID",
+          "Check",
+          "Decision"
+        ],
+        "rows": [
+          [
+            "R01",
+            "cfg-101",
+            "Recorded",
+            "Include"
+          ],
+          [
+            "R05",
+            "Missing",
+            "Recorded",
+            "Return for correction"
+          ],
+          [
+            "R06",
+            "cfg-106",
+            "Missing",
+            "Return for correction"
+          ]
+        ],
+        "basis": "Three selected records from the same six-record first review, before correction.",
+        "caption": "Check means the record contains a completed recovery check.",
+        "source_url": "#sample-method",
+        "source_label": "Sample-content method"
+      }
     },
     {
       "id": "sample-capacity",
@@ -337,7 +370,7 @@
     "paragraphs": [
       "All counts, rates, limits, dates, and times in the three feature stories are synthetic inputs for this publishing pilot.",
       "Recovery inputs: planning on December 1; disruption and diagnosis at 09:00 UTC on December 2; recovery at 09:18; closure at 09:30; report publication on December 3. The 18-minute interval runs from disruption to recovery. Four invented verification checks pass after recovery.",
-      "Lab inputs: six fictional records, including two that fail the first review. An accepted record contains both a configuration identity and a completed recovery check. Incomplete records return for correction and revalidation.",
+      "Lab inputs: six fictional records at their first review. R01–R04 contain both required fields; R01 uses configuration cfg-101. R05 has a recorded, completed recovery check but no configuration identity. R06 uses cfg-106 but has no recorded, completed recovery check. R05 and R06 return for correction and revalidation. The table selects R01, R05, and R06 from this same set.",
       "Capacity inputs: eight workers, 120 new requests per minute before retries, and a maximum of two additional attempts per original request.",
       "The model module reads the maintained November 2026 release records directly. These source-verified announcements demonstrate the timeline format with November reference coverage; they do not report December model news."
     ]

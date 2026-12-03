@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "issue": "2026-12",
+  "publication_status": "Unpublished synthetic draft; verified November model releases remain visibly labeled as a November reference.",
+  "scope": {
+    "features": 3,
+    "briefs": 3,
+    "model_reference_records": 5,
+    "workflow_patterns": [
+      "sequence",
+      "decision",
+      "feedback"
+    ],
+    "metric_group_sizes": [
+      1,
+      2,
+      3
+    ],
+    "comparison_rows": 3
+  },
+  "review_status": "accepted",
+  "authoring_sessions": [
+    {
+      "status": "complete",
+      "started_at": "2026-12-03T22:18:04Z",
+      "ended_at": "2026-12-03T22:22:12Z",
+      "elapsed_seconds": 248,
+      "scope": "Author and validate the December draft starter: three fictional stories; sequence, decision, and feedback workflows; metric groups of one, two, and three values; a sourced synthetic incident timeline; a reference to the five verified November model releases; three briefs, takeaways, and the sample-content method.",
+      "measurement": "Observed wall-clock elapsed task span for AI-assisted draft authoring and validation, including the interleaved stakeholder-requested November corrections; not active editing time or human labor.",
+      "artifact": "templates/issue-starter.json",
+      "interleaved_work": [
+        "Applied public November section-display flags and two-link feature rows.",
+        "Restored the Microsoft and Terminal-Bench-Science illustrations from the prior approved source.",
+        "Updated the source-register correction sentence to refer to repository evidence."
+      ],
+      "artifact_sha256": "72aaad79f59d7a86d8399980769bab8afff173926419cebbce0fda166955bb98",
+      "validation": {
+        "schema": "passed",
+        "draft_build": "passed",
+        "draft_static_html": "passed; 31 local references checked, no errors or warnings",
+        "draft_static_command": "python scripts/check_site.py --page tmp/pilot-authoring/index.html --skip-build --output tmp/pilot-authoring/static-results.json",
+        "coverage_record": "tmp/pilot-authoring/content-validation.json",
+        "archive_entry": "absent",
+        "scope_note": "The first whole-site static attempt flagged only stale generated November HTML. Parent owns its regeneration and complete publication checks."
+      }
+    },
+    {
+      "status": "complete",
+      "started_at": "2026-12-03T22:28:39Z",
+      "ended_at": "2026-12-03T22:38:26Z",
+      "elapsed_seconds": 587,
+      "scope": "Sprint 7 editorial implementation: comparison specimen, key-fact and comparison rules, illustration/caption/crop/color standards, current November visual specification, monthly brief template, and the December draft pilot brief.",
+      "measurement": "Observed UTC wall-clock task span for AI-assisted editing, coordination, and validation; not active keyboard time or measured human labor.",
+      "artifacts": [
+        "docs/design-system.md",
+        "docs/editorial/issue-brief-template.md",
+        "docs/editorial/2026-11-visual-spec.md",
+        "templates/issue-starter.json",
+        "docs/editorial/2026-12-pilot-brief.md"
+      ],
+      "timestamp_evidence": "Both start and end were returned by clock.curr_time during the task; start was recorded before editing, end after final validation.",
+      "artifact_sha256": {
+        "docs/design-system.md": "6068d64e7f7c19abc55216ff499a29f22911028a2cec4226d31c514f3daee332",
+        "docs/editorial/issue-brief-template.md": "1d595be26d2d99ccc5c9b7d47a241ed004e2e3798f4a0b2a1ed904427bec415b",
+        "docs/editorial/2026-11-visual-spec.md": "f64c5d9e41d33cb8229f61957f0030f373ad179efe81f1b5c54aa95fe7124628",
+        "templates/issue-starter.json": "91d1c6736fb30c3144fb25de16c6be4f5c22c7a3500926b9ab7a71d515b9813d",
+        "docs/editorial/2026-12-pilot-brief.md": "57f59faa3dc1df2098f504810fafd2300658f850a8f050a92efafda305d3a80f"
+      },
+      "validation": {
+        "draft_schema": "passed",
+        "comparison_rows": 3,
+        "metric_group_sizes": [
+          1,
+          2,
+          3
+        ],
+        "resolved_november_models": 5,
+        "local_document_links_checked": 24,
+        "missing_local_document_links": 0,
+        "git_diff_check": "passed",
+        "timing_log_ignored": true
+      }
+    }
+  ],
+  "automated_rehearsals": [
+    {
+      "source_revision": "ed670ff6c827023a2cd2155f9a7076cb1e6e975a",
+      "workflow_run": 47219729350,
+      "started_at_utc": "2026-12-03T22:40:35.469898+00:00",
+      "completed_at_utc": "2026-12-03T22:40:43.833915+00:00",
+      "elapsed_seconds": 8.364,
+      "scope": "Automated copying, build, static checks, isolated browser checks, and export of an existing sample fixture.",
+      "exclusions": [
+        "Fixture authoring",
+        "Dependency installation",
+        "CI queue time",
+        "Editorial review",
+        "Visual inspection",
+        "Human work"
+      ],
+      "stages": [
+        {
+          "stage": "copy_fixture",
+          "elapsed_seconds": 0.029,
+          "passed": true
+        },
+        {
+          "stage": "build_html",
+          "elapsed_seconds": 0.063,
+          "passed": true
+        },
+        {
+          "stage": "static_checks",
+          "elapsed_seconds": 0.165,
+          "passed": true
+        },
+        {
+          "stage": "browser_checks",
+          "elapsed_seconds": 5.988,
+          "passed": true
+        },
+        {
+          "stage": "export",
+          "elapsed_seconds": 2.114,
+          "passed": true
+        }
+      ],
+      "shared_files_unchanged": true,
+      "source_sha256": {
+        "assets/newsletter-print.css": "73ac47ca8206d7ed92a0da880fb17641bf863e2e20c25ba6d41bcf8ff39bdbbb",
+        "assets/newsletter.css": "295c267de210d5786bd5b97121668c1b96257615e32518a1197d50de2df223b4",
+        "content/issues/2026-11.json": "4b6928f51a1724c3f76e51a31ffdb3e4b71836a398dc9dd9288be443e938675f",
+        "reports/2026-11/assets/fake-update-cover.jpg": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122",
+        "reports/2026-11/assets/fake-update-phone.jpg": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500",
+        "scripts/build_issue.py": "0fbebbe0089996d50c0ce5d19f2750c0bae093e6ed450b66bb990a4873a3b3db",
+        "scripts/export_issue.py": "55e8a15f7c9904167284c2293c1cc73e78e6319620664deee9766f87d72eacae",
+        "templates/issue.html": "7806202d49090bca77a6a51458e1bdd7a2cfcfbec3ca3d35eb13c857b66138dc",
+        "templates/share.html": "7d3ecc7cb107226211583243ebc9dcdb4bb8cfae4b825498443b0e43cdfc18a6",
+        "tmp/rehearsal/2026-12/index.html": "3fd9c19dac2c71e976e133b91f9a073f143a7529cd8858a2cee7a19663f285bc",
+        "tmp/rehearsal/2026-12/source.json": "91d1c6736fb30c3144fb25de16c6be4f5c22c7a3500926b9ab7a71d515b9813d"
+      },
+      "pdf_structure": {
+        "available": true,
+        "pages": 5,
+        "link_count": 22,
+        "local_preview_links": 0,
+        "blank_text_pages": []
+      },
+      "artifacts": {
+        "issue.pdf": {
+          "bytes": 248449,
+          "sha256": "35d308f51f4a125fe9bd71084de30debcd11408adff7d455a4c8ac79682e030a"
+        },
+        "share.png": {
+          "bytes": 380563,
+          "sha256": "12016404312d4ab68f8ef8379f644449365200a9aeea8ba6b4e20327b8ad5733"
+        },
+        "share.html": {
+          "bytes": 191733,
+          "sha256": "aade5698ba2b8bd60f566b4ed58bdd3ccc8fd0dd8b9eea5ead53c10f400e1f89"
+        }
+      }
+    },
+    {
+      "source_revision": "f447ce1c51d2d059e634b966de981cee9b83edf4",
+      "workflow_run": 47220887087,
+      "started_at_utc": "2026-12-03T22:46:59.501155+00:00",
+      "completed_at_utc": "2026-12-03T22:47:04.737368+00:00",
+      "elapsed_seconds": 5.236,
+      "scope": "Automated copying, build, static checks, isolated browser checks, and export of an existing sample fixture.",
+      "exclusions": [
+        "Fixture authoring",
+        "Dependency installation",
+        "CI queue time",
+        "Editorial review",
+        "Visual inspection",
+        "Human work"
+      ],
+      "stages": [
+        {
+          "stage": "copy_fixture",
+          "elapsed_seconds": 0.018,
+          "passed": true
+        },
+        {
+          "stage": "build_html",
+          "elapsed_seconds": 0.039,
+          "passed": true
+        },
+        {
+          "stage": "static_checks",
+          "elapsed_seconds": 0.103,
+          "passed": true
+        },
+        {
+          "stage": "browser_checks",
+          "elapsed_seconds": 3.869,
+          "passed": true
+        },
+        {
+          "stage": "export",
+          "elapsed_seconds": 1.204,
+          "passed": true
+        }
+      ],
+      "shared_files_unchanged": true,
+      "source_sha256": {
+        "assets/newsletter-print.css": "839d8fdc415f21a987116eed9a310b4ddf31e8c4041bcc75e152a3216914693a",
+        "assets/newsletter.css": "d51ae4d1387b5068ee6ad0263315c4d249f0976c95a4dcbfbd7c6e46e23ed508",
+        "content/issues/2026-11.json": "4b6928f51a1724c3f76e51a31ffdb3e4b71836a398dc9dd9288be443e938675f",
+        "reports/2026-11/assets/fake-update-cover.jpg": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122",
+        "reports/2026-11/assets/fake-update-phone.jpg": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500",
+        "scripts/build_issue.py": "d4f59922fb905b732ce924c2449adc0ce25124e9556ec3a6c35d2b3fd4759dad",
+        "scripts/export_issue.py": "55e8a15f7c9904167284c2293c1cc73e78e6319620664deee9766f87d72eacae",
+        "templates/issue.html": "7806202d49090bca77a6a51458e1bdd7a2cfcfbec3ca3d35eb13c857b66138dc",
+        "templates/share.html": "7d3ecc7cb107226211583243ebc9dcdb4bb8cfae4b825498443b0e43cdfc18a6",
+        "tmp/rehearsal/2026-12/index.html": "4c44c09ec0c328b87fb1d28f5e95f3c7cc5f3b7e856afcac814a87ead78ca408",
+        "tmp/rehearsal/2026-12/source.json": "91d1c6736fb30c3144fb25de16c6be4f5c22c7a3500926b9ab7a71d515b9813d"
+      },
+      "pdf_structure": {
+        "available": true,
+        "pages": 5,
+        "link_count": 22,
+        "local_preview_links": 0,
+        "blank_text_pages": []
+      },
+      "artifacts": {
+        "issue.pdf": {
+          "bytes": 248098,
+          "sha256": "2fa63b88af1ae96d3464c126ff936e9c093ef90beca0731ff4a8dcc4d9b98842"
+        },
+        "share.png": {
+          "bytes": 380563,
+          "sha256": "12016404312d4ab68f8ef8379f644449365200a9aeea8ba6b4e20327b8ad5733"
+        },
+        "share.html": {
+          "bytes": 191733,
+          "sha256": "aade5698ba2b8bd60f566b4ed58bdd3ccc8fd0dd8b9eea5ead53c10f400e1f89"
+        }
+      }
+    }
+  ],
+  "visual_reviews": [
+    {
+      "source_revision": "ed670ff6c827023a2cd2155f9a7076cb1e6e975a",
+      "workflow_run": 47219729350,
+      "reviewer": "Independent AI-assisted visual QA",
+      "started_at_utc": "2026-12-03T22:41:49Z",
+      "completed_at_utc": "2026-12-03T22:44:00Z",
+      "elapsed_seconds": 131,
+      "disposition": "fix_required",
+      "findings": [
+        "The three-row comparison split across draft PDF pages 2 and 3.",
+        "Comparison words and record identifiers fragmented at 320/375 px and 200% text."
+      ],
+      "coverage": [
+        "Every draft PDF page",
+        "Narrow and enlarged text",
+        "Model reference and heading grouping",
+        "Grayscale diagrams and comparison",
+        "Draft sharing preview"
+      ]
+    },
+    {
+      "source_revision": "f447ce1c51d2d059e634b966de981cee9b83edf4",
+      "workflow_run": 47220887087,
+      "reviewer": "Independent AI-assisted visual QA",
+      "started_at_utc": "2026-12-03T22:48:40Z",
+      "completed_at_utc": "2026-12-03T22:49:23Z",
+      "elapsed_seconds": 43,
+      "disposition": "accepted",
+      "coverage": [
+        "All five draft PDF pages and affected transitions",
+        "320/375 px and 200% text comparison crops",
+        "Both table ends and actual keyboard-scroll evidence",
+        "Corrected grayscale comparison/feedback page",
+        "Model heading and November-reference grouping"
+      ],
+      "findings": [
+        "Both comparison defects resolved.",
+        "No blocking visual defect remains."
+      ]
+    }
+  ],
+  "correction_time": {
+    "status": "unmeasured",
+    "scope": "Implementation and integration of the two Sprint 7 comparison corrections."
+  },
+  "published_equivalence": [
+    {
+      "page": 1,
+      "identical_to_accepted_sprint6": true
+    },
+    {
+      "page": 2,
+      "identical_to_accepted_sprint6": true
+    },
+    {
+      "page": 3,
+      "identical_to_accepted_sprint6": true
+    },
+    {
+      "page": 4,
+      "identical_to_accepted_sprint6": true
+    }
+  ],
+  "planning_allowance": {
+    "minutes": [
+      30,
+      60
+    ],
+    "status": "provisional",
+    "scope": "AI-assisted assembly and QA of three features and four to six model records after verified copy and approved artwork are ready.",
+    "includes": [
+      "Assembly in the established components",
+      "Automated checks and web/PDF/share proof review",
+      "One bounded correction and fresh-proof cycle"
+    ],
+    "excludes": [
+      "Reporting and primary-source research",
+      "Creation of new artwork",
+      "Stakeholder waiting",
+      "CI queue and dependency installation",
+      "Human labor measurement"
+    ],
+    "basis": "Recorded pilot task spans and the observed need for a visual correction cycle; not a measured end-to-end monthly production duration.",
+    "calibration": "Record assembly, automation, review, corrections and waiting separately in the next three real issues, then revise the allowance from the observed median and range."
+  },
+  "open_blocking_defects": []
+}

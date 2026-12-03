@@ -1,99 +1,113 @@
-# November 2026 educational visuals
+# November 2026 visual specification
 
-Prepared December 3, 2026. These treatments use the verified claims in the [source register](2026-11-source-register.md). They explain the three stories in the [November issue](https://www.aaronschneider.org/common-devops-reports/reports/2026-11/).
+Updated December 3, 2026 for the completed visual formats and stakeholder refinements. The maintained [issue source](../../content/issues/2026-11.json) and [source register](2026-11-source-register.md) hold the content and verification evidence for the [November edition](https://www.aaronschneider.org/common-devops-reports/reports/2026-11/).
 
-## Shared treatment
+## Editorial and display decisions
 
-Use an HTML `figure` with a short title, an ordered list of steps, and a caption. Keep every label and number as real text. The ordered list provides the text equivalent; decorative arrows should be hidden from assistive technology. On a narrow screen, stack the steps in reading order. The caption and source link stay beside the figure in web and print output.
+Retain the cover, Microsoft map, Terminal-Bench-Science illustration, and publication colors. Supporting artwork gives each story an identity; the explanatory figures carry the mechanism, chronology, or task. Each feature has one principal explanatory graphic. Microsoft's additional timeline answers a separate question about timing and duration.
 
-Use the shared publication colors and typography. Keep the existing illustrations as supporting artwork. Each educational figure should explain a relationship that the artwork does not convey on its own.
+The public edition omits takeaways, reporting notes, the counting disclosure, and the repeated footer. Their supporting fields remain in the repository. Each feature ends with two links: its primary source and a relevant repository evidence record. Figure and metric evidence remains in source data; repeated source rows are suppressed. The model digest retains each record's primary source.
 
-## 1. cPGuard: the compromised update path
+Keep the approved sentence **The 124 trial entries with reported costs totaled $569.47.** Keep the removed task-evaluation paragraph and its two public links absent. No cost or trial-count card repeats that sentence.
 
-**Figure title:** How the update channel exposed server credentials
+## Illustration decisions
 
-| Step | Label | Supporting text |
+All artwork below is reused from the existing approved repository assets. Its file history records the asset version. No new creator or licensing attribution is inferred.
+
+### Cover: trusted package and exposed keys
+
+- **Assets:** [960 × 1200 desktop cover](../../reports/2026-11/assets/fake-update-cover.jpg) and [800 × 600 mobile cover](../../reports/2026-11/assets/fake-update-phone.jpg).
+- **Purpose:** Establish the leading security story through an approval mark, a breached package, and exposed keys.
+- **Alt:** “A box marked as approved spills silver keys through a red-lit opening.”
+- **Caption:** None; the headline and deck supply the factual context.
+- **Crop:** Mobile keeps the native 4:3 composition. Preserve the complete approval mark, torn opening, and recognizable keys. Inspect the desktop fill crop and the 53 mm print slot separately for those same focal elements.
+- **Color:** Retain the blue approval mark and red opening as part of the illustration. The mark, opening, keys, headline, and alt text also establish meaning without color.
+
+### Microsoft 365: global services
+
+- **Asset:** [1200 × 800 map and service icons](../../reports/2026-11/assets/outage-global-color-icons.jpg).
+- **Purpose:** Establish geographic reach and the range of affected services. The feedback figure explains amplification; the timeline explains event order.
+- **Alt:** “World map with arcs extending from North America, above symbols for email, meetings, and documents.”
+- **Caption:** “One infrastructure failure affected mail, meetings, and documents.”
+- **Crop:** Preserve the full 3:2 image, including North America, the arcs, destination regions, and all three service icons. Web uses natural image height; print uses `contain` within a 53 mm height limit.
+- **Color:** Retain the blue/coral map and colored service icons. The icons and caption identify the services independently of color.
+
+### Terminal-Bench-Science: review and criticism
+
+- **Asset:** [1536 × 1024 reviewers and robot](../../reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg).
+- **Purpose:** Give the contribution a recognizable editorial image centered on scientific review. The sequence below the story explains the agent's task.
+- **Alt:** “Five smiling men and two frowning androids watch a tiny blue robot type at a burning computer. The men have green checks, the androids have red Xs, and one holds a thick Book of Criticisms.”
+- **Caption:** “Review examines the reasoning behind a result.”
+- **Crop:** Preserve the full 3:2 composition, including the human reviewers, androids, central robot, review marks, and criticism book. Web uses natural height; print uses `contain` within a 53 mm height limit.
+- **Color:** Retain the colorful illustration and green checks/red crosses. Shape, alt text, and the caption preserve the review theme without relying on color.
+
+### Sharing image
+
+- **Asset:** [1200 × 630 current issue preview](../../reports/2026-11/assets/november-share-v3.png).
+- **Purpose:** Identify the publication, month, and leading story in a compact preview.
+- **Alt:** “Common DevOps, November 2026. A fake security update ran on nearly 3,000 servers. A marked package spills silver keys.”
+- **Caption:** None; social metadata supplies the accessible description.
+- **Crop:** Review the complete generated card for a legible month and headline and intact cover focal elements. Keep the generated image paired with its export provenance.
+
+## Explanatory visual plan
+
+| Feature / module | Visual | Reader question | Evidence and distinct purpose |
+| --- | --- | --- | --- |
+| cPGuard | Four-step sequence | How did the compromised infrastructure reach customer servers? | Vendor incident disclosure; follows the update path |
+| cPGuard | One key fact | How many customer servers executed the update? | About 2,950 servers in the stated execution window |
+| Microsoft 365 | Feedback workflow | Why did rerouting amplify the gateway failures? | Microsoft report, pages 6–8; shows the return of load |
+| Microsoft 365 | Incident timeline | When did impact, recovery, closure, and publication occur? | Microsoft report, pages 1 and 5; preserves distinct event meanings and date precision |
+| Microsoft 365 | One key fact | How severe was peak regional gateway impact? | More than 80% of North American gateways unresponsive at peak |
+| Terminal-Bench-Science | Three-step sequence | What scientific work must the agent reconstruct? | MDD Executive Function contribution; source selection through effect sizes |
+| Terminal-Bench-Science | One key fact | How long did the pull request take to reach merge? | About 80 days from opening to merge |
+| Terminal-Bench-Science | Existing discussion video | Where can readers watch the contribution commentary? | Named video and ordinary watch link; separate from the analytical figure |
+| Monthly model releases | Five-record digest | Which named releases changed in November, and how could they be accessed? | Primary announcements and dated release notes; no cross-provider ranking |
+
+### cPGuard sequence and key fact
+
+**Title:** How the update channel exposed server credentials.
+
+The steps are **Billing server compromised → Update key stolen → Malicious update published → Servers ran the update as root**. They describe the vendor-reported sequence without inventing an initial exploit. The caption supplies the implication: **The stolen key turned a trusted update channel into the route to customer servers.**
+
+The key fact is **About 2,950 customer servers that ran the malicious update**, scoped to **November 2, 2026, 02:08–03:20 UTC**. Billing-account records are a different population and remain in prose.
+
+The final links are [OPSSHIELD disclosure](https://opsshield.com/notice/security-incident-disclosure-servermanage.html) and [Security evidence](2026-11-source-register.md#security-incident).
+
+### Microsoft feedback, chronology, and key fact
+
+**Title:** How rerouting amplified the outage.
+
+The nodes are **Less capacity, more traffic → Gateway failures → Traffic reroutes**. The return connection runs from **Traffic reroutes** to **Less capacity, more traffic**, labeled **Adds load**. The figure's caption records a separate testing gap: **Microsoft's load tests used older machines with fewer cores and different traffic conditions.**
+
+**Timeline title:** Incident timeline. All timed events display in UTC.
+
+| Event | Source value | Precision |
 | --- | --- | --- |
-| 1 | Billing server compromised | An attacker reached OPSSHIELD's billing and licensing server. |
-| 2 | Update key stolen | The attacker obtained a key for update storage. |
-| 3 | Malicious update published | The stolen key enabled a fake cPGuard update. |
-| 4 | Servers ran the update as root | The script copied sensitive files, including SSH keys and database credentials. |
+| Customer disruption begins | November 12, 2026, 16:20 UTC | Timed |
+| Active customer impact ends | November 13, 2026, 16:10 UTC | Timed |
+| Incident declared resolved | November 14, 2026, 04:15 UTC | Timed |
+| Post-incident report published | November 20, 2026 | Date only |
 
-**Relationship:** The arrows show the vendor-reported sequence from compromise through update execution. They do not identify the initial exploit or imply that the exposed billing accounts were customer servers.
+The interval uses **impact → recovery**, producing **23 hours 50 minutes**. Closure is a later event, and publication has no invented time. The timeline replaces the former duration card. Its even spacing shows reading order rather than an elapsed-time scale.
 
-**Caption:** The compromised update channel delivered attacker-controlled code with root privileges. OPSSHIELD's recovery guidance covered credential rotation and SSH trust replacement.
+The remaining key fact is **More than 80% of North American gateways unresponsive at peak**, scoped to the November 12–13 disruption. The final links are the [Microsoft incident report](https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf), hosted by 365fanatic, and [Incident evidence](2026-11-source-register.md#microsoft-365-incident).
 
-**Source:** [OPSSHIELD incident disclosure, November 3, 2026](https://opsshield.com/notice/security-incident-disclosure-servermanage.html), investigation, impact, and remediation sections.
+### Terminal-Bench-Science sequence and key fact
 
-**Metric:** About **2,950 customer servers ran the malicious update**. Place the scope directly below the value: **November 2, 02:08–03:20 UTC**. The 7,900 billing-account records belong to a separate population and need no additional metric card.
+**Title:** Reconstructing the published finding.
 
-**Plain-language reading:** An attacker stole an update-storage key after compromising OPSSHIELD's billing and licensing server. The key let the attacker publish a malicious update. Customer servers ran the update as root, and the script copied credentials.
+The steps are **Find the original studies → Apply the inclusion rules → Calculate the group differences**. The caption is **The workflow connects original research papers to a reproducible calculation.** It describes reconstruction of study comparisons and effect sizes.
 
-## 2. Microsoft 365: load amplified the gateway failure
+The task status remains **merged November 7, 2026 UTC**. The key fact is **About 80 days, pull request opening to merge**, scoped to August 18–November 7. The direct reported-cost sentence stays in prose. Detailed counting rules and the evidence snapshot remain in the linked repository record.
 
-**Figure title:** How rerouting amplified the outage
+The final links are [Merged pull request](https://github.com/harbor-framework/terminal-bench-science/pull/1513) and [Research data and method](2026-11-source-register.md#research-metrics-and-correction). The existing discussion video retains a descriptive title and ordinary watch link.
 
-| Stage | Label | Supporting text |
-| --- | --- | --- |
-| Trigger | Less capacity, more traffic | Routine updates removed nearly 14% of gateway capacity. Redirected Teams traffic and peak demand added load. |
-| Failure | Gateway defect exposed | A Windows defect affected Exchange Online gateways on newer hardware. |
-| Amplification | Traffic moved to remaining gateways | Automatic rerouting increased load on gateways still serving requests. |
+### Model digest
 
-**Feedback relationship:** Connect amplification back to the failure stage with the visible label **More load, more gateway failures**. A stacked layout can use a final text row: **Rerouting fed load back into the remaining gateways.** Keep that relationship explicit when arrows are omitted on mobile or in print.
+The digest covers **November 1–30, 2026** and contains GPT-6 Cyber, Claude Fable 5.2, Claude Mythos 5.2, GPT-6.2 Astra, and GPT-6.2 Sol. Keep the limited Cyber access, Mythos verification programs, and Astra/Sol API-versus-app-preview distinction explicit. Sol's price comparison names GPT-6.1 Sol; Astra's names GPT-6 Astra. The [model source register](2026-11-source-register.md#november-model-releases) records verification and date provenance.
 
-**Caption:** Reduced capacity and heavier traffic exposed the gateway defect. Automatic rerouting added load to the remaining gateways, spreading disruption worldwide in about two hours.
+## Color, text, and proof requirements
 
-**Source:** [Microsoft report EX1550543/MO1550821, November 20, 2026](https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf), pages 6–8; PDF hosted by 365fanatic.
+Retain the security, reliability, and Lab accents, tinted workflow panels, colored key facts, and approved artwork. Avoid adding repeated internal rules or boxes. The category labels, node labels, event types, metric scopes, and source links remain real text.
 
-**Metrics:**
-
-| Value | Label | Scope beside the value |
-| --- | --- | --- |
-| 23 hr 50 min | Active customer disruption | November 12, 16:20 to November 13, 16:10 UTC |
-| More than 80% | North American gateways unresponsive at peak | Peak unresponsiveness during the November 12–13 disruption |
-
-The recovery timestamps come from page 5. Keep the later November 14 incident closure in the article, separate from the active-impact metric.
-
-**Plain-language reading:** Reduced capacity, redirected traffic, and peak demand exposed a gateway defect. Failed gateways caused traffic to move to remaining gateways. The extra load amplified the failures.
-
-## 3. Terminal-Bench-Science: reconstruct the published finding
-
-**Figure title:** Reconstructing the published finding
-
-| Step | Label | Supporting text |
-| --- | --- | --- |
-| 1 | Find the original studies | Trace the relevant evidence behind the 2013 meta-analysis. |
-| 2 | Apply the inclusion rules | Select admissible study comparisons. |
-| 3 | Calculate the group differences | Reconstruct effect sizes from the selected evidence. |
-
-**Relationship:** The three steps describe the agent's scientific task: locate the evidence, select the comparisons, and reconstruct effect sizes.
-
-**Caption:** The task retraces the original studies, selects the required comparisons, and reconstructs group differences from a 2013 meta-analysis.
-
-**Source:** [MDD Executive Function, PR 1513](https://github.com/harbor-framework/terminal-bench-science/pull/1513).
-
-**Status treatment:** **Task merged · November 7, 2026 UTC**. This identifies the delivered milestone directly. Keep the distinction between task acceptance and broader benchmark/paper release in reporting notes.
-
-**Metric selection:** Explain the scientific task above these figures. Use a compact group of at most three cards:
-
-| Value | Label | Source and scope |
-| --- | --- | --- |
-| About 80 days | Pull request opening to merge | August 18 to November 7, 2026 UTC; [PR 1513](https://github.com/harbor-framework/terminal-bench-science/pull/1513) |
-| 124 | Trial entries with reported costs | Public record captured December 3, 2026 |
-| $569.47 USD | Sum of reported trial costs | Same 124 entries; [counting method](https://www.aaronschneider.org/common-devops-reports/reports/2026-11/#research-method) |
-
-**Narrative sentence:** The 124 trial entries with reported costs totaled $569.47.
-
-The research-method notes retain the complete population of 136 reported entries, 12 missing costs, explicit zeros, cent conversion, collection time, and excluded cost categories. These definitions belong with the method rather than between the story and its lesson.
-
-**Plain-language reading:** The agent must locate original studies, select eligible comparisons, and calculate effect sizes.
-
-## Editorial review checklist
-
-- Each arrow represents a relationship supported by the linked source.
-- Event dates, report dates, and collection dates have separate labels.
-- Server, account, gateway, and trial-entry counts retain their population labels.
-- Research wording describes group comparisons without making a new causal health claim.
-- Captions communicate a lesson and identify the source without repeating a paragraph of the article.
-- The visual's essential information survives without color, arrows, or an image.
-- Figures and cards remain readable at the agreed narrow widths and in the exported PDF.
+For candidate acceptance, review desktop, 375 px and 320 px mobile views, 200% text enlargement, every PDF page and transition, a grayscale proof, and the sharing image. Confirm focal elements survive cover cropping, full body illustrations and captions stay together, source rows stay with their content, the model heading/reference stays with its records, feedback remains explicit when layout stacks, dates stay attached to events, and public section removals remain applied. Use the [visual acceptance gate](../qa/acceptance-checks.md); this specification records intent, while candidate proofs record the observed result. AI-assisted QA and stakeholder aesthetic approval remain distinct.
