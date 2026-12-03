@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "issue": "2026-11",
+  "generated_at_utc": "2026-12-03T20:58:58.114629+00:00",
+  "browser_version": "158.0.8127.88",
+  "source_revision": "87ecab6ad6bc75f61d1bb3c5c34d0a962d5e3f89",
+  "workflow_run": 47201672460,
+  "source_sha256": {
+    "assets/newsletter-print.css": "482a736d6fcaf0077cf12b6e387a1449bc93b6dd61b7cca3597c40832fa078dc",
+    "assets/newsletter.css": "b43563511bdd3c3c7972356b03a24eda4b0a7e931254048d5f5131b7a5f552ad",
+    "content/issues/2026-11.json": "21bcab17ec1bbd1ea4ed57e5ff80e6b4e889110d5a7a9aa40b9f1c8ceb5325f1",
+    "reports/2026-11/assets/fake-update-cover.jpg": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122",
+    "reports/2026-11/assets/fake-update-phone.jpg": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500",
+    "reports/2026-11/assets/outage-global-color-icons.jpg": "5eaca9a62da4ae85702b8aa961d61268d6959b4ce90cef5944862443633f59be",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
+    "reports/2026-11/index.html": "c466e2b782234af727a60d1158cd7f2559ef663ca53edd5bc4339c0961c00f60",
+    "scripts/export_issue.py": "0e0be6351ffc4e21e5bdfd56f1bfa0651aad519226b7fd9ccbbee5bfc148e0f7",
+    "templates/issue.html": "a19f855caf7d321436bf9e3b88c59279824d460da1cbc3b32847fcb72d75a9ed",
+    "templates/share.html": "7d3ecc7cb107226211583243ebc9dcdb4bb8cfae4b825498443b0e43cdfc18a6"
+  },
+  "artifacts": {
+    "reports/2026-11/common-devops-november-2026-current.pdf": {
+      "bytes": 1011901,
+      "sha256": "ca64577e6d4bee204b6f54e851eb873df7421a4782a20e244d5cb25a28f4c1ae"
+    },
+    "reports/2026-11/assets/november-share-v3.png": {
+      "bytes": 371149,
+      "sha256": "c29297695e83e53047a0f6481737543230a63296fa2a1aafabe25f4d68ef90bb"
+    }
+  },
+  "pdf_structure": {
+    "available": true,
+    "pages": 5,
+    "link_count": 21,
+    "local_preview_links": 0,
+    "blank_text_pages": []
+  },
+  "visual_review": {
+    "status": "accepted",
+    "reviewer": "AI-assisted delivery review",
+    "reviewed_at_utc": "2026-12-03T21:00:18.949223+00:00",
+    "notes": [
+      "Inspected all five PDF pages as rendered PNGs.",
+      "Increased print figure column gap after finding a crowded label, then reinspected the changed pages.",
+      "Unchanged pages 1 and 5 were pixel-identical to the inspected first export.",
+      "No clipping, missing artwork, or detached figure captions remained.",
+      "Sharing image inspected at 1200 by 630; exact headline and canonical destination retained.",
+      "Independent content review matched 69 issue content items and public HTTPS link destinations."
+    ]
+  }
+}

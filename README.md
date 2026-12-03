@@ -8,7 +8,7 @@ Permanent report URLs under `/reports/YYYY-MM/` are the authoritative published 
 
 ### November 2026 · A fake security update ran on nearly 3,000 servers
 
-[Read the three-story web edition](https://www.aaronschneider.org/common-devops-reports/reports/2026-11/) · [Original ten-story PDF](reports/2026-11/common-devops-november-2026.pdf) · [Original Markdown](reports/2026-11/newsletter.md)
+[Read the three-story web edition](https://www.aaronschneider.org/common-devops-reports/reports/2026-11/) · [Current PDF](reports/2026-11/common-devops-november-2026-current.pdf) · [Original ten-story PDF](reports/2026-11/common-devops-november-2026.pdf) · [Original Markdown](reports/2026-11/newsletter.md)
 
 Reporting period November 1 to 30, 2026. Edit `content/issues/2026-11.json`, then build the maintained web edition with `scripts/build_issue.py`. The shared layout lives in `templates/issue.html` and `assets/newsletter.css`; artwork remains in `reports/2026-11/assets/`. The generated HTML is committed for GitHub Pages. The original Markdown and PDF are retained as an archive. Do not run `scripts/build_november_report.py` in the working checkout: it overwrites the revised web edition with the original ten-story edition. Use a separate checkout if those archived files need rebuilding.
 
@@ -28,6 +28,8 @@ python3 -m pip install -r requirements-qa.txt
 python3 -m playwright install --with-deps chromium
 python3 scripts/qa_site.py --output-dir tmp/qa
 ```
+
+For print and sharing exports, see [the export guide](docs/editorial/export-notes.md). The [reuse package](docs/editorial/2026-11-reuse-package.md) contains the prepared summary, caption, and video outline.
 
 The `Newsletter quality` GitHub Actions workflow runs the build and checks on pull requests and relevant changes to `main`. It preserves screenshots and JSON results for visual review. Browser checks cover 320, 375, 768, and 1280 CSS-pixel widths, enlarged text, focus, color pairs, and local downloads. Review the screenshots before merging.
 

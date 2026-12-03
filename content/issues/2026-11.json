@@ -18,10 +18,10 @@
     "alt": "A box marked as approved spills silver keys through a red-lit opening."
   },
   "share_image": {
-    "src": "assets/november-share-v2.jpg",
+    "src": "assets/november-share-v3.png",
     "width": 1200,
     "height": 630,
-    "alt": "Common DevOps cover. A fake security update ran on nearly 3,000 servers. A package marked with a blue check spills silver keys."
+    "alt": "Common DevOps, November 2026. A fake security update ran on nearly 3,000 servers. A marked package spills silver keys."
   },
   "navigation": [
     {
@@ -51,7 +51,41 @@
         "Corrective updates removed known malicious components. The vendor also advises rotating exposed credentials, replacing affected SSH keys, and removing the old public keys from systems that trusted them. Deleting malware does not invalidate copies of a secret."
       ],
       "sources_html": "<a href=\"https://opsshield.com/notice/security-incident-disclosure-servermanage.html\">OPSSHIELD incident disclosure, November 3</a>",
-      "related_html": "Earlier coverage: <a href=\"../2026-09/#node-ipc\">the node-ipc investigation</a> and <a href=\"../2026-10/#story-7\">LiteLLM’s compromised release process</a>."
+      "related_html": "Earlier coverage: <a href=\"../2026-09/#node-ipc\">the node-ipc investigation</a> and <a href=\"../2026-10/#story-7\">LiteLLM’s compromised release process</a>.",
+      "diagram": {
+        "title": "How the update channel exposed server credentials",
+        "steps": [
+          {
+            "label": "Billing server compromised",
+            "description": "An attacker reached OPSSHIELD’s billing and licensing server."
+          },
+          {
+            "label": "Update key stolen",
+            "description": "The attacker obtained a key for update storage."
+          },
+          {
+            "label": "Malicious update published",
+            "description": "The stolen key enabled a fake cPGuard update."
+          },
+          {
+            "label": "Servers ran the update as root",
+            "description": "The script copied sensitive files, including SSH keys and database credentials."
+          }
+        ],
+        "caption": "The compromised update channel delivered attacker-controlled code with root privileges. OPSSHIELD’s recovery guidance covered credential rotation and SSH trust replacement.",
+        "source_url": "https://opsshield.com/notice/security-incident-disclosure-servermanage.html",
+        "source_label": "OPSSHIELD incident disclosure"
+      },
+      "metrics_label": "cPGuard malicious-update impact",
+      "metrics": [
+        {
+          "value": "About 2,950",
+          "label": "Customer servers that ran the malicious update",
+          "note": "November 2, 2026 · 02:08–03:20 UTC.",
+          "source_url": "https://opsshield.com/notice/security-incident-disclosure-servermanage.html",
+          "source_label": "OPSSHIELD impact and timeline"
+        }
+      ]
     },
     {
       "id": "story-2",
@@ -77,14 +111,40 @@
         {
           "value": "23 hr 50 min",
           "label": "Active customer disruption",
-          "note": "November 12, 16:20 UTC to November 13, 16:10 UTC."
+          "note": "November 12, 16:20 to November 13, 16:10 UTC.",
+          "source_url": "https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf",
+          "source_label": "Microsoft recovery timeline, page 5"
         },
         {
           "value": "More than 80%",
           "label": "North American gateways unresponsive at peak",
-          "note": "Peak regional impact in Microsoft’s incident report."
+          "note": "Peak unresponsiveness during the November 12–13 disruption.",
+          "source_url": "https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf",
+          "source_label": "Microsoft gateway impact, page 8"
         }
-      ]
+      ],
+      "diagram": {
+        "title": "How rerouting amplified the outage",
+        "steps": [
+          {
+            "label": "Less capacity, more traffic",
+            "description": "Routine updates removed nearly 14% of gateway capacity. Redirected Teams traffic and peak demand added load."
+          },
+          {
+            "label": "Gateway defect exposed",
+            "description": "A Windows defect affected Exchange Online gateways on newer hardware."
+          },
+          {
+            "label": "Traffic moved to remaining gateways",
+            "description": "Automatic rerouting increased load on gateways still serving requests."
+          }
+        ],
+        "feedback": "<strong>More load, more gateway failures.</strong> Rerouting fed load back into the remaining gateways.",
+        "caption": "Reduced capacity and heavier traffic exposed the gateway defect. Automatic rerouting amplified the failures, spreading disruption worldwide in about two hours.",
+        "source_url": "https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf",
+        "source_label": "Microsoft report, pages 6–8 (hosted by 365fanatic)"
+      },
+      "metrics_label": "Microsoft 365 active disruption and gateway impact"
     },
     {
       "id": "terminal-bench-science",
@@ -114,7 +174,51 @@
         "src": "https://www.youtube.com/embed/Qt2BdoXe4QI",
         "url": "https://www.youtube.com/watch?v=Qt2BdoXe4QI",
         "title": "Common DevOps discusses its acceptance into Terminal-Bench-Science"
-      }
+      },
+      "diagram": {
+        "title": "Reconstructing the published finding",
+        "steps": [
+          {
+            "label": "Find the original studies",
+            "description": "Trace the relevant evidence behind the 2013 meta-analysis."
+          },
+          {
+            "label": "Apply the inclusion rules",
+            "description": "Select admissible study comparisons."
+          },
+          {
+            "label": "Calculate the group differences",
+            "description": "Reconstruct effect sizes from the selected evidence."
+          }
+        ],
+        "caption": "The task retraces the original studies, selects the required comparisons, and reconstructs group differences from a 2013 meta-analysis.",
+        "source_url": "https://github.com/harbor-framework/terminal-bench-science/pull/1513",
+        "source_label": "MDD Executive Function contribution"
+      },
+      "metrics_label": "MDD Executive Function development record",
+      "metrics": [
+        {
+          "value": "About 80 days",
+          "label": "Pull request opening to merge",
+          "note": "August 18–November 7, 2026 UTC.",
+          "source_url": "https://github.com/harbor-framework/terminal-bench-science/pull/1513",
+          "source_label": "Pull request #1513"
+        },
+        {
+          "value": "124",
+          "label": "Trial entries with reported costs",
+          "note": "Public PR records captured December 3, 2026.",
+          "source_url": "#research-method",
+          "source_label": "Research data and counting method"
+        },
+        {
+          "value": "$569.47 USD",
+          "label": "Sum of reported trial costs",
+          "note": "Across the same 124 entries in the December 3 snapshot.",
+          "source_url": "#research-method",
+          "source_label": "Cost calculation and evidence"
+        }
+      ]
     }
   ],
   "briefs": [],
@@ -134,8 +238,13 @@
     "title": "Research data and counting method",
     "paragraphs": [
       "The research figures use public pull-request records collected on December 3, 2026. Included trial-result posts were created between August 18 and November 7, before the merge, but their current text may contain later edits.",
-      "We count reported trial entries across ordinary, hinted, and adversarial development runs. Numeric costs include dollar and cent formats and four explicit zero values. Missing costs remain unknown. The total excludes aggregate averages, automated analysis costs, CI costs, human time, and other unreported expenses. Available identifiers showed no duplicates, but do not establish an independent execution count for every entry.",
+      "We count 136 reported trial entries across ordinary, hinted, and adversarial development runs. The 124 entries with numeric costs include dollar and cent formats and four explicit zero values. Twelve entries have no reported cost and are excluded from the sum. The total excludes aggregate averages, automated analysis costs, CI costs, human time, and other unreported expenses. Available identifiers showed no duplicates, but do not establish an independent execution count for every entry.",
       "<a href=\"./pr1513-evidence-2026-12-03.json\" download>Public evidence snapshot (JSON)</a> · <a href=\"https://github.com/schneidergithub/common-devops-reports/blob/main/docs/editorial/2026-11-source-register.md\">Source register and metric definitions</a>"
     ]
-  }
+  },
+  "current_pdf": {
+    "href": "common-devops-november-2026-current.pdf",
+    "label": "Download current PDF"
+  },
+  "share_subtitle": "Update security. Resilience testing. Scientific evaluation."
 }
