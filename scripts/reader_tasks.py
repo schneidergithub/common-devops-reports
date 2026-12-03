@@ -204,8 +204,24 @@ def draft_journey(page, base, output, relative):
     assert "R01" in rows[0] and "Include" in rows[0], rows
     assert "R05" in rows[1] and "Missing" in rows[1], rows
     assert "R06" in rows[2] and "Missing" in rows[2], rows
-    result["comparison"] = {"headers": headers, "rows": rows,
-        "screenshot": snapshot(page, output, "reader-draft-comparison", comparison)}
+    region = page.locator("#sample-lab .comparison-scroll")
+    expect(region).to_have_attribute("role", "region")
+    expect(region).to_have_attribute("tabindex", "0")
+    expect(region).to_have_attribute("aria-labelledby", "sample-lab-comparison-title")
+    region.focus()
+    expect(region).to_be_focused()
+    scroll = region.evaluate("el => ({width:el.clientWidth, content:el.scrollWidth, left:el.scrollLeft, outline:getComputedStyle(el).outlineStyle, outlineWidth:getComputedStyle(el).outlineWidth})")
+    assert scroll["content"] > scroll["width"], scroll
+    assert scroll["outline"] != "none" and scroll["outlineWidth"] != "0px", scroll
+    left_capture = snapshot(page, output, "reader-draft-comparison", region)
+    for _ in range(20):
+        region.press("ArrowRight")
+    page.wait_for_function("() => {const el=document.querySelector('#sample-lab .comparison-scroll'); return el.scrollLeft+el.clientWidth >= el.scrollWidth-1;}")
+    right = region.evaluate("el => ({left:el.scrollLeft, document:document.documentElement.scrollWidth, viewport:innerWidth})")
+    assert right["document"] <= right["viewport"] + 1, right
+    result["comparison"] = {"headers": headers, "rows": rows, "keyboard_scroll": {"before": scroll, "after": right},
+        "screenshot": left_capture,
+        "right_screenshot": snapshot(page, output, "reader-draft-comparison-right", region)}
     page.locator('nav[aria-label="Report navigation"] a[rel="prev"]').click()
     expect(page.locator("h1")).to_contain_text("A fake security update")
     result["previous_issue_destination"] = urlsplit(page.url).path

@@ -135,6 +135,7 @@ class ComponentContracts(unittest.TestCase):
             "source_url": "https://example.org/comparison", "source_label": "Review record",
         }
         result = render_issue(data)
+        self.assertIn('<div class="comparison-scroll" role="region" tabindex="0" aria-labelledby="sample-comparison-title">', result)
         self.assertIn('<table class="comparison-table" aria-labelledby="sample-comparison-title">', result)
         self.assertIn('<th scope="col">Record</th>', result)
         self.assertIn('<th scope="row">&lt;R01&gt;</th><td>Include</td>', result)

@@ -44,12 +44,13 @@
   .process-steps span, .process-steps li::before { font-size: 9pt; line-height: 1.4; }
   .diagram-feedback { font-size: 9pt; margin-top: 3mm; }
   .process-figure figcaption { margin-top: 3mm; }
-  .comparison-figure { margin-top: 4mm; max-width: none; }
+  .comparison-figure { margin-top: 4mm; max-width: none; break-inside: avoid; }
   .comparison-figure .figure-title, .comparison-basis { break-after: avoid; }
   .comparison-basis { margin-bottom: 3mm; font-size: 9.5pt; }
+  .comparison-scroll { max-width: none; overflow: visible; }
   .comparison-table { font-size: 9.5pt; }
   .comparison-table thead { display: table-header-group; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .comparison-table th, .comparison-table td { padding: 2mm 3mm; }
+  .comparison-table th, .comparison-table td, .comparison-table tr > :first-child { min-width: 0; padding: 2mm 3mm; white-space: normal; overflow-wrap: anywhere; }
   .comparison-table tr { break-inside: avoid; }
   .comparison-figure figcaption { break-before: avoid; }
   .workflow--sequence .workflow-steps, .workflow--feedback .workflow-steps { grid-template-columns: repeat(var(--workflow-count), minmax(0, 1fr)); gap: 3mm 6mm; }

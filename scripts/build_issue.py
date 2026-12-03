@@ -492,7 +492,7 @@ def render_issue(data, output_path=None):
         if show_sources and item.get("source_url"):
             caption += f' <a href="{esc(rebase(item["source_url"]))}">{esc(item.get("source_label", "Source"))}</a>'
         caption = f"<figcaption>{caption}</figcaption>" if caption else ""
-        return f'<figure class="comparison-figure" aria-labelledby="{esc(heading_id)}">{heading}{basis}<table class="comparison-table" aria-labelledby="{esc(heading_id)}"><thead><tr>{headers}</tr></thead><tbody>{"".join(rows)}</tbody></table>{caption}</figure>'
+        return f'<figure class="comparison-figure" aria-labelledby="{esc(heading_id)}">{heading}{basis}<div class="comparison-scroll" role="region" tabindex="0" aria-labelledby="{esc(heading_id)}"><table class="comparison-table" aria-labelledby="{esc(heading_id)}"><thead><tr>{headers}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>{caption}</figure>'
 
     def story_html(story):
         category = re.sub(r"[^a-z-]", "", story.get("category_key", "general"))

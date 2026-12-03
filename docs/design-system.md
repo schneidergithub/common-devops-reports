@@ -168,7 +168,7 @@ Comparison rows must share a measurement basis. Align units, denominators, colle
 
 Avoid repeating the same result in prose, a chart, and a metric strip. Retain a second presentation only when it answers a different question. The draft's one/two/three metric groups demonstrate layout choices; their synthetic labels and method remain visible. Its three-row comparison explains individual inclusion decisions without restating the six-record and two-return totals.
 
-Keep a small comparison together in print. If a longer table continues, preserve header context. At narrow widths and enlarged text, wrap cell content and keep row/column relationships clear; do not solve clipping by hiding overflow or shrinking text below the supporting-text scale. Use the [acceptance gate](qa/acceptance-checks.md) to review the rendered table and statistics.
+Keep a small comparison together in print. If a longer table continues, preserve header context. At narrow widths and enlarged text, keep normal word wrapping and readable column widths inside the named, keyboard-accessible table scroll region. Preserve native row/column headers and a visible focus indicator; do not split identifiers, hide content, or shrink text below the supporting-text scale. Print removes the scroll constraint. Use the [acceptance gate](qa/acceptance-checks.md) to review the rendered table and statistics.
 
 ### Illustration, caption, and crop standards
 
