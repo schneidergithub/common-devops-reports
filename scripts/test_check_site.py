@@ -59,6 +59,55 @@ class PublicationChecks(unittest.TestCase):
         self.assertFalse(result["passed"])
         self.assertTrue(any("escapes the publication root" in e for e in result["errors"]))
 
+    def test_noindex_preview_can_name_a_future_publication(self):
+        planned = "https://www.aaronschneider.org/common-devops-reports/reports/2026-12/"
+        template = HTML.replace('href="https://www.aaronschneider.org/common-devops-reports/"',
+                                f'href="{planned}"').replace(
+            "</head>", '<meta name="robots" content="noindex, nofollow"></head>')
+        for folder in ("tmp", "_build"):
+            with self.subTest(folder=folder):
+                self.page = self.root / folder / "rehearsal/index.html"
+                self.page.parent.mkdir(parents=True)
+                result = self.validate(template=template)
+                self.assertTrue(result["passed"], result["errors"])
+
+    def test_preview_metadata_exception_does_not_hide_broken_navigation_or_assets(self):
+        planned = "https://www.aaronschneider.org/common-devops-reports/reports/2026-12/"
+        self.page = self.root / "tmp/rehearsal/index.html"
+        self.page.parent.mkdir(parents=True)
+        template = HTML.replace('href="https://www.aaronschneider.org/common-devops-reports/"',
+                                f'href="{planned}"').replace(
+            "</head>", '<meta name="robots" content="noindex, nofollow"></head>')
+        result = self.validate(f'<a href="{planned}">Read this issue</a><img src="absent.jpg" alt="Example">',
+                               template=template)
+        self.assertFalse(result["passed"])
+        self.assertTrue(any(f"missing target {planned}" in e for e in result["errors"]))
+        self.assertTrue(any("missing target absent.jpg" in e for e in result["errors"]))
+
+    def test_future_canonical_requires_both_noindex_and_preview_directory(self):
+        planned = "https://www.aaronschneider.org/common-devops-reports/reports/2026-12/"
+        base = HTML.replace('href="https://www.aaronschneider.org/common-devops-reports/"',
+                            f'href="{planned}"')
+        for folder, robots in (("tmp", ""), ("docs", '<meta name="robots" content="noindex">')):
+            with self.subTest(folder=folder, robots=robots):
+                self.page = self.root / folder / "index.html"
+                self.page.parent.mkdir(parents=True, exist_ok=True)
+                result = self.validate(template=base.replace("</head>", robots + "</head>"))
+                self.assertFalse(result["passed"])
+                self.assertTrue(any(f"missing target {planned}" in e for e in result["errors"]))
+
+    def test_published_canonical_is_checked_even_with_noindex(self):
+        planned = "https://www.aaronschneider.org/common-devops-reports/reports/2026-12/"
+        self.page = self.root / "reports/2026-11/index.html"
+        self.page.parent.mkdir(parents=True)
+        template = HTML.replace('href="https://www.aaronschneider.org/common-devops-reports/"',
+                                f'href="{planned}"').replace(
+            "</head>", '<meta name="robots" content="noindex, nofollow"></head>')
+        result = self.validate(template=template)
+        self.assertFalse(result["passed"])
+        self.assertTrue(any(f"missing target {planned}" in e for e in result["errors"]))
+        self.assertTrue(any("canonical URL does not match its permanent issue path" in e for e in result["errors"]))
+
 
 if __name__ == "__main__":
     unittest.main()

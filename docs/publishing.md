@@ -141,6 +141,14 @@ Use one pull request for a reviewable increment. Include the problem, changes, e
 
 Before merging, require the generated build and focused checks to pass, inspect the screenshots and final exports for the candidate commit, confirm all old deep links and downloads still work, and review both archive editions when shared presentation changes. Add the new issue to both archive listings only when it is ready to publish. Commit content, generated HTML, shared assets, and reviewed distribution assets together.
 
+For each real new issue, explicitly include its published page in browser acceptance; the default runner list currently covers November, October, and September:
+
+```sh
+python3 scripts/qa_site.py --page reports/YYYY-MM/index.html --page reports/2026-11/index.html --page reports/2026-10/index.html --page reports/2026-09/index.html --output-dir tmp/qa
+```
+
+Replace `YYYY-MM` with the issue being released. Before opening its release PR, update `.github/workflows/newsletter-quality.yml` so its export step selects that issue's JSON/output directory, its browser step includes the new page and archive regression pages, and its export-consistency step selects that issue's accepted review manifest. Retain November's dated research audit as a separate regression check. The build validator already checks every published JSON source; browser and distribution coverage must include the new issue explicitly.
+
 Merge through the existing GitHub workflow. Confirm the GitHub Pages deployment succeeds for the merged revision, then check the live canonical page, previous/next navigation, a primary-source link, the PDF, the evidence download, and the sharing metadata. Record the PR, deployed commit, workflow run, findings, and remaining backlog disposition in the sprint record.
 
 ## 8. Correct or roll back a release
