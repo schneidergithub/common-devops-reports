@@ -1,8 +1,8 @@
 # Newsletter design quality backlog
 
-Approved December 3, 2026. This continues the completed four-sprint roadmap with three AI-assisted delivery increments. The stakeholder authorized implementation, review, and release of Sprints 5 through 7.
+Approved December 3, 2026. This continues the completed four-sprint roadmap with five AI-assisted delivery increments. The stakeholder authorized implementation, review and publication through Sprint 9.
 
-The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b3367) contains the original review, detailed acceptance criteria, and planning estimates. This repository record maps delivery to source and release evidence. NQ01–NQ12 are complete through PRs #26, #27 and #28; NQ13–NQ22 are approved for Sprints 8–9; the three sprint records contain review, retrospective and live release evidence.
+The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b3367) contains the original review, detailed acceptance criteria, and planning estimates. This repository record maps delivery to source and release evidence. NQ01–NQ12 are complete through PRs #26, #27 and #28; NQ13–NQ22 are delivered through PRs #29 and #30; the sprint records contain review, retrospective and live release evidence.
 
 ## Delivery board
 
@@ -27,10 +27,10 @@ The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b33
 | NQ16 | Aligned model bulletin; all five records intact | 8 | Presentation, merchandising, frontend | Done · PR #29; live verified |
 | NQ17 | Recurring publication identity | 8 | Brand, packaging, exhibition | Done · PR #29; live verified |
 | NQ20 | Focused visual regression guards | 8 | Design engineer, systems, UI | Done · PR #29; live verified |
-| NQ18 | Reading, PDF, archive action hierarchy | 9 | Funnel and e-commerce | Implemented; release checks pending |
-| NQ19 | Story-specific sharing assets | 9 | Paid media, ad creative, growth | Implemented; release checks pending |
-| NQ21 | Measured loading optimization | 9 | Frontend and design engineer | Implemented; release checks pending |
-| NQ22 | Archive discovery and existing follow channel | 9 | Growth and merchandising | Implemented; release checks pending |
+| NQ18 | Reading, PDF, archive action hierarchy | 9 | Funnel and e-commerce | Done · PR #30; live verified |
+| NQ19 | Story-specific sharing assets | 9 | Paid media, ad creative, growth | Done · PR #30; live verified |
+| NQ21 | Measured loading optimization | 9 | Frontend and design engineer | Done · PR #30; live verified |
+| NQ22 | Archive discovery and existing follow channel | 9 | Growth and merchandising | Done · PR #30; live verified |
 
 ## Sprint goals and planning estimates
 
