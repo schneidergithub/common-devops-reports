@@ -138,6 +138,7 @@ main a, .footer a { color: var(--link); }
 
 .bench-opening > p:not(.eyebrow), .bench-review > p, .lead-details > p { max-width: 66ch; }
 .bench-opening > p + p { margin-top: 16px; }
+.bench-review > p + p { margin-top: 12px; }
 @media screen and (min-width:1440px) {
   .shell { width: min(calc(100% - 64px), clamp(1160px, calc(33.333vw + 680px), 1320px)); }
   .bar-inner, .footer { padding-inline-start: var(--content-inset); }
@@ -182,7 +183,7 @@ main a, .footer a { color: var(--link); }
     margin: 0;
   }
   .announcement-film { grid-area: film; }
-  .bench-review, .announcement-film { margin: clamp(24px, 2vw, 32px) 0 0; }
+  .bench-review, .announcement-film { margin: clamp(44px, 3vw, 60px) 0 0; }
   .bench-opening, .bench-review, .announcement-film { max-width: 44.5rem; }
 }
 
@@ -194,4 +195,8 @@ main a, .footer a { color: var(--link); }
     max-width: 44.5rem;
   }
   .outage-copy { max-width: 44.5rem; }
+  .bench-opening > p, .bench-review > p {
+    font-size: 20px;
+    line-height: 1.6;
+  }
 }
