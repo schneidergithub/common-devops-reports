@@ -10,7 +10,7 @@ Permanent report URLs under `/reports/YYYY-MM/` are the authoritative published 
 
 [Read the three-story web edition](https://www.aaronschneider.org/common-devops-reports/reports/2026-11/) · [Original ten-story PDF](reports/2026-11/common-devops-november-2026.pdf) · [Original Markdown](reports/2026-11/newsletter.md)
 
-Reporting period November 1 to 30, 2026. The revised web edition is maintained in `reports/2026-11/index.html` and `style.css`, with artwork in `assets/`. The original Markdown and PDF are retained as an archive. The original November builder regenerates the ten-story edition, so use a separate checkout to rebuild those files.
+Reporting period November 1 to 30, 2026. The revised web edition is maintained directly in `reports/2026-11/index.html` and `reports/2026-11/november.css`, with artwork in `reports/2026-11/assets/`. The original Markdown and PDF are retained as an archive. Do not run `scripts/build_november_report.py` in the working checkout: it overwrites the revised web edition with the original ten-story edition. Use a separate checkout if those archived files need rebuilding.
 
 ### October 2026 — Cybersecurity Must Keep Pace with AI
 
@@ -45,7 +45,7 @@ reports/
     common-devops-october-2026.pdf
   2026-11/
     index.html
-    style.css
+    november.css
     assets/
     newsletter.md
     common-devops-november-2026.pdf

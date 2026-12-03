@@ -139,6 +139,22 @@ main a, .footer a { color: var(--link); }
 .bench-opening > p:not(.eyebrow), .bench-review > p, .lead-details > p { max-width: 66ch; }
 .bench-opening > p + p { margin-top: 16px; }
 .bench-review > p + p { margin-top: 12px; }
+.lead-details > p + p { margin-top: 16px; }
+.issue-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 16px var(--content-inset); border-bottom: 1px solid var(--rule); font-size: 15px; }
+.issue-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.issue-intro, .issue-takeaways, .reporting-notes { padding: 22px var(--content-inset); }
+.issue-intro p, .issue-takeaways ul, .reporting-notes p { max-width: 72ch; }
+.issue-takeaways, .reporting-notes { border-top: 1px solid var(--rule); }
+.issue-takeaways h2, .reporting-notes h2 { margin-bottom: 12px; font-size: 24px; line-height: 1.3; }
+.issue-takeaways ul { margin: 0; padding-left: 1.25em; }
+.issue-takeaways li + li { margin-top: 12px; }
+.related, .reporting-note, .reporting-notes p { font-size: 14px; }
+.reporting-note, .reporting-notes p + p { margin-top: 12px; }
+.research-method { margin-top: 16px; }
+.research-method summary { cursor: pointer; font-weight: 700; }
+.research-method p { margin-top: 12px; }
+.footer { flex-wrap: wrap; padding-block: 12px; }
+@media print { .issue-nav { display: none; } }
 @media screen and (min-width:1440px) {
   .shell { width: min(calc(100% - 64px), clamp(1160px, calc(33.333vw + 680px), 1320px)); }
   .bar-inner, .footer { padding-inline-start: var(--content-inset); }
