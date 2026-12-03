@@ -6,7 +6,7 @@ Public reports and monthly AI & cybersecurity reviews from Common DevOps.
 
 Permanent report URLs under `/reports/YYYY-MM/` are the authoritative published editions.
 
-### November 2026 · A fake security update ran on about 2,950 servers
+### November 2026 · A fake security update ran on nearly 3,000 servers
 
 [Read the three-story web edition](https://www.aaronschneider.org/common-devops-reports/reports/2026-11/) · [Original ten-story PDF](reports/2026-11/common-devops-november-2026.pdf) · [Original Markdown](reports/2026-11/newsletter.md)
 
