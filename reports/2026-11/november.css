@@ -144,7 +144,7 @@ main a, .footer a { color: var(--link); }
   .deck { text-wrap: balance; }
   .cover-art { min-height: clamp(490px,28.5vw,548px); }
   .cover-art img { object-position: center 54%; }
-  #story-5, .announcement {
+  #story-5 {
     display: grid;
     grid-template-columns: repeat(2,minmax(0,1fr));
     column-gap: clamp(32px,2.5vw,48px);
@@ -160,18 +160,38 @@ main a, .footer a { color: var(--link); }
     font-size: 13px;
     line-height: 1.35;
   }
+  #announcement-title span { white-space: nowrap; }
+}
+
+@media screen and (min-width: 1100px) {
   .announcement {
-    grid-template-areas: "opening review" "film review";
-    grid-template-rows: auto 1fr;
-    row-gap: 24px;
+    display: grid;
+    grid-template-columns: min(41%, 440px) minmax(0, 1fr);
+    grid-template-areas:
+      "heading heading"
+      "art opening"
+      "review film";
+    column-gap: clamp(32px, 3vw, 52px);
+    align-items: start;
   }
+  .bench-heading { grid-area: heading; }
   .bench-opening { grid-area: opening; }
   .bench-review { grid-area: review; }
-  .announcement-art { margin: 0; }
-  .bench-review > p { margin-top: 18px; }
-  #announcement-title span { white-space: nowrap; }
-  .announcement-film {
-    grid-area: film;
+  .announcement-art {
+    grid-area: art;
     margin: 0;
   }
+  .announcement-film { grid-area: film; }
+  .bench-review, .announcement-film { margin: clamp(24px, 2vw, 32px) 0 0; }
+  .bench-opening, .bench-review, .announcement-film { max-width: 44.5rem; }
+}
+
+@media screen and (min-width: 1440px) {
+  .lead-details > p:not(.source), .outage-copy > p:not(.source),
+  .bench-opening > p, .bench-review > p {
+    font-size: 19px;
+    line-height: 1.58;
+    max-width: 44.5rem;
+  }
+  .outage-copy { max-width: 44.5rem; }
 }
