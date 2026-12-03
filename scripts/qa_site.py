@@ -24,8 +24,8 @@ from playwright.sync_api import sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-WIDTHS = [320, 375, 640, 768, 960, 1280]
-DEFAULT_PAGES = [f"reports/2026-{month}/index.html" for month in ["11", "10", "09"]]
+WIDTHS = [320, 375, 640, 768, 960, 1280, 1440, 1920, 2560]
+DEFAULT_PAGES = ["index.html", "reports/index.html"] + [f"reports/2026-{month}/index.html" for month in ["11", "10", "09"]]
 
 # Deliberately independent of content JSON: removing an approved image from the
 # source must not silently redefine a passing visual contract. New artwork or
@@ -36,6 +36,8 @@ NOVEMBER_IMAGES = {
     "outage-global-color-icons.jpg": "5eaca9a62da4ae85702b8aa961d61268d6959b4ce90cef5944862443633f59be",
     "terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
 }
+# Reviewed same-composition responsive derivatives; originals above remain protected.
+NOVEMBER_IMAGES.update({'outage-global-color-icons-640.webp': 'a04c091038d514c587e7ae32a41eb4af353cf5ab3bc843ee6363afa80e96847b', 'outage-global-color-icons-960.webp': 'c2f4e0fb887a6dc3760a4ff09f2b4c539af717ad435e554f14899b78a23f7299', 'outage-global-color-icons-1200.webp': '4c09144201b635097b87832d04af9eb768aa49404918558a8f1d12c3ac752578', 'terminal-bench-science-book-of-criticisms-640.webp': 'a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f', 'terminal-bench-science-book-of-criticisms-960.webp': '75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d', 'terminal-bench-science-book-of-criticisms-1536.webp': 'd6480f6f3cb62d96dd7587c51b94e297877d04091a03f580e70de03c7c0e3f62'})
 NOVEMBER_RELEASE_IDS = ["gpt-6-cyber", "claude-fable-5-2", "claude-mythos-5-2", "gpt-6-2-astra", "gpt-6-2-sol"]
 
 
@@ -66,8 +68,8 @@ VISUAL_CONTRACT = r"""({data, media}) => {
   const norm=value=>(value||'').replace(/\s+/g,' ').trim();
   const imageContracts=[
     ['.cover-art img','fake-update-cover.jpg',['fake-update-cover.jpg','fake-update-phone.jpg']],
-    ['#story-2 .story-art img','outage-global-color-icons.jpg',['outage-global-color-icons.jpg']],
-    ['#terminal-bench-science .story-art img','terminal-bench-science-book-of-criticisms.jpg',['terminal-bench-science-book-of-criticisms.jpg']]
+    ['#story-2 .story-art img','outage-global-color-icons.jpg',['outage-global-color-icons.jpg', 'outage-global-color-icons-640.webp', 'outage-global-color-icons-960.webp', 'outage-global-color-icons-1200.webp']],
+    ['#terminal-bench-science .story-art img','terminal-bench-science-book-of-criticisms.jpg',['terminal-bench-science-book-of-criticisms.jpg', 'terminal-bench-science-book-of-criticisms-640.webp', 'terminal-bench-science-book-of-criticisms-960.webp', 'terminal-bench-science-book-of-criticisms-1536.webp']]
   ];
   for(const [selector,original,allowed] of imageContracts){
     const nodes=document.querySelectorAll(selector),img=nodes[0];

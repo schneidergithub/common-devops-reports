@@ -31,7 +31,7 @@ python3 scripts/qa_site.py --output-dir tmp/qa
 
 For print and sharing exports, see [the export guide](docs/editorial/export-notes.md). The [reuse package](docs/editorial/2026-11-reuse-package.md) contains the prepared summary, caption, and video outline.
 
-The `Newsletter quality` GitHub Actions workflow runs the build and checks on pull requests and relevant changes to `main`. It preserves screenshots and JSON results for visual review. Browser checks cover 320, 375, 768, and 1280 CSS-pixel widths, enlarged text, focus, color pairs, and local downloads. Review the screenshots before merging.
+The `Newsletter quality` GitHub Actions workflow runs the build and checks on pull requests and relevant changes to `main`. It preserves screenshots and JSON results for visual review. Browser checks cover 320, 375, 640, 768, 960, 1280, 1440, 1920 and 2560 CSS-pixel widths, enlarged text, focus, color pairs, and local downloads. Review the screenshots before merging.
 
 Drafts use `status: "draft"` and an explicit output under ignored `_build/` or `tmp/`; the builder and exporter reject draft destinations outside those working directories. Keep rehearsal output untracked.
 

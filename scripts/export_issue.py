@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import calendar
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from functools import partial
@@ -49,26 +50,32 @@ def local_asset(issue, src):
     return path
 
 
-def share_html(data):
+def share_html(data, promotion=None):
     """A self-contained preview with the exact issue title and local artwork."""
     esc = lambda value: html.escape(str(value), quote=True)
-    cover = data.get("cover")
-    if cover:
+    promotion = promotion or {}
+    cover = promotion.get("art", data.get("cover"))
+    if promotion.get("models"):
+        records = promotion["models"]
+        rows = "".join(f'<li>{esc(row["model"])}<span>{esc(row["provider"])} · {calendar.month_abbr[int(row["event_date"][5:7])]} {int(row["event_date"][-2:])}</span></li>' for row in records)
+        art = f'<div class="art model-art"><ol>{rows}</ol></div>'
+    elif cover:
         path = local_asset(data["issue"], cover["src"])
         mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
         if not mime.startswith("image/"):
             raise ValueError(f"Cover is not an image: {path}")
         image = f"data:{mime};base64,{base64.b64encode(path.read_bytes()).decode('ascii')}"
-        art = f'<figure class="art"><img src="{image}" alt="{esc(cover["alt"])}"></figure>'
+        art = f'<figure class="art {"art--landscape" if promotion else ""}"><img src="{image}" alt="{esc(cover["alt"])}"></figure>'
     else:
         art = '<div class="art art-empty" aria-hidden="true">Common DevOps</div>'
-    public = urlsplit(data["canonical"])
-    display_url = public.netloc + public.path.rstrip("/")
+    destination = data["canonical"] + promotion.get("anchor", "")
+    public = urlsplit(destination)
+    display_url = public.netloc + public.path.rstrip("/") + ("#" + public.fragment if public.fragment else "")
     return Template(SHARE_TEMPLATE.read_text(encoding="utf-8")).substitute(
-        title=esc(data["title"]),
+        title=esc(promotion.get("title", data["title"])),
         issue_label=esc(f'{data["month"]} {data["year"]}'),
-        subtitle=esc(data.get("share_subtitle", data["description"])),
-        canonical=esc(data["canonical"]),
+        subtitle=esc(promotion.get("subtitle", data.get("share_subtitle", data["description"]))),
+        canonical=esc(destination),
         display_url=esc(display_url),
         art=art,
     )
@@ -104,6 +111,8 @@ def source_files(source, page, data):
             for key in ("src", "mobile_src"):
                 if image.get(key):
                     files.add(local_asset(data["issue"], image[key]))
+            for variant in image.get("web_sources", []):
+                files.add(local_asset(data["issue"], variant["src"]))
     return {label(path): digest(path) for path in sorted(files)}
 
 
@@ -149,6 +158,15 @@ def export(source, output, page_path=None, browser_executable=None):
 
     output.mkdir(parents=True, exist_ok=True)
     files_before = source_files(source, page_path, data)
+    promotions = {}
+    stories = {story["id"]: story for story in data["stories"]}
+    for spec in data.get("promotions", []):
+        if spec.get("story_id"):
+            story = stories[spec["story_id"]]
+            promotions[spec["id"]] = {"title": story["title"], "subtitle": spec["subtitle"], "art": story["figure"], "anchor": "#" + story["id"]}
+        else:
+            module = data["model_releases"]
+            promotions[spec["id"]] = {"title": module["title"], "subtitle": spec["subtitle"], "models": module["records"], "anchor": "#model-releases"}
     preview_html = share_html(data)
     (output / "share.html").write_text(preview_html, encoding="utf-8")
     report = {
@@ -169,7 +187,7 @@ def export(source, output, page_path=None, browser_executable=None):
     video_links = {story["video"]["src"]: story["video"] for story in data["stories"] if story.get("video")}
 
     with server() as origin, sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=True, executable_path=browser_executable)
+        browser = playwright.chromium.launch(headless=True, executable_path=browser_executable, args=["--disable-gpu"])
         report["browser_version"] = browser.version
         context = browser.new_context(viewport={"width": 1280, "height": 900}, device_scale_factor=1)
 
@@ -188,6 +206,9 @@ def export(source, output, page_path=None, browser_executable=None):
             raise ValueError(f"Could not load the generated issue: {page_path}")
         page.emulate_media(media="print")
         report["page_preparation"] = page.evaluate("""({canonical, projectBase, origin, videoLinks}) => {
+            // Explicitly remove screen derivatives before printing: Chromium can
+            // retain a cached picture candidate across media changes.
+            document.querySelectorAll('picture source[media="screen"]').forEach(node => node.remove());
             document.querySelectorAll('details').forEach(node => { node.open = true; });
             document.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
             document.querySelectorAll('iframe').forEach(frame => {
@@ -224,6 +245,10 @@ def export(source, output, page_path=None, browser_executable=None):
         missing_images = page.evaluate("Array.from(document.images).filter(image => !image.naturalWidth).map(image => image.getAttribute('src'))")
         if missing_images:
             raise ValueError(f"Images failed to load: {missing_images}")
+        page.evaluate("() => Promise.all(Array.from(document.images, img => img.decode()))")
+        report["print_images"] = page.evaluate("Array.from(document.images, img => ({src:img.getAttribute('src'), selected:new URL(img.currentSrc).pathname.split('/').pop(), width:img.naturalWidth, height:img.naturalHeight}))")
+        if any(image["selected"] != Path(image["src"]).name for image in report["print_images"] if image["src"] not in {data.get("cover", {}).get("src")}):
+            raise ValueError("Print must use original story artwork, not a screen derivative")
         page.evaluate("document.fonts.ready")
         page.pdf(
             path=str(output / "issue.pdf"), print_background=True, prefer_css_page_size=True,
@@ -232,38 +257,52 @@ def export(source, output, page_path=None, browser_executable=None):
             footer_template=f'<div style="font:8px Arial,sans-serif;color:#4b5563;width:100%;padding:0 15mm;display:flex;justify-content:space-between"><span>Common DevOps | {html.escape(data["month"])} {html.escape(str(data["year"]))}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
         )
 
-        share = context.new_page()
-        share.set_viewport_size({"width": 1200, "height": 630})
-        share.set_content(preview_html, wait_until="load")
-        share.wait_for_function("Array.from(document.images).every(image => image.complete && image.naturalWidth > 0)", timeout=15000)
-        share.evaluate("document.fonts.ready")
-        report["share_layout"] = share.evaluate("""() => {
-            const copy = document.querySelector('.copy');
-            const headline = document.querySelector('h1');
-            const destination = document.querySelector('.destination');
-            let size = 56;
-            while (size > 40 && (copy.scrollHeight > copy.clientHeight || destination.getBoundingClientRect().bottom > 607)) {
-                size -= 1; headline.style.fontSize = size + 'px';
-            }
-            const nodes = Array.from(copy.children);
-            return {
-                width: innerWidth, height: innerHeight, headline_font_px: size,
-                overflow: copy.scrollHeight > copy.clientHeight || nodes.some(node => node.getBoundingClientRect().right > copy.getBoundingClientRect().right),
-                bottom: destination.getBoundingClientRect().bottom,
-                headline: headline.textContent
-            };
-        }""")
-        if report["share_layout"]["overflow"] or report["share_layout"]["bottom"] > 630:
-            raise ValueError("Share preview text exceeds its 1200x630 canvas; shorten the subtitle or adjust the shared template")
-        (output / "share.html").write_text(share.content(), encoding="utf-8")
-        share.screenshot(path=str(output / "share.png"), full_page=False, animations="disabled")
+        report["promotions"] = {}
+        for key, promotion in [("issue", None), *promotions.items()]:
+            preview_html = share_html(data, promotion)
+            name = "share" if key == "issue" else "share-" + key
+            share = context.new_page()
+            share.set_viewport_size({"width": 1200, "height": 630})
+            share.set_content(preview_html, wait_until="load")
+            share.wait_for_function("Array.from(document.images).every(image => image.complete && image.naturalWidth > 0)", timeout=15000)
+            share.evaluate("document.fonts.ready")
+            layout = share.evaluate("""() => {
+                const copy = document.querySelector('.copy');
+                const headline = document.querySelector('h1');
+                const destination = document.querySelector('.destination');
+                let size = 56;
+                while (size > 40 && (copy.scrollHeight > copy.clientHeight || destination.getBoundingClientRect().bottom > 607)) {
+                    size -= 1; headline.style.fontSize = size + 'px';
+                }
+                const nodes = Array.from(copy.children);
+                return {
+                    width: innerWidth, height: innerHeight, headline_font_px: size,
+                    art_overflow: document.querySelector('.art').scrollHeight > document.querySelector('.art').clientHeight,
+                    overflow: copy.scrollHeight > copy.clientHeight || nodes.some(node => node.getBoundingClientRect().right > copy.getBoundingClientRect().right),
+                    bottom: destination.getBoundingClientRect().bottom,
+                    headline: headline.textContent
+                };
+            }""")
+            if layout["overflow"] or layout["art_overflow"] or layout["bottom"] > 630:
+                raise ValueError("Share preview text exceeds its 1200x630 canvas; shorten the subtitle or adjust the shared template")
+            (output / f"{name}.html").write_text(share.content(), encoding="utf-8")
+            share.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+            share.screenshot(path=str(output / f"{name}.png"), full_page=False, animations="disabled")
+            report["promotions"][key] = {"destination": data["canonical"] + (promotion or {}).get("anchor", ""), "image": f"{name}.png", "layout": layout}
+            if key == "issue": report["share_layout"] = layout
+            # Derive the thumbnail from exactly the reviewed full-size pixels.
+            # Browser viewport resizes can capture stale compositor strips.
+            from PIL import Image
+            with Image.open(output / f"{name}.png") as raster:
+                raster.resize((300, 158), Image.Resampling.LANCZOS).save(output / f"{name}-thumbnail.png")
+            share.close()
         context.close()
         browser.close()
 
     if files_before != source_files(source, page_path, data):
         raise ValueError("Source files changed during export; rebuild and rerun to capture one consistent revision")
     report["pdf_structure"] = pdf_checks(output / "issue.pdf")
-    report["artifacts"] = {name: {"bytes": (output / name).stat().st_size, "sha256": digest(output / name)} for name in ("issue.pdf", "share.png", "share.html")}
+    report["artifacts"] = {name: {"bytes": (output / name).stat().st_size, "sha256": digest(output / name)} for name in ["issue.pdf"] + [f"{base}{suffix}" for base in ["share"] + ["share-" + key for key in promotions] for suffix in (".png", ".html", "-thumbnail.png")]}
     (output / "export-report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return report
 

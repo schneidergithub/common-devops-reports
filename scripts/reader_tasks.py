@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
+import hashlib
 import json
 from pathlib import Path
 import time
@@ -32,6 +33,10 @@ def snapshot(page, output, name, locator=None):
 
 def navigation(page, base, output):
     load_page(page, f"{base}/{ISSUE}")
+    nav = page.locator('nav[aria-label="Report navigation"]')
+    expect(nav.get_by_role("link", name="Browse issues", exact=True)).to_have_count(1)
+    expect(nav.get_by_role("link", name="PDF edition", exact=True)).to_have_attribute("download", "")
+    expect(nav.get_by_role("link", name="Previous issue: October 2026", exact=True)).to_have_attribute("rel", "prev")
     page.locator('nav[aria-label="Report navigation"] a[rel="prev"]').click()
     expect(page.locator("h1")).to_contain_text("Cybersecurity Must")
     october = urlsplit(page.url).path
@@ -43,6 +48,56 @@ def navigation(page, base, output):
     return {"route": [ISSUE, october, archive],
             "archive_heading": page.locator("h1").inner_text(),
             "screenshot": snapshot(page, output, "reader-archive")}
+
+
+def archive_discovery(page, base, output):
+    """Follow archive reading, topic and PDF actions on both public listings."""
+    records = []
+    for archive_path in ("index.html", "reports/index.html"):
+        load_page(page, f"{base}/{archive_path}")
+        expect(page.locator("h1")).to_have_text("Common DevOps Reports")
+        entries = page.locator(".archive-issue-entry")
+        expect(entries).to_have_count(3)
+        expect(entries.first).to_contain_text("Latest issue")
+        expect(entries.first).to_contain_text("five AI model releases")
+        dates = entries.locator("time").evaluate_all("nodes => nodes.map(node => node.dateTime)")
+        assert dates == ["2026-11", "2026-10", "2026-09"], dates
+        expect(page.locator(".archive-actions a[download]")).to_have_count(1)
+        channel = page.get_by_role("link", name="Common DevOps on YouTube", exact=True)
+        expect(channel).to_have_attribute("href", "https://www.youtube.com/@commondevops")
+        all_links = page.locator("a[href]").evaluate_all("nodes => nodes.map(node => node.href)")
+        draft_links = [url for url in all_links if any(part in urlsplit(url).path
+                      for part in ("/tmp/", "/_build/", "/reports/2026-12/"))]
+        assert not draft_links, draft_links
+        expect(page.locator("form, input[type='email'], dialog")).to_have_count(0)
+        topic_links = page.locator(".archive-topics a").evaluate_all(
+            "nodes => nodes.map(node => ({label:node.textContent,href:node.href,fragment:new URL(node.href).hash}))")
+        assert [link["fragment"] for link in topic_links] == [
+            "#story-5", "#story-2", "#terminal-bench-science", "#model-releases"], topic_links
+        for link in topic_links:
+            page.get_by_role("link", name=link["label"], exact=True).click()
+            expect(page.locator(link["fragment"])).to_be_in_viewport()
+            assert urlsplit(page.url).fragment == link["fragment"][1:], page.url
+            load_page(page, f"{base}/{archive_path}")
+        page.get_by_role("link", name="Read November 2026 report", exact=True).click()
+        expect(page.locator("h1")).to_contain_text("A fake security update")
+        page.locator('nav[aria-label="Report navigation"]').get_by_role("link", name="Browse issues", exact=True).click()
+        expect(page.locator("h1")).to_have_text("Common DevOps Reports")
+        load_page(page, f"{base}/{archive_path}")
+        with page.expect_download() as download_event:
+            page.get_by_role("link", name="November PDF edition", exact=True).click()
+        download = download_event.value
+        assert download.failure() is None
+        downloaded = Path(download.path()).read_bytes()
+        expected = (ROOT / "reports/2026-11/common-devops-november-2026-current.pdf").read_bytes()
+        assert downloaded == expected, "Archive PDF must match the reviewed current artifact"
+        screenshot = snapshot(page, output, "reader-archive-" + archive_path.replace("/", "-").replace(".html", ""))
+        records.append({"archive": archive_path, "dates": dates, "topic_links": topic_links,
+                        "draft_links": draft_links, "channel": channel.get_attribute("href"),
+                        "pdf_bytes": len(downloaded), "pdf_sha256": hashlib.sha256(downloaded).hexdigest(),
+                        "screenshot": screenshot})
+    return {"archives": records,
+            "external_channel": "Destination identity checked here; live HTTP/title verification is recorded separately in the sprint evidence"}
 
 
 def statistic_and_method(page, base, output):
@@ -226,7 +281,9 @@ def draft_journey(page, base, output, relative):
     expect(page.locator("h1")).to_contain_text("A fake security update")
     result["previous_issue_destination"] = urlsplit(page.url).path
     assert result["previous_issue_destination"].rstrip("/").endswith("/reports/2026-11")
-    page.locator('nav[aria-label="Report navigation"]').get_by_role("link", name="Newsletter archive", exact=True).click()
+    # We have navigated to published November; the starter draft retains its
+    # existing 'Newsletter archive' label on its own navigation.
+    page.locator('nav[aria-label="Report navigation"]').get_by_role("link", name="Browse issues", exact=True).click()
     expect(page.locator("h1")).to_have_text("Common DevOps Reports")
     links = page.locator("a[href]").evaluate_all("anchors => anchors.map(a => a.href)")
     result["archive_links_to_rehearsal"] = [url for url in links if urlsplit(url).path == "/" + relative]
@@ -242,7 +299,7 @@ def run(output, draft_page, require_draft=False, browser_executable=None):
     draft = (ROOT / draft_page).resolve()
     if not draft.is_relative_to(ROOT) or draft.is_relative_to(ROOT / "reports"):
         raise ValueError("The rehearsal page must be inside the repository and outside reports/")
-    tasks = [("issue_to_archive", navigation), ("statistic_to_source_links", statistic_and_method),
+    tasks = [("issue_to_archive", navigation), ("archive_discovery", archive_discovery), ("statistic_to_source_links", statistic_and_method),
              ("scan_stories_at_375", scan_stories), ("keyboard_skip_activation", keyboard_skip),
              ("reader_initiated_print", reader_print), ("model_roundup_and_incident_timeline", model_and_timeline)]
     if draft.is_file():

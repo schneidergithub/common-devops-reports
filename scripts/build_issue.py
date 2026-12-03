@@ -330,7 +330,31 @@ def validate(data):
     model_releases = resolve_model_releases(data)
     if model_releases:
         validate_model_releases(model_releases, data)
+    promotion_ids = set()
+    for item in data.get("promotions", []):
+        identifier = record_id(item.get("id"), "promotion")
+        if identifier in promotion_ids or identifier == "issue":
+            raise ValueError("Promotion IDs must be unique and cannot be issue")
+        promotion_ids.add(identifier)
+        text_field(item, "subtitle", "Promotion")
+        if item.get("story_id"):
+            story = next((s for s in data["stories"] if s["id"] == item["story_id"]), None)
+            if not story or not story.get("figure") or item.get("module"):
+                raise ValueError("Story promotion needs one existing illustrated story")
+        elif item.get("module") != "model_releases" or not data.get("model_releases", {}).get("records"):
+            raise ValueError("Module promotion needs inline model release records")
     for image in [data.get("cover"), data.get("share_image")] + [s.get("figure") for s in data["stories"]]:
+        if image and "web_sources" in image:
+            variants = image["web_sources"]
+            if not isinstance(variants, list) or not variants:
+                raise ValueError("web_sources needs responsive image candidates")
+            widths = []
+            for item in variants:
+                if not isinstance(item.get("src"), str) or not item["src"].endswith(".webp") or type(item.get("width")) is not int or item["width"] < 1:
+                    raise ValueError("Responsive candidates need a WebP src and positive integer width")
+                widths.append(item["width"])
+            if widths != sorted(set(widths)):
+                raise ValueError("Responsive image widths must be increasing and unique")
         if image and (not image.get("src") or not image.get("alt")):
             raise ValueError("Each image needs src and a meaningful alt description")
 
@@ -375,10 +399,14 @@ def render_issue(data, output_path=None):
         if not image:
             return ""
         mobile = f'<source media="(max-width: 900px)" srcset="{esc(rebase(image["mobile_src"]))}">' if image.get("mobile_src") else ""
+        responsive = ""
+        if image.get("web_sources"):
+            candidates = ", ".join(f'{rebase(item["src"])} {int(item["width"])}w' for item in image["web_sources"])
+            responsive = f'<source media="screen" type="image/webp" srcset="{esc(candidates)}" sizes="(min-width: 1088px) 420px, (max-width: 600px) calc(100vw - 3rem), 576px">'
         dimensions = "".join(f' {key}="{int(image[key])}"' for key in ("width", "height") if image.get(key))
         loading = ' fetchpriority="high"' if cover else ' loading="lazy"'
         caption = f'<figcaption>{rich(image["caption"])}</figcaption>' if image.get("caption") else ""
-        return f'<figure class="{"cover-art" if cover else "story-art"}"><picture>{mobile}<img src="{esc(rebase(image["src"]))}"{dimensions}{loading} alt="{esc(image["alt"])}"></picture>{caption}</figure>'
+        return f'<figure class="{"cover-art" if cover else "story-art"}"><picture>{responsive}{mobile}<img src="{esc(rebase(image["src"]))}"{dimensions}{loading} alt="{esc(image["alt"])}"></picture>{caption}</figure>'
 
     def metrics(items, label, show_sources=True):
         if not items:
@@ -576,8 +604,8 @@ def render_issue(data, output_path=None):
         "page_title":esc(data["title"] + " | Common DevOps"), "description":esc(data["description"]),
         "canonical":esc(data["canonical"]), "social_metadata":"\n".join(social),
         "robots_metadata":'<meta name="robots" content="noindex, nofollow">' if draft else "",
-        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=5",
-        "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=5",
+        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=6",
+        "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=6",
         "draft_banner":'<aside class="draft-banner">Production rehearsal · Sample content · Not a published issue</aside>' if draft else "",
         "archive_url":esc(rebase("../../")), "issue":esc(data["issue"]), "month":esc(data["month"]), "year":esc(data["year"]),
         "title_html":rich(data.get("title_html", esc(data["title"]))), "deck":esc(data["deck"]), "cover":picture(data.get("cover"), cover=True),

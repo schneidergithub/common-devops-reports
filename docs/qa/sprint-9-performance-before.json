@@ -1,0 +1,1173 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-03T23:17:45.504157+00:00",
+  "revision_label": "c1afcab06840cbfc19d8ff022052552141403e9f",
+  "page": "reports/2026-11/index.html",
+  "page_sha256": "ed7363c076190aa5e1368200baa380e330d74ae6c54aa2850a5d2486225867a8",
+  "method": {
+    "samples_per_viewport": 3,
+    "cold": "Fresh browser and context per sample; HTTP cache disabled; service workers blocked",
+    "network": "Unthrottled localhost HTTP; first-party requests only; all external requests blocked",
+    "initial": "No scrolling or forced image loading; browser lazy-load proximity may fetch below-fold images",
+    "full_issue": "Separate fresh browser; image loading set eager; all document images must load",
+    "observation": "Metrics sampled 1000 ms after load; LCP/CLS cover this fixed initial window only",
+    "bytes": "Uncompressed localhost response body bytes (HTML/CSS/images/fonts); response headers reported separately",
+    "limitations": "Local lab timings, not real-user or network performance. No throttling, field percentiles, full-session CLS, or engagement measurements. Blocked fonts and embeds omit third-party payload and may change layout. Mobile is a viewport, not mobile hardware."
+  },
+  "viewports": {
+    "desktop": {
+      "initial_samples": [
+        {
+          "browser_version": "158.0.8127.89",
+          "profile": "initial_no_scroll",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "timings": {
+            "observed_at_ms": 1050.4000000059605,
+            "dom_interactive_ms": 12.5,
+            "dom_content_loaded_ms": 12.5,
+            "load_event_ms": 38.599999994039536,
+            "first_contentful_paint_ms": 56,
+            "lcp_observed_ms": 64,
+            "lcp_candidate": {
+              "time": 64,
+              "size": 334181,
+              "element": "img",
+              "url": "/reports/2026-11/assets/fake-update-cover.jpg"
+            },
+            "cls_observed": 0,
+            "supported_observers": [
+              "element",
+              "event",
+              "first-input",
+              "interaction-contentful-paint",
+              "largest-contentful-paint",
+              "layout-shift",
+              "long-animation-frame",
+              "longtask",
+              "mark",
+              "measure",
+              "navigation",
+              "paint",
+              "resource",
+              "soft-navigation",
+              "visibility-state"
+            ],
+            "observer_errors": [],
+            "images": [
+              {
+                "src": "/reports/2026-11/assets/fake-update-cover.jpg",
+                "loaded": true,
+                "loading": "auto",
+                "width": 960,
+                "height": 1200,
+                "viewport_visible": true
+              },
+              {
+                "src": "/reports/2026-11/assets/outage-global-color-icons.jpg",
+                "loaded": true,
+                "loading": "lazy",
+                "width": 1200,
+                "height": 800,
+                "viewport_visible": false
+              },
+              {
+                "src": "/reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg",
+                "loaded": false,
+                "loading": "lazy",
+                "width": 0,
+                "height": 0,
+                "viewport_visible": false
+              }
+            ],
+            "fonts": {
+              "body": "Inter, Arial, sans-serif",
+              "headline": "\"Barlow Condensed\", \"Arial Narrow\", Arial, sans-serif",
+              "status": "loaded"
+            }
+          },
+          "images": [
+            {
+              "src": "/reports/2026-11/assets/fake-update-cover.jpg",
+              "loaded": true,
+              "loading": "auto",
+              "width": 960,
+              "height": 1200,
+              "viewport_visible": true
+            },
+            {
+              "src": "/reports/2026-11/assets/outage-global-color-icons.jpg",
+              "loaded": true,
+              "loading": "lazy",
+              "width": 1200,
+              "height": 800,
+              "viewport_visible": false
+            },
+            {
+              "src": "/reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg",
+              "loaded": false,
+              "loading": "lazy",
+              "width": 0,
+              "height": 0,
+              "viewport_visible": false
+            }
+          ],
+          "first_party_request_count": 5,
+          "first_party_response_count": 5,
+          "downloaded_response_body_bytes": 380788,
+          "response_header_bytes": 946,
+          "resources": [
+            {
+              "path": "/reports/2026-11/index.html",
+              "status": 200,
+              "type": "document",
+              "response_body_bytes": 20244,
+              "response_headers_bytes": 189,
+              "sha256": "ed7363c076190aa5e1368200baa380e330d74ae6c54aa2850a5d2486225867a8"
+            },
+            {
+              "path": "/assets/newsletter.css",
+              "status": 200,
+              "type": "stylesheet",
+              "response_body_bytes": 18044,
+              "response_headers_bytes": 188,
+              "sha256": "3490a5141f67442cff92cbd3cfb2e66cd0d7b01e081b6b1dcc0005efeef131da"
+            },
+            {
+              "path": "/reports/2026-11/assets/fake-update-cover.jpg",
+              "status": 200,
+              "type": "image",
+              "response_body_bytes": 141826,
+              "response_headers_bytes": 191,
+              "sha256": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122"
+            },
+            {
+              "path": "/assets/newsletter-print.css",
+              "status": 200,
+              "type": "stylesheet",
+              "response_body_bytes": 9292,
+              "response_headers_bytes": 187,
+              "sha256": "c4d16199f4200361de3d553a72ed154a558214bb3accc86549211cb77d095075"
+            },
+            {
+              "path": "/reports/2026-11/assets/outage-global-color-icons.jpg",
+              "status": 200,
+              "type": "image",
+              "response_body_bytes": 191382,
+              "response_headers_bytes": 191,
+              "sha256": "5eaca9a62da4ae85702b8aa961d61268d6959b4ce90cef5944862443633f59be"
+            }
+          ],
+          "blocked_external_requests": [
+            "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;500;700&display=swap"
+          ],
+          "first_party_failures": []
+        },
+        {
+          "browser_version": "158.0.8127.89",
+          "profile": "initial_no_scroll",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "timings": {
+            "observed_at_ms": 1020.2999999821186,
+            "dom_interactive_ms": 7.5999999940395355,
+            "dom_content_loaded_ms": 7.699999988079071,
+            "load_event_ms": 12,
+            "first_contentful_paint_ms": 52,
+            "lcp_observed_ms": 52,
+            "lcp_candidate": {
+              "time": 52,
+              "size": 334181,
+              "element": "img",
+              "url": "/reports/2026-11/assets/fake-update-cover.jpg"
+            },
+            "cls_observed": 0,
+            "supported_observers": [
+              "element",
+              "event",
+              "first-input",
+              "interaction-contentful-paint",
+              "largest-contentful-paint",
+              "layout-shift",
+              "long-animation-frame",
+              "longtask",
+              "mark",
+              "measure",
+              "navigation",
+              "paint",
+              "resource",
+              "soft-navigation",
+              "visibility-state"
+            ],
+            "observer_errors": [],
+            "images": [
+              {
+                "src": "/reports/2026-11/assets/fake-update-cover.jpg",
+                "loaded": true,
+                "loading": "auto",
+                "width": 960,
+                "height": 1200,
+                "viewport_visible": true
+              },
+              {
+                "src": "/reports/2026-11/assets/outage-global-color-icons.jpg",
+                "loaded": true,
+                "loading": "lazy",
+                "width": 1200,
+                "height": 800,
+                "viewport_visible": false
+              },
+              {
+                "src": "/reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg",
+                "loaded": false,
+                "loading": "lazy",
+                "width": 0,
+                "height": 0,
+                "viewport_visible": false
+              }
+            ],
+            "fonts": {
+              "body": "Inter, Arial, sans-serif",
+              "headline": "\"Barlow Condensed\", \"Arial Narrow\", Arial, sans-serif",
+              "status": "loaded"
+            }
+          },
+          "images": [
+            {
+              "src": "/reports/2026-11/assets/fake-update-cover.jpg",
+              "loaded": true,
+              "loading": "auto",
+              "width": 960,
+              "height": 1200,
+              "viewport_visible": true
+            },
+            {
+              "src": "/reports/2026-11/assets/outage-global-color-icons.jpg",
+              "loaded": true,
+              "loading": "lazy",
+              "width": 1200,
+              "height": 800,
+              "viewport_visible": false
+            },
+            {
+              "src": "/reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg",
+              "loaded": false,
+              "loading": "lazy",
+              "width": 0,
+              "height": 0,
+              "viewport_visible": false
+            }
+          ],
+          "first_party_request_count": 5,
+          "first_party_response_count": 5,
+          "downloaded_response_body_bytes": 380788,
+          "response_header_bytes": 946,
+          "resources": [
+            {
+              "path": "/reports/2026-11/index.html",
+              "status": 200,
+              "type": "document",
+              "response_body_bytes": 20244,
+              "response_headers_bytes": 189,
+              "sha256": "ed7363c076190aa5e1368200baa380e330d74ae6c54aa2850a5d2486225867a8"
+            },
+            {
+              "path": "/assets/newsletter.css",
+              "status": 200,
+              "type": "stylesheet",
+              "response_body_bytes": 18044,
+              "response_headers_bytes": 188,
+              "sha256": "3490a5141f67442cff92cbd3cfb2e66cd0d7b01e081b6b1dcc0005efeef131da"
+            },
+            {
+              "path": "/reports/2026-11/assets/fake-update-cover.jpg",
+              "status": 200,
+              "type": "image",
+              "response_body_bytes": 141826,
+              "response_headers_bytes": 191,
+              "sha256": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122"
+            },
+            {
+              "path": "/assets/newsletter-print.css",
+              "status": 200,
+              "type": "stylesheet",
+              "response_body_bytes": 9292,
+              "response_headers_bytes": 187,
+              "sha256": "c4d16199f4200361de3d553a72ed154a558214bb3accc86549211cb77d095075"
+            },
+            {
+              "path": "/reports/2026-11/assets/outage-global-color-icons.jpg",
+              "status": 200,
+              "type": "image",
+              "response_body_bytes": 191382,
+              "response_headers_bytes": 191,
+              "sha256": "5eaca9a62da4ae85702b8aa961d61268d6959b4ce90cef5944862443633f59be"
+            }
+          ],
+          "blocked_external_requests": [
+            "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;500;700&display=swap"
+          ],
+          "first_party_failures": []
+        },
+        {
+          "browser_version": "158.0.8127.89",
+          "profile": "initial_no_scroll",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "timings": {
+            "observed_at_ms": 1019.8999999761581,
+            "dom_interactive_ms": 7.5,
+            "dom_content_loaded_ms": 7.5,
+            "load_event_ms": 12.099999994039536,
+            "first_contentful_paint_ms": 52,
+            "lcp_observed_ms": 52,
+            "lcp_candidate": {
+              "time": 52,
+              "size": 334181,
+              "element": "img",
+              "url": "/reports/2026-11/assets/fake-update-cover.jpg"
+            },
+            "cls_observed": 0,
+            "supported_observers": [
+              "element",
+              "event",
+              "first-input",
+              "interaction-contentful-paint",
+              "largest-contentful-paint",
+              "layout-shift",
+              "long-animation-frame",
+              "longtask",
+              "mark",
+              "measure",
+              "navigation",
+              "paint",
+              "resource",
+              "soft-navigation",
+              "visibility-state"
+            ],
+            "observer_errors": [],
+            "images": [
+              {
+                "src": "/reports/2026-11/assets/fake-update-cover.jpg",
+                "loaded": true,
+                "loading": "auto",
+                "width": 960,
+                "height": 1200,
+                "viewport_visible": true
+              },
+              {
+                "src": "/reports/2026-11/assets/outage-global-color-icons.jpg",
+                "loaded": true,
+                "loading": "lazy",
+                "width": 1200,
+                "height": 800,
+                "viewport_visible": false
+              },
+              {
+                "src": "/reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg",
+                "loaded": false,
+                "loading": "lazy",
+                "width": 0,
+                "height": 0,
+                "viewport_visible": false
+              }
+            ],
+            "fonts": {
+              "body": "Inter, Arial, sans-serif",
+              "headline": "\"Barlow Condensed\", \"Arial Narrow\", Arial, sans-serif",
+              "status": "loaded"
+            }
+          },
+          "images": [
+            {
+              "src": "/reports/2026-11/assets/fake-update-cover.jpg",
+              "loaded": true,
+              "loading": "auto",
+              "width": 960,
+              "height": 1200,
+              "viewport_visible": true
+            },
+            {
+              "src": "/reports/2026-11/assets/outage-global-color-icons.jpg",
+              "loaded": true,
+              "loading": "lazy",
+              "width": 1200,
+              "height": 800,
+              "viewport_visible": false
+            },
+            {
+              "src": "/reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg",
+              "loaded": false,
+              "loading": "lazy",
+              "width": 0,
+              "height": 0,
+              "viewport_visible": false
+            }
+          ],
+          "first_party_request_count": 5,
+          "first_party_response_count": 5,
+          "downloaded_response_body_bytes": 380788,
+          "response_header_bytes": 946,
+          "resources": [
+            {
+              "path": "/reports/2026-11/index.html",
+              "status": 200,
+              "type": "document",
+              "response_body_bytes": 20244,
+              "response_headers_bytes": 189,
+              "sha256": "ed7363c076190aa5e1368200baa380e330d74ae6c54aa2850a5d2486225867a8"
+            },
+            {
+              "path": "/assets/newsletter.css",
+              "status": 200,
+              "type": "stylesheet",
+              "response_body_bytes": 18044,
+              "response_headers_bytes": 188,
+              "sha256": "3490a5141f67442cff92cbd3cfb2e66cd0d7b01e081b6b1dcc0005efeef131da"
+            },
+            {
+              "path": "/reports/2026-11/assets/fake-update-cover.jpg",
+              "status": 200,
+              "type": "image",
+              "response_body_bytes": 141826,
+              "response_headers_bytes": 191,
+              "sha256": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122"
+            },
+            {
+              "path": "/assets/newsletter-print.css",
+              "status": 200,
+              "type": "stylesheet",
+              "response_body_bytes": 9292,
+              "response_headers_bytes": 187,
+              "sha256": "c4d16199f4200361de3d553a72ed154a558214bb3accc86549211cb77d095075"
+            },
+            {
+              "path": "/reports/2026-11/assets/outage-global-color-icons.jpg",
+              "status": 200,
+              "type": "image",
+              "response_body_bytes": 191382,
+              "response_headers_bytes": 191,
+              "sha256": "5eaca9a62da4ae85702b8aa961d61268d6959b4ce90cef5944862443633f59be"
+            }
+          ],
+          "blocked_external_requests": [
+            "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;500;700&display=swap"
+          ],
+          "first_party_failures": []
+        }
+      ],
+      "initial_summary": {
+        "dom_interactive_ms": {
+          "median": 7.6,
+          "min": 7.5,
+          "max": 12.5,
+          "valid_samples": 3
+        },
+        "dom_content_loaded_ms": {
+          "median": 7.7,
+          "min": 7.5,
+          "max": 12.5,
+          "valid_samples": 3
+        },
+        "load_event_ms": {
+          "median": 12.1,
+          "min": 12,
+          "max": 38.6,
+          "valid_samples": 3
+        },
+        "first_contentful_paint_ms": {
+          "median": 52,
+          "min": 52,
+          "max": 56,
+          "valid_samples": 3
+        },
+        "lcp_observed_ms": {
+          "median": 52,
+          "min": 52,
+          "max": 64,
+          "valid_samples": 3
+        },
+        "cls_observed": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "valid_samples": 3
+        },
+        "downloaded_response_body_bytes": {
+          "median": 380788,
+          "min": 380788,
+          "max": 380788
+        },
+        "first_party_request_count": {
+          "median": 5,
+          "min": 5,
+          "max": 5
+        }
+      },
+      "full_issue_byte_profile": {
+        "browser_version": "158.0.8127.89",
+        "profile": "full_issue_images",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "timings": null,
+        "images": [
+          {
+            "src": "/reports/2026-11/assets/fake-update-cover.jpg",
+            "loaded": true,
+            "loading": "eager",
+            "width": 960,
+            "height": 1200,
+            "viewport_visible": true
+          },
+          {
+            "src": "/reports/2026-11/assets/outage-global-color-icons.jpg",
+            "loaded": true,
+            "loading": "eager",
+            "width": 1200,
+            "height": 800,
+            "viewport_visible": false
+          },
+          {
+            "src": "/reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg",
+            "loaded": true,
+            "loading": "eager",
+            "width": 1536,
+            "height": 1024,
+            "viewport_visible": false
+          }
+        ],
+        "first_party_request_count": 6,
+        "first_party_response_count": 6,
+        "downloaded_response_body_bytes": 972368,
+        "response_header_bytes": 1137,
+        "resources": [
+          {
+            "path": "/reports/2026-11/index.html",
+            "status": 200,
+            "type": "document",
+            "response_body_bytes": 20244,
+            "response_headers_bytes": 189,
+            "sha256": "ed7363c076190aa5e1368200baa380e330d74ae6c54aa2850a5d2486225867a8"
+          },
+          {
+            "path": "/assets/newsletter.css",
+            "status": 200,
+            "type": "stylesheet",
+            "response_body_bytes": 18044,
+            "response_headers_bytes": 188,
+            "sha256": "3490a5141f67442cff92cbd3cfb2e66cd0d7b01e081b6b1dcc0005efeef131da"
+          },
+          {
+            "path": "/reports/2026-11/assets/fake-update-cover.jpg",
+            "status": 200,
+            "type": "image",
+            "response_body_bytes": 141826,
+            "response_headers_bytes": 191,
+            "sha256": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122"
+          },
+          {
+            "path": "/assets/newsletter-print.css",
+            "status": 200,
+            "type": "stylesheet",
+            "response_body_bytes": 9292,
+            "response_headers_bytes": 187,
+            "sha256": "c4d16199f4200361de3d553a72ed154a558214bb3accc86549211cb77d095075"
+          },
+          {
+            "path": "/reports/2026-11/assets/outage-global-color-icons.jpg",
+            "status": 200,
+            "type": "image",
+            "response_body_bytes": 191382,
+            "response_headers_bytes": 191,
+            "sha256": "5eaca9a62da4ae85702b8aa961d61268d6959b4ce90cef5944862443633f59be"
+          },
+          {
+            "path": "/reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg",
+            "status": 200,
+            "type": "image",
+            "response_body_bytes": 591580,
+            "response_headers_bytes": 191,
+            "sha256": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0"
+          }
+        ],
+        "blocked_external_requests": [
+          "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;500;700&display=swap"
+        ],
+        "first_party_failures": []
+      }
+    },
+    "mobile": {
+      "initial_samples": [
+        {
+          "browser_version": "158.0.8127.89",
+          "profile": "initial_no_scroll",
+          "viewport": {
+            "width": 375,
+            "height": 812
+          },
+          "timings": {
+            "observed_at_ms": 1045.9000000059605,
+            "dom_interactive_ms": 9.5,
+            "dom_content_loaded_ms": 9.5,
+            "load_event_ms": 34.5,
+            "first_contentful_paint_ms": 60,
+            "lcp_observed_ms": 60,
+            "lcp_candidate": {
+              "time": 60,
+              "size": 55633,
+              "element": "img",
+              "url": "/reports/2026-11/assets/fake-update-phone.jpg"
+            },
+            "cls_observed": 0,
+            "supported_observers": [
+              "element",
+              "event",
+              "first-input",
+              "interaction-contentful-paint",
+              "largest-contentful-paint",
+              "layout-shift",
+              "long-animation-frame",
+              "longtask",
+              "mark",
+              "measure",
+              "navigation",
+              "paint",
+              "resource",
+              "soft-navigation",
+              "visibility-state"
+            ],
+            "observer_errors": [],
+            "images": [
+              {
+                "src": "/reports/2026-11/assets/fake-update-phone.jpg",
+                "loaded": true,
+                "loading": "auto",
+                "width": 800,
+                "height": 600,
+                "viewport_visible": true
+              },
+              {
+                "src": "/reports/2026-11/assets/outage-global-color-icons.jpg",
+                "loaded": false,
+                "loading": "lazy",
+                "width": 0,
+                "height": 0,
+                "viewport_visible": false
+              },
+              {
+                "src": "/reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg",
+                "loaded": false,
+                "loading": "lazy",
+                "width": 0,
+                "height": 0,
+                "viewport_visible": false
+              }
+            ],
+            "fonts": {
+              "body": "Inter, Arial, sans-serif",
+              "headline": "\"Barlow Condensed\", \"Arial Narrow\", Arial, sans-serif",
+              "status": "loaded"
+            }
+          },
+          "images": [
+            {
+              "src": "/reports/2026-11/assets/fake-update-phone.jpg",
+              "loaded": true,
+              "loading": "auto",
+              "width": 800,
+              "height": 600,
+              "viewport_visible": true
+            },
+            {
+              "src": "/reports/2026-11/assets/outage-global-color-icons.jpg",
+              "loaded": false,
+              "loading": "lazy",
+              "width": 0,
+              "height": 0,
+              "viewport_visible": false
+            },
+            {
+              "src": "/reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg",
+              "loaded": false,
+              "loading": "lazy",
+              "width": 0,
+              "height": 0,
+              "viewport_visible": false
+            }
+          ],
+          "first_party_request_count": 4,
+          "first_party_response_count": 4,
+          "downloaded_response_body_bytes": 129034,
+          "response_header_bytes": 754,
+          "resources": [
+            {
+              "path": "/reports/2026-11/index.html",
+              "status": 200,
+              "type": "document",
+              "response_body_bytes": 20244,
+              "response_headers_bytes": 189,
+              "sha256": "ed7363c076190aa5e1368200baa380e330d74ae6c54aa2850a5d2486225867a8"
+            },
+            {
+              "path": "/assets/newsletter.css",
+              "status": 200,
+              "type": "stylesheet",
+              "response_body_bytes": 18044,
+              "response_headers_bytes": 188,
+              "sha256": "3490a5141f67442cff92cbd3cfb2e66cd0d7b01e081b6b1dcc0005efeef131da"
+            },
+            {
+              "path": "/reports/2026-11/assets/fake-update-phone.jpg",
+              "status": 200,
+              "type": "image",
+              "response_body_bytes": 81454,
+              "response_headers_bytes": 190,
+              "sha256": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500"
+            },
+            {
+              "path": "/assets/newsletter-print.css",
+              "status": 200,
+              "type": "stylesheet",
+              "response_body_bytes": 9292,
+              "response_headers_bytes": 187,
+              "sha256": "c4d16199f4200361de3d553a72ed154a558214bb3accc86549211cb77d095075"
+            }
+          ],
+          "blocked_external_requests": [
+            "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;500;700&display=swap"
+          ],
+          "first_party_failures": []
+        },
+        {
+          "browser_version": "158.0.8127.89",
+          "profile": "initial_no_scroll",
+          "viewport": {
+            "width": 375,
+            "height": 812
+          },
+          "timings": {
+            "observed_at_ms": 1044.9000000059605,
+            "dom_interactive_ms": 7.5999999940395355,
+            "dom_content_loaded_ms": 7.5999999940395355,
+            "load_event_ms": 36.099999994039536,
+            "first_contentful_paint_ms": 64,
+            "lcp_observed_ms": 68,
+            "lcp_candidate": {
+              "time": 68,
+              "size": 55633,
+              "element": "img",
+              "url": "/reports/2026-11/assets/fake-update-phone.jpg"
+            },
+            "cls_observed": 0,
+            "supported_observers": [
+              "element",
+              "event",
+              "first-input",
+              "interaction-contentful-paint",
+              "largest-contentful-paint",
+              "layout-shift",
+              "long-animation-frame",
+              "longtask",
+              "mark",
+              "measure",
+              "navigation",
+              "paint",
+              "resource",
+              "soft-navigation",
+              "visibility-state"
+            ],
+            "observer_errors": [],
+            "images": [
+              {
+                "src": "/reports/2026-11/assets/fake-update-phone.jpg",
+                "loaded": true,
+                "loading": "auto",
+                "width": 800,
+                "height": 600,
+                "viewport_visible": true
+              },
+              {
+                "src": "/reports/2026-11/assets/outage-global-color-icons.jpg",
+                "loaded": false,
+                "loading": "lazy",
+                "width": 0,
+                "height": 0,
+                "viewport_visible": false
+              },
+              {
+                "src": "/reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg",
+                "loaded": false,
+                "loading": "lazy",
+                "width": 0,
+                "height": 0,
+                "viewport_visible": false
+              }
+            ],
+            "fonts": {
+              "body": "Inter, Arial, sans-serif",
+              "headline": "\"Barlow Condensed\", \"Arial Narrow\", Arial, sans-serif",
+              "status": "loaded"
+            }
+          },
+          "images": [
+            {
+              "src": "/reports/2026-11/assets/fake-update-phone.jpg",
+              "loaded": true,
+              "loading": "auto",
+              "width": 800,
+              "height": 600,
+              "viewport_visible": true
+            },
+            {
+              "src": "/reports/2026-11/assets/outage-global-color-icons.jpg",
+              "loaded": false,
+              "loading": "lazy",
+              "width": 0,
+              "height": 0,
+              "viewport_visible": false
+            },
+            {
+              "src": "/reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg",
+              "loaded": false,
+              "loading": "lazy",
+              "width": 0,
+              "height": 0,
+              "viewport_visible": false
+            }
+          ],
+          "first_party_request_count": 4,
+          "first_party_response_count": 4,
+          "downloaded_response_body_bytes": 129034,
+          "response_header_bytes": 754,
+          "resources": [
+            {
+              "path": "/reports/2026-11/index.html",
+              "status": 200,
+              "type": "document",
+              "response_body_bytes": 20244,
+              "response_headers_bytes": 189,
+              "sha256": "ed7363c076190aa5e1368200baa380e330d74ae6c54aa2850a5d2486225867a8"
+            },
+            {
+              "path": "/assets/newsletter.css",
+              "status": 200,
+              "type": "stylesheet",
+              "response_body_bytes": 18044,
+              "response_headers_bytes": 188,
+              "sha256": "3490a5141f67442cff92cbd3cfb2e66cd0d7b01e081b6b1dcc0005efeef131da"
+            },
+            {
+              "path": "/reports/2026-11/assets/fake-update-phone.jpg",
+              "status": 200,
+              "type": "image",
+              "response_body_bytes": 81454,
+              "response_headers_bytes": 190,
+              "sha256": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500"
+            },
+            {
+              "path": "/assets/newsletter-print.css",
+              "status": 200,
+              "type": "stylesheet",
+              "response_body_bytes": 9292,
+              "response_headers_bytes": 187,
+              "sha256": "c4d16199f4200361de3d553a72ed154a558214bb3accc86549211cb77d095075"
+            }
+          ],
+          "blocked_external_requests": [
+            "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;500;700&display=swap"
+          ],
+          "first_party_failures": []
+        },
+        {
+          "browser_version": "158.0.8127.89",
+          "profile": "initial_no_scroll",
+          "viewport": {
+            "width": 375,
+            "height": 812
+          },
+          "timings": {
+            "observed_at_ms": 1024.699999988079,
+            "dom_interactive_ms": 7.899999976158142,
+            "dom_content_loaded_ms": 7.899999976158142,
+            "load_event_ms": 15.699999988079071,
+            "first_contentful_paint_ms": 60,
+            "lcp_observed_ms": 60,
+            "lcp_candidate": {
+              "time": 60,
+              "size": 55633,
+              "element": "img",
+              "url": "/reports/2026-11/assets/fake-update-phone.jpg"
+            },
+            "cls_observed": 0,
+            "supported_observers": [
+              "element",
+              "event",
+              "first-input",
+              "interaction-contentful-paint",
+              "largest-contentful-paint",
+              "layout-shift",
+              "long-animation-frame",
+              "longtask",
+              "mark",
+              "measure",
+              "navigation",
+              "paint",
+              "resource",
+              "soft-navigation",
+              "visibility-state"
+            ],
+            "observer_errors": [],
+            "images": [
+              {
+                "src": "/reports/2026-11/assets/fake-update-phone.jpg",
+                "loaded": true,
+                "loading": "auto",
+                "width": 800,
+                "height": 600,
+                "viewport_visible": true
+              },
+              {
+                "src": "/reports/2026-11/assets/outage-global-color-icons.jpg",
+                "loaded": false,
+                "loading": "lazy",
+                "width": 0,
+                "height": 0,
+                "viewport_visible": false
+              },
+              {
+                "src": "/reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg",
+                "loaded": false,
+                "loading": "lazy",
+                "width": 0,
+                "height": 0,
+                "viewport_visible": false
+              }
+            ],
+            "fonts": {
+              "body": "Inter, Arial, sans-serif",
+              "headline": "\"Barlow Condensed\", \"Arial Narrow\", Arial, sans-serif",
+              "status": "loaded"
+            }
+          },
+          "images": [
+            {
+              "src": "/reports/2026-11/assets/fake-update-phone.jpg",
+              "loaded": true,
+              "loading": "auto",
+              "width": 800,
+              "height": 600,
+              "viewport_visible": true
+            },
+            {
+              "src": "/reports/2026-11/assets/outage-global-color-icons.jpg",
+              "loaded": false,
+              "loading": "lazy",
+              "width": 0,
+              "height": 0,
+              "viewport_visible": false
+            },
+            {
+              "src": "/reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg",
+              "loaded": false,
+              "loading": "lazy",
+              "width": 0,
+              "height": 0,
+              "viewport_visible": false
+            }
+          ],
+          "first_party_request_count": 4,
+          "first_party_response_count": 4,
+          "downloaded_response_body_bytes": 129034,
+          "response_header_bytes": 754,
+          "resources": [
+            {
+              "path": "/reports/2026-11/index.html",
+              "status": 200,
+              "type": "document",
+              "response_body_bytes": 20244,
+              "response_headers_bytes": 189,
+              "sha256": "ed7363c076190aa5e1368200baa380e330d74ae6c54aa2850a5d2486225867a8"
+            },
+            {
+              "path": "/assets/newsletter.css",
+              "status": 200,
+              "type": "stylesheet",
+              "response_body_bytes": 18044,
+              "response_headers_bytes": 188,
+              "sha256": "3490a5141f67442cff92cbd3cfb2e66cd0d7b01e081b6b1dcc0005efeef131da"
+            },
+            {
+              "path": "/assets/newsletter-print.css",
+              "status": 200,
+              "type": "stylesheet",
+              "response_body_bytes": 9292,
+              "response_headers_bytes": 187,
+              "sha256": "c4d16199f4200361de3d553a72ed154a558214bb3accc86549211cb77d095075"
+            },
+            {
+              "path": "/reports/2026-11/assets/fake-update-phone.jpg",
+              "status": 200,
+              "type": "image",
+              "response_body_bytes": 81454,
+              "response_headers_bytes": 190,
+              "sha256": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500"
+            }
+          ],
+          "blocked_external_requests": [
+            "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;500;700&display=swap"
+          ],
+          "first_party_failures": []
+        }
+      ],
+      "initial_summary": {
+        "dom_interactive_ms": {
+          "median": 7.9,
+          "min": 7.6,
+          "max": 9.5,
+          "valid_samples": 3
+        },
+        "dom_content_loaded_ms": {
+          "median": 7.9,
+          "min": 7.6,
+          "max": 9.5,
+          "valid_samples": 3
+        },
+        "load_event_ms": {
+          "median": 34.5,
+          "min": 15.7,
+          "max": 36.1,
+          "valid_samples": 3
+        },
+        "first_contentful_paint_ms": {
+          "median": 60,
+          "min": 60,
+          "max": 64,
+          "valid_samples": 3
+        },
+        "lcp_observed_ms": {
+          "median": 60,
+          "min": 60,
+          "max": 68,
+          "valid_samples": 3
+        },
+        "cls_observed": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "valid_samples": 3
+        },
+        "downloaded_response_body_bytes": {
+          "median": 129034,
+          "min": 129034,
+          "max": 129034
+        },
+        "first_party_request_count": {
+          "median": 4,
+          "min": 4,
+          "max": 4
+        }
+      },
+      "full_issue_byte_profile": {
+        "browser_version": "158.0.8127.89",
+        "profile": "full_issue_images",
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "timings": null,
+        "images": [
+          {
+            "src": "/reports/2026-11/assets/fake-update-phone.jpg",
+            "loaded": true,
+            "loading": "eager",
+            "width": 800,
+            "height": 600,
+            "viewport_visible": true
+          },
+          {
+            "src": "/reports/2026-11/assets/outage-global-color-icons.jpg",
+            "loaded": true,
+            "loading": "eager",
+            "width": 1200,
+            "height": 800,
+            "viewport_visible": false
+          },
+          {
+            "src": "/reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg",
+            "loaded": true,
+            "loading": "eager",
+            "width": 1536,
+            "height": 1024,
+            "viewport_visible": false
+          }
+        ],
+        "first_party_request_count": 6,
+        "first_party_response_count": 6,
+        "downloaded_response_body_bytes": 911996,
+        "response_header_bytes": 1136,
+        "resources": [
+          {
+            "path": "/reports/2026-11/index.html",
+            "status": 200,
+            "type": "document",
+            "response_body_bytes": 20244,
+            "response_headers_bytes": 189,
+            "sha256": "ed7363c076190aa5e1368200baa380e330d74ae6c54aa2850a5d2486225867a8"
+          },
+          {
+            "path": "/assets/newsletter.css",
+            "status": 200,
+            "type": "stylesheet",
+            "response_body_bytes": 18044,
+            "response_headers_bytes": 188,
+            "sha256": "3490a5141f67442cff92cbd3cfb2e66cd0d7b01e081b6b1dcc0005efeef131da"
+          },
+          {
+            "path": "/assets/newsletter-print.css",
+            "status": 200,
+            "type": "stylesheet",
+            "response_body_bytes": 9292,
+            "response_headers_bytes": 187,
+            "sha256": "c4d16199f4200361de3d553a72ed154a558214bb3accc86549211cb77d095075"
+          },
+          {
+            "path": "/reports/2026-11/assets/fake-update-phone.jpg",
+            "status": 200,
+            "type": "image",
+            "response_body_bytes": 81454,
+            "response_headers_bytes": 190,
+            "sha256": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500"
+          },
+          {
+            "path": "/reports/2026-11/assets/outage-global-color-icons.jpg",
+            "status": 200,
+            "type": "image",
+            "response_body_bytes": 191382,
+            "response_headers_bytes": 191,
+            "sha256": "5eaca9a62da4ae85702b8aa961d61268d6959b4ce90cef5944862443633f59be"
+          },
+          {
+            "path": "/reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg",
+            "status": 200,
+            "type": "image",
+            "response_body_bytes": 591580,
+            "response_headers_bytes": 191,
+            "sha256": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0"
+          }
+        ],
+        "blocked_external_requests": [
+          "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;500;700&display=swap"
+        ],
+        "first_party_failures": []
+      }
+    }
+  }
+}

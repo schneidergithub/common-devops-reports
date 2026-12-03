@@ -1,21 +1,27 @@
 {
   "schema_version": 1,
   "issue": "2026-11",
-  "generated_at_utc": "2026-12-03T23:11:34.129144+00:00",
+  "generated_at_utc": "2026-12-03T23:25:39.646049+00:00",
   "browser_version": "158.0.8127.89",
   "source_sha256": {
     "assets/newsletter-print.css": "c4d16199f4200361de3d553a72ed154a558214bb3accc86549211cb77d095075",
-    "assets/newsletter.css": "3490a5141f67442cff92cbd3cfb2e66cd0d7b01e081b6b1dcc0005efeef131da",
-    "content/issues/2026-11.json": "e3be0f77fb4506b2388dcfebd207b768b69ff6069cdc7116003614faf9471730",
+    "assets/newsletter.css": "dab9b08dfbab91eaff06f16485f967a758085b8b052dcc6b5234a44c5d34cc9f",
+    "content/issues/2026-11.json": "ffd41647ad24dde4611b6ea1941684adc28d302324047e11bad06f5a1cb8ba05",
     "reports/2026-11/assets/fake-update-cover.jpg": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122",
     "reports/2026-11/assets/fake-update-phone.jpg": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500",
+    "reports/2026-11/assets/outage-global-color-icons-1200.webp": "4c09144201b635097b87832d04af9eb768aa49404918558a8f1d12c3ac752578",
+    "reports/2026-11/assets/outage-global-color-icons-640.webp": "a04c091038d514c587e7ae32a41eb4af353cf5ab3bc843ee6363afa80e96847b",
+    "reports/2026-11/assets/outage-global-color-icons-960.webp": "c2f4e0fb887a6dc3760a4ff09f2b4c539af717ad435e554f14899b78a23f7299",
     "reports/2026-11/assets/outage-global-color-icons.jpg": "5eaca9a62da4ae85702b8aa961d61268d6959b4ce90cef5944862443633f59be",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-1536.webp": "d6480f6f3cb62d96dd7587c51b94e297877d04091a03f580e70de03c7c0e3f62",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp": "a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp": "75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
-    "reports/2026-11/index.html": "ed7363c076190aa5e1368200baa380e330d74ae6c54aa2850a5d2486225867a8",
-    "scripts/build_issue.py": "faca16aa90490ee58b7d248f094866b052f6d4d6e6d68df4637d807b51136b87",
-    "scripts/export_issue.py": "55e8a15f7c9904167284c2293c1cc73e78e6319620664deee9766f87d72eacae",
+    "reports/2026-11/index.html": "ba91d117cc81b0fa153a01a5cb3f67c95d9f3a93e6236d94911b227e2a8e05bc",
+    "scripts/build_issue.py": "886066db6ffa1b4141ceb9c6bbeab945f7ddbcca2930941114c6abb06d850763",
+    "scripts/export_issue.py": "f0579407229c31aa1c43b3ed84ad0969b8d9ddc317ff9c81f5eced6f49772545",
     "templates/issue.html": "0b9fd258f3149d2477bfdece26b065ebefbcc049af39794357eb4ad325eb63dc",
-    "templates/share.html": "7d3ecc7cb107226211583243ebc9dcdb4bb8cfae4b825498443b0e43cdfc18a6"
+    "templates/share.html": "b7606cf83c2f223d1d3d5c98538a0d3bc8839a66225338ab323323d181ca6e3e"
   },
   "pdf_structure": {
     "available": true,
@@ -24,27 +30,130 @@
     "local_preview_links": 0,
     "blank_text_pages": []
   },
-  "source_revision": "Sprint 8 candidate based on 02c3ab6; exact sources pinned by source_sha256",
+  "source_revision": "Sprint 9 candidate based on c1afcab; exact source hashes recorded",
   "artifacts": {
     "reports/2026-11/common-devops-november-2026-current.pdf": {
       "bytes": 1281697,
-      "sha256": "93019d604a15d1a2fe03d07b6cb4e8036736fa2bda5022893a85430da8eb6926"
+      "sha256": "229e327c64041e7e8af26b6a59794d373e2c106bfc3602197062bbc33d005906"
     },
     "reports/2026-11/assets/november-share-v3.png": {
-      "bytes": 417207,
-      "sha256": "507022b161444f230ac044dc64a90198d7898af229361ca62dac1253ca7d1434"
+      "bytes": 371165,
+      "sha256": "0f1bacf322b17d2bd26b33b738dc71a4da5b770cc5e51122f7efa0ec7bfb9acd"
+    },
+    "reports/2026-11/assets/november-share-thumbnail.png": {
+      "bytes": 41881,
+      "sha256": "d3e0bc470012864d6fa5d72d68a1aa88c0233ec786a2c1d98683f85e41cc95c9"
+    },
+    "reports/2026-11/assets/november-share-outage.png": {
+      "bytes": 222508,
+      "sha256": "f85f9c4c4c2fc3e1a2db57fe42ad1d15ad6081b0a220acb2ea9225a50fc15092"
+    },
+    "reports/2026-11/assets/november-share-outage-thumbnail.png": {
+      "bytes": 32411,
+      "sha256": "83d19aab5ef50bdabcb885f396e7107d938e0dcca1473df97769279b0c73f5fd"
+    },
+    "reports/2026-11/assets/november-share-research.png": {
+      "bytes": 315179,
+      "sha256": "dd6d8cd3219d21b41054a5292148e27f9573737b2aab356fc604c9657b344894"
+    },
+    "reports/2026-11/assets/november-share-research-thumbnail.png": {
+      "bytes": 35501,
+      "sha256": "cdca7806123f91306599437d2eaa39a5bad6a88d6d4d9491a6a8b332a99eba7a"
+    },
+    "reports/2026-11/assets/november-share-models.png": {
+      "bytes": 69218,
+      "sha256": "95ecdb9279a077d0910fd4e9cd20ee5d6ae361f0abd65c63dd406c5ced6147a2"
+    },
+    "reports/2026-11/assets/november-share-models-thumbnail.png": {
+      "bytes": 20981,
+      "sha256": "df632585edd853566ca017c36a7a4fc265966326eb65dd97d541c02f8a1bc296"
+    }
+  },
+  "promotions": {
+    "issue": {
+      "destination": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/",
+      "image": "reports/2026-11/assets/november-share-v3.png",
+      "layout": {
+        "width": 1200,
+        "height": 630,
+        "headline_font_px": 56,
+        "art_overflow": false,
+        "overflow": false,
+        "bottom": 588,
+        "headline": "A fake security update ran on nearly 3,000 servers"
+      }
+    },
+    "outage": {
+      "destination": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/#story-2",
+      "image": "reports/2026-11/assets/november-share-outage.png",
+      "layout": {
+        "width": 1200,
+        "height": 630,
+        "headline_font_px": 56,
+        "art_overflow": false,
+        "overflow": false,
+        "bottom": 588,
+        "headline": "How a gateway failure spread across Microsoft 365"
+      }
+    },
+    "research": {
+      "destination": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/#terminal-bench-science",
+      "image": "reports/2026-11/assets/november-share-research.png",
+      "layout": {
+        "width": 1200,
+        "height": 630,
+        "headline_font_px": 56,
+        "art_overflow": false,
+        "overflow": false,
+        "bottom": 588,
+        "headline": "Our work is in Terminal-Bench-Science"
+      }
+    },
+    "models": {
+      "destination": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/#model-releases",
+      "image": "reports/2026-11/assets/november-share-models.png",
+      "layout": {
+        "width": 1200,
+        "height": 630,
+        "headline_font_px": 56,
+        "art_overflow": false,
+        "overflow": false,
+        "bottom": 588,
+        "headline": "Model releases in November"
+      }
     }
   },
   "visual_review": {
     "status": "accepted",
-    "reviewer": "AI-assisted editorial and simulated specialist review",
-    "reviewed_at_utc": "2026-12-03T23:12:16.188161+00:00",
+    "reviewer": "AI-assisted editorial and simulated design specialists",
+    "reviewed_at_utc": "2026-12-03T23:25:41.528253+00:00",
     "notes": [
-      "Inspected all four actual PDF pages and joins; final render pixels match the inspected proof.",
-      "Outage timeline, statistic and both final links now remain together on page 2.",
-      "Cover, both body illustrations, category colors, workflow tints and direct copy retained. Five complete model records, sources and 18 PDF links intact.",
-      "Desktop/mobile and enlarged-text proofs inspected; visual mutation guards supplement review.",
-      "Share image retains the existing approved cover composition. Print uses system fonts; no reader-study or engagement claim."
+      "All four actual PDF pages are pixel-identical to the accepted Sprint 8 proof: original artwork, colors, complete stories, five model records and 18 links intact.",
+      "Reviewed four 1200x630 cards and four 300x158 thumbnails, including complete outage and research compositions and all five model names.",
+      "Corrected observed browser compositor strips: disable GPU and wait for settled paint; thumbnails derive from final PNG pixels.",
+      "Screen review at mobile, desktop, 640px reflow and 200% text accepted; both archives included. Compressed derivatives preserve composition.",
+      "Reviews are simulated; no reader study, real-user speed improvement or video playback claim.",
+      "Additional requested wide desktop review passed at 1440, 1920 and 2560 CSS pixels."
     ]
-  }
+  },
+  "print_images": [
+    {
+      "src": "assets/fake-update-cover.jpg",
+      "selected": "fake-update-cover.jpg",
+      "width": 960,
+      "height": 1200
+    },
+    {
+      "src": "assets/outage-global-color-icons.jpg",
+      "selected": "outage-global-color-icons.jpg",
+      "width": 787,
+      "height": 525
+    },
+    {
+      "src": "assets/terminal-bench-science-book-of-criticisms.jpg",
+      "selected": "terminal-bench-science-book-of-criticisms.jpg",
+      "width": 1008,
+      "height": 672
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 # Newsletter Sprint 8
 
-Date: December 3, 2026. Status: candidate review. Base: current main `02c3ab6`, following PR #28.
+Date: December 3, 2026. Status: released. Base: current main `02c3ab6`, following PR #28.
 
 ## Planning and refinement
 
@@ -20,7 +20,7 @@ Simulated opening scan: publication/date, lead event and four topics are visible
 
 Local QA uses Chrome 158.0.8127.89 and Playwright 1.60.0 because the package service did not provide the repository pin 1.62.0. CI retains the existing pinned environment. Web font requests and print fallbacks differ; exports deliberately block external resources and use system fonts. The review is simulated and focused, not a full accessibility audit.
 
-Local validation passed: 23 tests (including three browser mutation tests), five-page static scan, responsive checks across November/October/September, complete draft rehearsal, seven reader journeys, and export consistency. Independent simulated visual review accepted all four PDF pages, joins, the cover share image at full size and 300px, opening at 375/960/1280, digest at 640px and enlarged text. CI and live release evidence remain pending.
+Local validation passed: 23 tests (including three browser mutation tests), five-page static scan, responsive checks across November/October/September, complete draft rehearsal, seven reader journeys, and export consistency. Independent simulated visual review accepted all four PDF pages, joins, the cover share image at full size and 300px, opening at 375/960/1280, digest at 640px and enlarged text. PR #29 passed quality run 47225221099 and merged as `c1afcab`. Main quality run 47225433325 and Pages run 47225431924 passed. Live HTML, both stylesheets and PDF match the merged revision byte-for-byte; browser checks verified all three images, category accents, four story links, five model records and two final sources per feature. Evidence: `docs/qa/sprint-8-live.json`.
 
 ## Retrospective
 
