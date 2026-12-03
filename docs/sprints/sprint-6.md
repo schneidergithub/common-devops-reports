@@ -1,6 +1,6 @@
 # Newsletter Sprint 6
 
-Date: December 3, 2026. Status: in progress.
+Date: December 3, 2026. Status: visual review accepted; release candidate.
 
 ## Planning
 
@@ -25,8 +25,14 @@ The stakeholder also rejected the removal of the Microsoft and TBS illustrations
 
 ## Review and release
 
-Pending candidate functional checks, every published and draft PDF page, desktop/mobile proofs, and independent visual acceptance. Source hashes must include the referenced November issue so draft reuse remains traceable.
+[PR #27](https://github.com/schneidergithub/common-devops-reports/pull/27) contains the increment. Candidate `e6ffc6c` passed all functional stages in [quality run 47218164292](https://github.com/schneidergithub/common-devops-reports/actions/runs/47218164292): 19 tests, deterministic build, static references, responsive checks, seven reader journeys, and the complete draft rehearsal. The old-export gate correctly waited for the reviewed artifact replacement.
+
+The AI-assisted review inspected all 4 published and 5 draft PDF pages, desktop/mobile/enlarged-text captures, grayscale figure proofs, and both sharing previews. It found and corrected two print joins: the Microsoft source row separated from its metric, and the draft model heading separated from its records. Final published page 1 and draft pages 1, 2, and 5 are pixel-identical to the inspected first proof; changed pages were reinspected.
+
+The published PDF now contains the restored illustrations and colors, incident chronology, feedback diagram, and five-model digest in 4 pages. It contains 18 links, no local preview URLs, and no blank text pages. The public closing notes are absent. Both web and print retain exactly two final feature-reference links. Source provenance includes the builder and the referenced November issue for the draft.
+
+The executed rehearsal took 5.961 seconds in its first run, excluding research, authoring, installation, queue and visual review. The draft authoring log records 248 seconds of elapsed AI-assisted task time, including interleaved stakeholder corrections; it is not a labor estimate. Sprint 7 adds the comparison specimen and final production measurement.
 
 ## Retrospective
 
-Pending review. Evaluate whether the shared data contract reduced duplicate authoring and whether the revised visual gate preserves stakeholder-valued artwork and color.
+The shared release record and fixed component contracts allowed content, code, and documentation to proceed in parallel without copied model datasets. Independent validation caught a real mixed-precision chronology bug before release. The print proof then caught page-break defects that automated checks missed. Stakeholder feedback established a durable distinction: simplify repeated separators while retaining valued illustrations and color. Sprint 7 carries these rules into its art standard and complete pilot.

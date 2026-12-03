@@ -1,32 +1,35 @@
 {
   "schema_version": 1,
   "issue": "2026-11",
-  "generated_at_utc": "2026-12-03T22:11:57.374811+00:00",
+  "generated_at_utc": "2026-12-03T22:31:07.756113+00:00",
   "browser_version": "158.0.8127.88",
   "source_sha256": {
-    "assets/newsletter-print.css": "b00bb273ef6543d31fdeb2176316de4af7ca5a72e26b0981e622e316e31468c8",
-    "assets/newsletter.css": "57f43b607582ca18d630ac57578eaa7ecbd849fd86c51b7922c6ee0ef697498d",
-    "content/issues/2026-11.json": "cce98ca3731dec4d11b89799c74a5526c8337d6ca6d8cc191412b171f01d60d6",
+    "assets/newsletter-print.css": "f202d46fb9c28e75d72d8a1f4dbd7f6bd4e5d692c2682c90f6ab7aca59c1240d",
+    "assets/newsletter.css": "6a4d98eae484fd049e721dfd1ab7478a9151cf85da94ec335a93684834223b9c",
+    "content/issues/2026-11.json": "4b6928f51a1724c3f76e51a31ffdb3e4b71836a398dc9dd9288be443e938675f",
     "reports/2026-11/assets/fake-update-cover.jpg": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122",
     "reports/2026-11/assets/fake-update-phone.jpg": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500",
-    "reports/2026-11/index.html": "652bd55d10dfbc27407fd20da66d766f668631f71fff245286335d3ee7ce9849",
-    "scripts/export_issue.py": "3869063d449afc7aa0acc83b41b1ce9a5f10ce8fda4da4baed4dc5d0066487b8",
-    "templates/issue.html": "39d890f82d623cd480592098e11e6e66dd384c2425951d2922d898f79ad75ad4",
+    "reports/2026-11/assets/outage-global-color-icons.jpg": "5eaca9a62da4ae85702b8aa961d61268d6959b4ce90cef5944862443633f59be",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
+    "reports/2026-11/index.html": "c81b0daa5af19d8ce4a5833f4accefc1a506b0817033d9d036f4a740e98c021f",
+    "scripts/build_issue.py": "b260fcbd4b9f27c9a8b82990728f1cab9cf1669a652431843ca4c490c6e99129",
+    "scripts/export_issue.py": "55e8a15f7c9904167284c2293c1cc73e78e6319620664deee9766f87d72eacae",
+    "templates/issue.html": "7806202d49090bca77a6a51458e1bdd7a2cfcfbec3ca3d35eb13c857b66138dc",
     "templates/share.html": "7d3ecc7cb107226211583243ebc9dcdb4bb8cfae4b825498443b0e43cdfc18a6"
   },
   "pdf_structure": {
     "available": true,
-    "pages": 3,
-    "link_count": 15,
+    "pages": 4,
+    "link_count": 18,
     "local_preview_links": 0,
     "blank_text_pages": []
   },
-  "source_revision": "49bfbc3f987d28cac2c7f3877adc0a055ff4c13d",
-  "workflow_run": 47214760896,
+  "source_revision": "e6ffc6c2c65cdd19ac2a49ec1872eae5798024f1",
+  "workflow_run": 47218164292,
   "artifacts": {
     "reports/2026-11/common-devops-november-2026-current.pdf": {
-      "bytes": 216481,
-      "sha256": "3b671b611e30ff98a3f6524914cbc45127af3bab9b7f6ee1406916e1048895af"
+      "bytes": 1014751,
+      "sha256": "ffc2e97ffd7e1c9d20af2c1fe9cec6a5c3f5a67b5b8ace3d3bacac7a37531281"
     },
     "reports/2026-11/assets/november-share-v3.png": {
       "bytes": 371149,
@@ -36,28 +39,14 @@
   "visual_review": {
     "status": "accepted",
     "reviewer": "AI-assisted editorial, art direction, frontend and independent QA review",
-    "reviewed_at_utc": "2026-12-03T22:14:30.352442+00:00",
+    "reviewed_at_utc": "2026-12-03T22:34:20.748500+00:00",
     "notes": [
-      "Inspected all three PDF pages in the first candidate; final pages 1 and 2 are pixel-identical to those inspected pages.",
-      "Reinspected final page 3 after concise copy update; takeaways and method remain together without clipping.",
-      "Restored native 4:3 mobile artwork after review found clipped key teeth and check tip; inspected corrected mobile opening.",
-      "Inspected desktop, 375px mobile, 200% text and sharing preview; automated checks also cover 320px reflow, keyboard and contrast.",
-      "Article boundaries are restrained; figures and count-aware metrics have no stacked decorative frames.",
-      "PDF has three pages, fifteen links, no local preview links and no blank text pages."
-    ],
-    "pixel_comparison": [
-      {
-        "page": 1,
-        "identical_to_inspected_first_candidate": true
-      },
-      {
-        "page": 2,
-        "identical_to_inspected_first_candidate": true
-      },
-      {
-        "page": 3,
-        "identical_to_inspected_first_candidate": false
-      }
+      "Inspected every published PDF page; final page 1 is pixel-identical to the inspected first candidate, and final pages 2–4 were reinspected after print grouping fixes.",
+      "Restored Microsoft and TBS illustrations, native mobile cover crop, category colors, tinted workflows, and print brand colors are visible and readable.",
+      "Public takeaways, reporting notes, counting-method disclosure and repeated footer are absent; each feature ends with two concise source links.",
+      "Microsoft metric and source row stay together; model digest heading and all five release records stay together.",
+      "Reviewed desktop, 320/375 px, 200% text, new component captures, grayscale figure proofs and sharing image. Labels, chronology and feedback relationships remain clear.",
+      "PDF has 4 pages, 18 links, no local preview URLs and no blank text pages. Sharing image hash is unchanged from the inspected Sprint 5 proof."
     ]
   }
 }
