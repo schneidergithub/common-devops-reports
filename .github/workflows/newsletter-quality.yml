@@ -25,7 +25,7 @@ concurrency:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -37,7 +37,15 @@ jobs:
       - name: Install browser test dependencies
         run: |
           python -m pip install -r requirements-qa.txt
-          python -m playwright install --with-deps chromium
+          python - <<'PY'
+          import os, shutil
+          browser = shutil.which('google-chrome') or shutil.which('chromium')
+          if not browser:
+              raise SystemExit('The runner has no Chrome/Chromium executable')
+          with open(os.environ['GITHUB_ENV'], 'a') as env:
+              env.write(f'NEWSLETTER_BROWSER={browser}\n')
+          print(f'Using runner browser: {browser}')
+          PY
       - name: Check generated issue and internal references
         run: |
           python scripts/test_check_site.py
@@ -45,7 +53,7 @@ jobs:
           python scripts/check_site.py --output tmp/qa/static-results.json
           python scripts/audit_pr1513_metrics.py reports/2026-11/pr1513-evidence-2026-12-03.json > tmp/qa/research-audit.json
       - name: Inspect responsive reading and interactions
-        run: python scripts/qa_site.py --output-dir tmp/qa
+        run: python scripts/qa_site.py --output-dir tmp/qa --browser-executable "$NEWSLETTER_BROWSER"
       - name: Preserve review evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

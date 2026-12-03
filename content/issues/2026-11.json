@@ -96,10 +96,8 @@
       "paragraphs": [
         "Could an AI agent reconstruct a published finding about <a href=\"https://www.youtube.com/watch?v=e26_SSPpOP0\">executive function in major depressive disorder</a> by going back to the original studies?",
         "That’s the task we built for Terminal-Bench-Science, a benchmark for AI agents doing scientific research. Agents retrace part of a 2013 meta-analysis of executive function in people with major depressive disorder. They have to find the original papers, decide which comparisons qualify, and calculate the differences between groups.",
-        "<a href=\"https://github.com/harbor-framework/terminal-bench-science/pull/1513\">MDD Executive Function</a>, co-authored by <a href=\"https://github.com/harbor-framework/terminal-bench-science/blob/0c9b52723f35d39505b57e349c403dc9bdc66e46/tasks/life-sciences/neuroscience/mdd-executive-function/task.toml\">Ian Miller and Aaron Schneider</a>, was accepted into the project through this merged pull request.",
-        "A correct calculation can still use an ineligible comparison. The review examined both agent behavior and the evaluation: whether the instructions made the required decisions discoverable, and whether the grader accepted defensible interpretations."
+        "<a href=\"https://github.com/harbor-framework/terminal-bench-science/pull/1513\">MDD Executive Function</a>, co-authored by <a href=\"https://github.com/harbor-framework/terminal-bench-science/blob/0c9b52723f35d39505b57e349c403dc9bdc66e46/tasks/life-sciences/neuroscience/mdd-executive-function/task.toml\">Ian Miller and Aaron Schneider</a>, was accepted into the project through this merged pull request."
       ],
-      "sources_html": "<a href=\"https://github.com/harbor-framework/terminal-bench-science/blob/0c9b52723f35d39505b57e349c403dc9bdc66e46/tasks/life-sciences/neuroscience/mdd-executive-function/instruction.md\">Merged task instructions</a> · <a href=\"https://github.com/harbor-framework/terminal-bench-science/pull/1513#issuecomment-6702081852\">Review discussion of an alternative interpretation</a>",
       "figure": {
         "src": "assets/terminal-bench-science-book-of-criticisms.jpg",
         "width": 1536,
