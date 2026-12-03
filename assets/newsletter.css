@@ -110,8 +110,8 @@ figcaption { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-t
   .shell { width: calc(100% - 1rem); }
   .bar-inner { padding-inline: .75rem; }
   .cover-text { padding-block: 1.5rem; }
-  .cover-art { aspect-ratio: 16 / 9; }
-  .cover-art img { aspect-ratio: 16 / 9; }
+  .cover-art { aspect-ratio: 4 / 3; }
+  .cover-art img { aspect-ratio: 4 / 3; }
   h1 { font-size: 2.3rem; }
   .story { padding-block: 1.5rem; }
   .process-steps { grid-template-columns: minmax(0, 1fr); }
