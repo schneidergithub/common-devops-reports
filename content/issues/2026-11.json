@@ -26,7 +26,7 @@
   "navigation": [
     {
       "href": "../../",
-      "label": "Newsletter archive"
+      "label": "Browse issues"
     },
     {
       "href": "../2026-10/",
@@ -220,7 +220,21 @@
         "width": 1200,
         "height": 800,
         "alt": "World map with arcs extending from North America, above symbols for email, meetings, and documents.",
-        "caption": "One infrastructure failure affected mail, meetings, and documents."
+        "caption": "One infrastructure failure affected mail, meetings, and documents.",
+        "web_sources": [
+          {
+            "src": "assets/outage-global-color-icons-640.webp",
+            "width": 640
+          },
+          {
+            "src": "assets/outage-global-color-icons-960.webp",
+            "width": 960
+          },
+          {
+            "src": "assets/outage-global-color-icons-1200.webp",
+            "width": 1200
+          }
+        ]
       },
       "nav_label": "Microsoft 365 outage"
     },
@@ -294,7 +308,21 @@
         "width": 1536,
         "height": 1024,
         "alt": "Five smiling men and two frowning androids watch a tiny blue robot type at a burning computer. The men have green checks, the androids have red Xs, and one holds a thick Book of Criticisms.",
-        "caption": "Review examines the reasoning behind a result."
+        "caption": "Review examines the reasoning behind a result.",
+        "web_sources": [
+          {
+            "src": "assets/terminal-bench-science-book-of-criticisms-640.webp",
+            "width": 640
+          },
+          {
+            "src": "assets/terminal-bench-science-book-of-criticisms-960.webp",
+            "width": 960
+          },
+          {
+            "src": "assets/terminal-bench-science-book-of-criticisms-1536.webp",
+            "width": 1536
+          }
+        ]
       },
       "nav_label": "Terminal-Bench-Science"
     }
@@ -322,7 +350,7 @@
   },
   "current_pdf": {
     "href": "common-devops-november-2026-current.pdf",
-    "label": "Download current PDF"
+    "label": "PDF edition"
   },
   "share_subtitle": "Update security. Resilience testing. Scientific evaluation.",
   "model_releases": {
@@ -426,5 +454,22 @@
   },
   "show_takeaways": false,
   "show_reporting_notes": false,
-  "show_footer": false
+  "show_footer": false,
+  "promotions": [
+    {
+      "id": "outage",
+      "story_id": "story-2",
+      "subtitle": "How gateway failures and rerouted traffic amplified the disruption."
+    },
+    {
+      "id": "research",
+      "story_id": "terminal-bench-science",
+      "subtitle": "Our contribution to scientific AI evaluation."
+    },
+    {
+      "id": "models",
+      "module": "model_releases",
+      "subtitle": "Five releases, with availability details and primary sources."
+    }
+  ]
 }

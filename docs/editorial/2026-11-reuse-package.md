@@ -52,3 +52,16 @@ Suggested length: six to eight minutes. Use the three educational figures as the
 - Definitions, dates, and corrections: [November source register](2026-11-source-register.md).
 
 Before reusing this package after another factual correction, compare its numbers and causal wording with the maintained issue and source register.
+
+## Story-specific distribution assets (Sprint 9)
+
+Use the matching destination when attaching a PNG. A fragment link does not give social crawlers a separate Open Graph image; upload the chosen card explicitly. These assets are prepared, not posted. Full images are 1200×630; companion `-thumbnail.png` files show the reviewed 300×158 crop-free reduction.
+
+| Asset | Destination |
+| --- | --- |
+| [Monthly cover](../../reports/2026-11/assets/november-share-v3.png) | [Complete November issue](https://www.aaronschneider.org/common-devops-reports/reports/2026-11/) |
+| [Microsoft outage](../../reports/2026-11/assets/november-share-outage.png) | [Reliability story](https://www.aaronschneider.org/common-devops-reports/reports/2026-11/#story-2) |
+| [Terminal-Bench-Science](../../reports/2026-11/assets/november-share-research.png) | [Research story](https://www.aaronschneider.org/common-devops-reports/reports/2026-11/#terminal-bench-science) |
+| [Model bulletin](../../reports/2026-11/assets/november-share-models.png) | [Five-model digest](https://www.aaronschneider.org/common-devops-reports/reports/2026-11/#model-releases) |
+
+The model card contains the five existing names/providers/event dates. Full availability and primary links remain in the digest. Artwork is reused from approved issue sources; no new incident or performance claim is added.

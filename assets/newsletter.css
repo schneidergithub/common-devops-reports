@@ -223,3 +223,7 @@ figcaption { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-t
 .release-identity h3 { font-size: 1.125rem; }
 @media (max-width: 56.25rem) { .release-headings { display: none; } .cover-text { padding-inline: var(--inset); } }
 @media (max-width: 35rem) { .cover .issue-contents ul { grid-template-columns: minmax(0, 1fr); } }
+
+/* Reading leads; these supporting actions stay compact and explicit. */
+.issue-nav { gap: .25rem 1.25rem; }
+.issue-nav a[download] { font-weight: 700; }

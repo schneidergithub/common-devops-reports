@@ -57,3 +57,11 @@ The source-hash report supports reproducibility. Rendering also depends on the r
 ## Reviewed-output consistency
 
 The committed `docs/qa/2026-11-export-review.json` records accepted visual review, source hashes, and the published PDF/preview hashes and sizes. Run `python3 scripts/check_exports.py docs/qa/2026-11-export-review.json` before release. Source or artifact changes invalidate the previous acceptance and require regeneration and review. A future issue can use the same manifest schema and its own issue code and reviewer identity.
+
+## Story cards and responsive images
+
+Optional issue `promotions` entries specify a unique `id`, a concise `subtitle`, and either an illustrated `story_id` or `module: "model_releases"` with inline records. The exporter derives title, artwork and anchor; export reports retain destinations. Review every full-size PNG and its raster-derived thumbnail before accepting provenance. Pillow is pinned with the QA dependencies for deterministic resampling.
+
+`web_sources` on a story figure lists WebP `src`/`width` pairs in increasing order. They are screen-only; originals remain print/fallback sources. `python scripts/optimize_issue_images.py content/issues/2026-11.json` regenerates configured variants using Pillow, quality 85, method 6, Lanczos resize, full composition. Review the results and deliberately update their appearance-contract hashes. Exports include every variant in provenance.
+
+`python scripts/measure_performance.py --root . --output tmp/qa/performance.json --browser-executable /path/to/chromium --revision REVISION` runs three cold local samples at desktop/mobile and a separate full-issue byte profile. Report its limitations with results; timings are not real-user evidence.

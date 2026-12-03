@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "browser_version": "158.0.8127.89",
+  "widths": [
+    320,
+    375,
+    640,
+    768,
+    960,
+    1280,
+    1440,
+    1920,
+    2560
+  ],
+  "elapsed_seconds": 20.53,
+  "pages": [
+    {
+      "path": "index.html",
+      "passed": true
+    },
+    {
+      "path": "reports/index.html",
+      "passed": true
+    },
+    {
+      "path": "reports/2026-11/index.html",
+      "passed": true
+    },
+    {
+      "path": "reports/2026-10/index.html",
+      "passed": true
+    },
+    {
+      "path": "reports/2026-09/index.html",
+      "passed": true
+    }
+  ],
+  "review": "Simulated design review of mobile/desktop/1920/2560, actual PDF and assets accepted.",
+  "limitations": [
+    "640 CSS pixels approximates the layout viewport of a 1280-pixel browser at 200% zoom; browser zoom itself is not automated",
+    "Computed text sizes doubled separately; this is not browser zoom",
+    "Focused checks; no reader study or full accessibility audit."
+  ]
+}

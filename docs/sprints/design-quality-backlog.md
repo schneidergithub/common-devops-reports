@@ -21,16 +21,16 @@ The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b33
 | NQ09 | Illustration and caption standards | 7 | Art director and editor | Done · PR #28 |
 | NQ12 | Complete draft production pilot | 7 | Editor, AI model SME, frontend, QA | Done · PR #28 |
 
-| NQ13 | Story-specific contents and return navigation | 8 | Interaction, UX, wayfinding | Implemented; release checks pending |
-| NQ14 | Earlier opening discovery | 8 | Landing page, visual, funnel | Implemented; release checks pending |
-| NQ15 | Editorial typography and alignment | 8 | Visual, presentation, UI | Implemented; release checks pending |
-| NQ16 | Aligned model bulletin; all five records intact | 8 | Presentation, merchandising, frontend | Implemented; release checks pending |
-| NQ17 | Recurring publication identity | 8 | Brand, packaging, exhibition | Implemented; release checks pending |
-| NQ20 | Focused visual regression guards | 8 | Design engineer, systems, UI | Implemented; release checks pending |
-| NQ18 | Reading, PDF, archive action hierarchy | 9 | Funnel and e-commerce | Approved |
-| NQ19 | Story-specific sharing assets | 9 | Paid media, ad creative, growth | Approved |
-| NQ21 | Measured loading optimization | 9 | Frontend and design engineer | Approved |
-| NQ22 | Archive discovery and existing follow channel | 9 | Growth and merchandising | Approved |
+| NQ13 | Story-specific contents and return navigation | 8 | Interaction, UX, wayfinding | Done · PR #29; live verified |
+| NQ14 | Earlier opening discovery | 8 | Landing page, visual, funnel | Done · PR #29; live verified |
+| NQ15 | Editorial typography and alignment | 8 | Visual, presentation, UI | Done · PR #29; live verified |
+| NQ16 | Aligned model bulletin; all five records intact | 8 | Presentation, merchandising, frontend | Done · PR #29; live verified |
+| NQ17 | Recurring publication identity | 8 | Brand, packaging, exhibition | Done · PR #29; live verified |
+| NQ20 | Focused visual regression guards | 8 | Design engineer, systems, UI | Done · PR #29; live verified |
+| NQ18 | Reading, PDF, archive action hierarchy | 9 | Funnel and e-commerce | Implemented; release checks pending |
+| NQ19 | Story-specific sharing assets | 9 | Paid media, ad creative, growth | Implemented; release checks pending |
+| NQ21 | Measured loading optimization | 9 | Frontend and design engineer | Implemented; release checks pending |
+| NQ22 | Archive discovery and existing follow channel | 9 | Growth and merchandising | Implemented; release checks pending |
 
 ## Sprint goals and planning estimates
 
