@@ -1,0 +1,168 @@
+{
+  "scope": "AI-assisted internal reader exercise; not a human usability study",
+  "generated_at_utc": "2026-12-03T21:13:45.635307+00:00",
+  "tasks": [
+    {
+      "task": "issue_to_archive",
+      "route": [
+        "reports/2026-11/index.html",
+        "/reports/2026-10/",
+        "/"
+      ],
+      "archive_heading": "Common DevOps Reports",
+      "screenshot": "reader-archive.png",
+      "status": "completed",
+      "passed": true,
+      "elapsed_seconds": 0.482
+    },
+    {
+      "task": "statistic_to_method",
+      "value": "$569.47 USD",
+      "meaning": "Sum of reported trial costs",
+      "scope": "Across the same 124 entries in the December 3 snapshot.",
+      "source_label": "Cost calculation and evidence",
+      "source_href": "#research-method",
+      "method_opened": true,
+      "evidence_download": "pr1513-evidence-2026-12-03.json",
+      "screenshot": "reader-cost-method.png",
+      "status": "completed",
+      "passed": true,
+      "elapsed_seconds": 0.45
+    },
+    {
+      "task": "scan_stories_at_375",
+      "viewport": 375,
+      "page_width": {
+        "viewport": 375,
+        "document": 375
+      },
+      "stories": [
+        {
+          "story_id": "story-5",
+          "headline": "Fake update for OPSSHIELD’s cPGuard exposed server credentials",
+          "figure_title": "How the update channel exposed server credentials",
+          "steps": [
+            "Billing server compromised\nAn attacker reached OPSSHIELD’s billing and licensing server.",
+            "Update key stolen\nThe attacker obtained a key for update storage.",
+            "Malicious update published\nThe stolen key enabled a fake cPGuard update.",
+            "Servers ran the update as root\nThe script copied sensitive files, including SSH keys and database credentials."
+          ],
+          "caption": "The compromised update channel delivered attacker-controlled code with root privileges. OPSSHIELD’s recovery guidance covered credential rotation and SSH trust replacement. OPSSHIELD incident disclosure",
+          "source": "https://opsshield.com/notice/security-incident-disclosure-servermanage.html",
+          "takeaway": "Follow the exposed trust. A compromised credential can still work after malware is removed. Recovery must cover the systems that accepted it.",
+          "figure_bounds": {
+            "left": 24,
+            "right": 351,
+            "width": 327,
+            "viewport": 375
+          },
+          "screenshot": "reader-figure-1.png"
+        },
+        {
+          "story_id": "story-2",
+          "headline": "How a gateway failure spread across Microsoft 365",
+          "figure_title": "How rerouting amplified the outage",
+          "steps": [
+            "Less capacity, more traffic\nRoutine updates removed nearly 14% of gateway capacity. Redirected Teams traffic and peak demand added load.",
+            "Gateway defect exposed\nA Windows defect affected Exchange Online gateways on newer hardware.",
+            "Traffic moved to remaining gateways\nAutomatic rerouting increased load on gateways still serving requests."
+          ],
+          "caption": "Reduced capacity and heavier traffic exposed the gateway defect. Automatic rerouting amplified the failures, spreading disruption worldwide in about two hours. Microsoft report, pages 6–8 (hosted by 365fanatic)",
+          "source": "https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf",
+          "takeaway": "Test the conditions that fail together. Include production-like hardware, peak demand, reduced capacity, and rerouted traffic in resilience exercises.",
+          "figure_bounds": {
+            "left": 24,
+            "right": 351,
+            "width": 327,
+            "viewport": 375
+          },
+          "screenshot": "reader-figure-2.png"
+        },
+        {
+          "story_id": "terminal-bench-science",
+          "headline": "Our work is in Terminal-Bench-Science",
+          "figure_title": "Reconstructing the published finding",
+          "steps": [
+            "Find the original studies\nTrace the relevant evidence behind the 2013 meta-analysis.",
+            "Apply the inclusion rules\nSelect admissible study comparisons.",
+            "Calculate the group differences\nReconstruct effect sizes from the selected evidence."
+          ],
+          "caption": "The task retraces the original studies, selects the required comparisons, and reconstructs group differences from a 2013 meta-analysis. MDD Executive Function contribution",
+          "source": "https://github.com/harbor-framework/terminal-bench-science/pull/1513",
+          "takeaway": "Review the method behind the answer. Scientific evaluation needs explicit inclusion rules and traceable evidence alongside numerical checks.",
+          "figure_bounds": {
+            "left": 24,
+            "right": 351,
+            "width": 327,
+            "viewport": 375
+          },
+          "screenshot": "reader-figure-3.png"
+        }
+      ],
+      "takeaways_screenshot": "reader-takeaways.png",
+      "review_scope": "Checks that the scan sequence is visible and linked; editorial interpretation is reviewed by the team.",
+      "status": "completed",
+      "passed": true,
+      "elapsed_seconds": 0.77
+    },
+    {
+      "task": "keyboard_skip_activation",
+      "input": [
+        "Tab",
+        "Enter"
+      ],
+      "destination": "#cover-title",
+      "active_element": "cover-title",
+      "screenshots": [
+        "reader-skip-focused.png",
+        "reader-skip-destination.png"
+      ],
+      "status": "completed",
+      "passed": true,
+      "elapsed_seconds": 0.438
+    },
+    {
+      "task": "reader_initiated_print",
+      "open": false,
+      "content_visibility": "visible",
+      "paragraph_width": 375,
+      "paragraph_height": 69.5625,
+      "paragraph_text": "The research figures use public pull-request records collected on December 3, 2026. Included trial-result posts were created between August 18 and November 7, before the merge, but their current text may contain later edits.",
+      "screenshot": "reader-print-method.png",
+      "status": "completed",
+      "passed": true,
+      "elapsed_seconds": 0.348
+    },
+    {
+      "task": "draft_reader_journey",
+      "path": "tmp/rehearsal/2026-12/index.html",
+      "headline": "Rehearsal: trace a release from evidence to recovery",
+      "robots": "noindex, nofollow",
+      "stories": 2,
+      "lab_sections": 1,
+      "briefs": 3,
+      "metrics": 2,
+      "missing_images": [],
+      "page_width": {
+        "viewport": 375,
+        "document": 375
+      },
+      "screenshot": "reader-draft-top.png",
+      "previous_issue_destination": "/reports/2026-11/",
+      "archive_links_to_rehearsal": [],
+      "status": "completed",
+      "passed": true,
+      "elapsed_seconds": 0.456
+    }
+  ],
+  "browser_version": "158.0.8127.88",
+  "passed": true,
+  "elapsed_seconds": 4.242,
+  "workflow_run": 47204187490,
+  "candidate_commit": "f7d036884fe2b059361ab8e8dcec5b70dcdaface",
+  "visual_review": {
+    "status": "accepted",
+    "reviewer": "AI-assisted independent QA",
+    "notes": "Reviewed all reader-task screenshots and draft 320 px, 1280 px, and 200% text screenshots. No blocking defects."
+  }
+}

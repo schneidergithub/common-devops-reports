@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "workflow_run": 47204187490,
+  "candidate_commit": "f7d036884fe2b059361ab8e8dcec5b70dcdaface",
+  "rehearsal": {
+    "passed": true,
+    "started_at_utc": "2026-12-03T21:13:39.672348+00:00",
+    "completed_at_utc": "2026-12-03T21:13:45.534256+00:00",
+    "elapsed_seconds": 5.862,
+    "timing_scope": "Automated copying, build, static checks, isolated browser checks, and export of an existing sample fixture.",
+    "excluded_from_timing": [
+      "Fixture authoring",
+      "Dependency installation",
+      "CI queue time",
+      "Editorial review",
+      "Visual inspection",
+      "Human work"
+    ],
+    "copied_fixture_matches_starter": true,
+    "shared_files_unchanged": true,
+    "changed_shared_files": [],
+    "shared_source_sha256_before": {
+      "scripts/build_issue.py": "334fb6b0834156b266b8642341c1cae3499736b89516359e4c87179e1034ef75",
+      "templates/issue.html": "a19f855caf7d321436bf9e3b88c59279824d460da1cbc3b32847fcb72d75a9ed",
+      "assets/newsletter.css": "b43563511bdd3c3c7972356b03a24eda4b0a7e931254048d5f5131b7a5f552ad",
+      "assets/newsletter-print.css": "482a736d6fcaf0077cf12b6e387a1449bc93b6dd61b7cca3597c40832fa078dc",
+      "scripts/export_issue.py": "73f223b57a04ca00267e51826061d3ee326961697e4625346c10370e1ac15fee",
+      "templates/share.html": "7d3ecc7cb107226211583243ebc9dcdb4bb8cfae4b825498443b0e43cdfc18a6",
+      "templates/issue-starter.json": "60b4b7997867b7adf1f79eefac0fb1f575eeaabf2b1a2ce9868800ac3c918f66"
+    }
+  },
+  "stages": [
+    {
+      "stage": "copy_fixture",
+      "passed": true,
+      "elapsed_seconds": 0.021,
+      "returncode": 0
+    },
+    {
+      "stage": "build_html",
+      "passed": true,
+      "elapsed_seconds": 0.036,
+      "returncode": 0
+    },
+    {
+      "stage": "static_checks",
+      "passed": true,
+      "elapsed_seconds": 0.111,
+      "returncode": 0
+    },
+    {
+      "stage": "browser_checks",
+      "passed": true,
+      "elapsed_seconds": 4.46,
+      "returncode": 0
+    },
+    {
+      "stage": "export",
+      "passed": true,
+      "elapsed_seconds": 1.231,
+      "returncode": 0
+    }
+  ],
+  "reader_exercise": {
+    "passed": true,
+    "scope": "AI-assisted internal reader exercise; not a human usability study",
+    "elapsed_seconds": 4.242,
+    "tasks": [
+      {
+        "task": "issue_to_archive",
+        "status": "completed",
+        "passed": true,
+        "elapsed_seconds": 0.482
+      },
+      {
+        "task": "statistic_to_method",
+        "status": "completed",
+        "passed": true,
+        "elapsed_seconds": 0.45
+      },
+      {
+        "task": "scan_stories_at_375",
+        "status": "completed",
+        "passed": true,
+        "elapsed_seconds": 0.77
+      },
+      {
+        "task": "keyboard_skip_activation",
+        "status": "completed",
+        "passed": true,
+        "elapsed_seconds": 0.438
+      },
+      {
+        "task": "reader_initiated_print",
+        "status": "completed",
+        "passed": true,
+        "elapsed_seconds": 0.348
+      },
+      {
+        "task": "draft_reader_journey",
+        "status": "completed",
+        "passed": true,
+        "elapsed_seconds": 0.456
+      }
+    ]
+  },
+  "browser_version": "158.0.8127.88",
+  "published_reading": {
+    "passed": true,
+    "viewports": 12,
+    "enlarged_text_cases": 3,
+    "local_references": 67
+  },
+  "draft_reading": {
+    "passed": true,
+    "viewports": 4,
+    "enlarged_text_cases": 1,
+    "local_references": 22
+  },
+  "draft_exports": {
+    "pdf_structure": {
+      "available": true,
+      "pages": 4,
+      "link_count": 9,
+      "local_preview_links": 0,
+      "blank_text_pages": []
+    },
+    "artifacts": {
+      "issue.pdf": {
+        "bytes": 986773,
+        "sha256": "cf8c73a4fbefac1762a2faefd29424690ed9cc3dbad59fa716872d509b24e6b8"
+      },
+      "share.png": {
+        "bytes": 380945,
+        "sha256": "624df95c8756388be0fd89a318067cdab7e8093e5cdeec41014ab9a3acfaed68"
+      },
+      "share.html": {
+        "bytes": 191730,
+        "sha256": "ad1b75f023320f47b171cf09c6fcb8d23711d8b96508e08f460e7bfdea17b662"
+      }
+    }
+  },
+  "review": {
+    "status": "accepted",
+    "reviewer": "AI-assisted delivery and independent specialist review",
+    "started_at_utc": "2026-12-03T21:14:32Z",
+    "completed_at_utc": "2026-12-03T21:16:53Z",
+    "elapsed_window_seconds": 141,
+    "timing_scope": "Elapsed window for final artifact inspection, review coordination, and merge; not person-hours.",
+    "findings": [
+      "All four draft PDF pages and sharing image inspected.",
+      "Independent review matched 47 draft PDF content items and nine public HTTPS links.",
+      "Draft desktop, narrow-screen, and doubled-text screenshots accepted.",
+      "All six internal reader exercises passed, including actual skip activation and closed-disclosure printing.",
+      "Shared layout files did not change during the executed rehearsal."
+    ]
+  },
+  "friction": [
+    {
+      "finding": "First rehearsal rejected the planned draft canonical URL as a missing published page.",
+      "resolution": "Limited canonical metadata exception to noindex previews in ignored directories; actual navigation/assets and published canonical checks remain.",
+      "verification": "Ten validator regression tests and complete subsequent rehearsal passed."
+    },
+    {
+      "finding": "Publishing guide needed future-issue browser/export selection.",
+      "resolution": "Documented explicit new page, JSON, export output and review manifest configuration while retaining archive and research regressions."
+    }
+  ],
+  "measurement_limits": "Fixture authoring, source research, earlier implementation and review were not timed as person-hours. This is the first executed automation and review-window baseline; it does not measure productivity improvement."
+}

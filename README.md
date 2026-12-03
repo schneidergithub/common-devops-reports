@@ -37,6 +37,8 @@ Drafts use `status: "draft"` and an explicit output under ignored `_build/` or `
 
 ## Monthly production
 
+[Completed roadmap and release evidence](docs/sprints/backlog-closeout.md) · [First production baseline](docs/qa/production-baseline-2026-12-03.json)
+
 Use [the publishing guide](docs/publishing.md), [issue brief](docs/editorial/issue-brief-template.md), and [sample starter](templates/issue-starter.json). The next-issue rehearsal is one command after browser dependencies are available:
 
 ```sh

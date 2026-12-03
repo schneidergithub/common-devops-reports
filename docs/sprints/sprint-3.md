@@ -28,11 +28,11 @@ The exporter uses an isolated browser, local assets, and system-font fallbacks. 
 
 ## Review, release, and retrospective
 
-Independent editorial review accepted the figure relationships, metric definitions, direct cost sentence, and requested removals. Export artifact inspection and final candidate checks remain.
+Independent editorial review accepted the figure relationships, metric definitions, direct cost sentence, and requested removals. Export artifact inspection and final candidate checks completed as recorded below.
 
 The first export matched all 69 checked content items and retained public HTTPS links. Visual review found a crowded label in the printed Microsoft figure; the print column gap was increased before the final export. The initial draft CI correctly flagged the PDF/share references until the reviewed artifacts are committed.
 
-Final export review accepted the five-page PDF and 1200 × 630 sharing image from [run 47201672460](https://github.com/schneidergithub/common-devops-reports/actions/runs/47201672460). Reviewed hashes and source provenance are in [the export review manifest](../qa/2026-11-export-review.json). The original archived downloads remain byte-identical. Final browser acceptance and merge remain.
+Final export review accepted the five-page PDF and 1200 × 630 sharing image from [run 47201672460](https://github.com/schneidergithub/common-devops-reports/actions/runs/47201672460). Reviewed hashes and source provenance are in [the export review manifest](../qa/2026-11-export-review.json). The original archived downloads remain byte-identical. Final browser acceptance and merge completed as recorded below.
 
 [PR 24](https://github.com/schneidergithub/common-devops-reports/pull/24) merged as `b19f87306f314d3580d1875ee8beea424a5de192`. [Final candidate run 47202103790](https://github.com/schneidergithub/common-devops-reports/actions/runs/47202103790) passed all 12 viewport cases, three enlarged-text checks, keyboard/disclosure checks, and current PDF/evidence/October PDF downloads. Independent review accepted the new figure and metric layouts at 320 px, 200% text, and 1280 px; the delivery lead inspected 375 px.
 
