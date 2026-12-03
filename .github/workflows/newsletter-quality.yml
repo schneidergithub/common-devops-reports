@@ -58,6 +58,12 @@ jobs:
           python scripts/audit_pr1513_metrics.py reports/2026-11/pr1513-evidence-2026-12-03.json > tmp/qa/research-audit.json
       - name: Inspect responsive reading and interactions
         run: python scripts/qa_site.py --output-dir tmp/qa --browser-executable "$NEWSLETTER_BROWSER"
+      - name: Rehearse the next issue
+        run: python scripts/rehearse_issue.py --browser-executable "$NEWSLETTER_BROWSER"
+      - name: Exercise reader journeys
+        run: python scripts/reader_tasks.py --output-dir tmp/qa/reader-tasks --browser-executable "$NEWSLETTER_BROWSER" --require-draft
+      - name: Verify reviewed distribution assets
+        run: python scripts/check_exports.py docs/qa/2026-11-export-review.json --output tmp/qa/export-consistency.json
       - name: Preserve review evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -66,5 +72,6 @@ jobs:
           path: |
             tmp/qa/
             tmp/exports/
+            tmp/rehearsal/
           if-no-files-found: error
           retention-days: 14

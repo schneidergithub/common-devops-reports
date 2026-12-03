@@ -33,7 +33,7 @@ The draft source path is illustrative; use the actual starter/rehearsal source i
 | `share.html` | Self-contained HTML preview with editable template text and the cover embedded as a data URL |
 | `export-report.json` | UTC generation time, source and artifact hashes, browser version, automated checks, and visual-review status |
 
-The script rejects stale generated HTML. It also rejects draft pages or exports under `reports/`. It checks image loading and converts local article links into canonical public URLs before printing. Video embeds become their readable caption links. The original web HTML remains unchanged.
+The script rejects stale generated HTML. It confines draft pages and exports to repository `tmp/` or `_build/` before any output is written. It checks image loading and converts local article links into canonical public URLs before printing. Video embeds become their readable caption links. The original web HTML remains unchanged.
 
 PDF typography is defined in `assets/newsletter-print.css`. The shared issue template links that stylesheet with `media="print"` for reader-initiated printing. The export script applies the same stylesheet last and expands the research-method notes before printing.
 
@@ -53,3 +53,7 @@ Export success is an automated build result. It does not mark the visual review 
 Record the inspected artifact hashes and reviewer in the sprint release record. If content, styles, or artwork change after inspection, regenerate and review the changed output before release.
 
 The source-hash report supports reproducibility. Rendering also depends on the recorded Chromium version and installed system fonts; PDF creation timestamps mean byte-for-byte equality is not the content-consistency check.
+
+## Reviewed-output consistency
+
+The committed `docs/qa/2026-11-export-review.json` records accepted visual review, source hashes, and the published PDF/preview hashes and sizes. Run `python3 scripts/check_exports.py docs/qa/2026-11-export-review.json` before release. Source or artifact changes invalidate the previous acceptance and require regeneration and review. A future issue can use the same manifest schema and its own issue code and reviewer identity.

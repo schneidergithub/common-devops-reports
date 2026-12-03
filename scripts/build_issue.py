@@ -2,8 +2,8 @@
 """Build a static newsletter from JSON and the shared template (Python stdlib only).
 
 Rich HTML fields are trusted repository-authored content, not user submissions.
-Use --check in CI. Drafts require --output outside reports/ so rehearsal content
-cannot overwrite a published edition. Relative local links are rebased for previews.
+Use --check in CI. Draft outputs stay under ignored tmp/ or _build/ so rehearsal
+content cannot overwrite published pages or other repository files. Relative local links are rebased for previews.
 """
 from __future__ import annotations
 
@@ -89,6 +89,15 @@ def validate(data):
     for image in [data.get("cover"), data.get("share_image")] + [s.get("figure") for s in data["stories"]]:
         if image and (not image.get("src") or not image.get("alt")):
             raise ValueError("Each image needs src and a meaningful alt description")
+
+
+def validate_draft_destination(data, destination, label="Draft output"):
+    """Keep generated sample content inside ignored repository work directories."""
+    if data.get("status", "draft") != "draft":
+        return
+    destination = Path(destination).resolve()
+    if not any(destination.is_relative_to(ROOT / name) for name in ("tmp", "_build")):
+        raise ValueError(f"{label} must stay within this repository's tmp/ or _build/")
 
 
 def render_issue(data, output_path=None):
@@ -233,8 +242,10 @@ def main():
     data = json.loads(args.source.read_text(encoding="utf-8"))
     validate(data)
     output = (args.output or ROOT / "reports" / data["issue"] / "index.html").resolve()
-    if data.get("status", "draft") == "draft" and (not args.output or output.is_relative_to(ROOT / "reports")):
-        parser.error("Drafts need --output outside reports/ (for example _build/rehearsal/index.html)")
+    try:
+        validate_draft_destination(data, output)
+    except ValueError as exc:
+        parser.error(str(exc))
     rendered = render_issue(data, output)
     if args.check:
         if not output.exists() or output.read_text(encoding="utf-8") != rendered:

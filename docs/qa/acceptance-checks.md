@@ -16,7 +16,7 @@ Use `--page path/to/index.html` one or more times to check a specific draft. Use
 ## Browser acceptance gate
 
 ```sh
-python3 -m pip install playwright
+python3 -m pip install -r requirements-qa.txt
 python3 -m playwright install --with-deps chromium
 python3 scripts/qa_site.py --output-dir tmp/qa
 ```
@@ -47,3 +47,15 @@ Use [W3C Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html), [Cont
 ## Release evidence
 
 Keep the actual command, commit, runner/browser version, results, and visual-review disposition with the sprint record. Retain CI screenshots and JSON as build artifacts. Investigate a third-party link failure before changing an editorial claim or deleting its citation. Record any remaining improvement with an owner and reason.
+
+## Rehearsal and reader gate
+
+```sh
+python3 scripts/rehearse_issue.py --browser-executable /path/to/chromium
+python3 scripts/reader_tasks.py --browser-executable /path/to/chromium --output-dir tmp/qa/reader-tasks --require-draft
+python3 scripts/check_exports.py docs/qa/2026-11-export-review.json --output tmp/qa/export-consistency.json
+```
+
+The rehearsal executes the complete sample production path and records measured durations without modifying shared layout files. Inspect every draft PDF page and the preview after the run. Reader tasks use actual links and keyboard input; the team separately reviews whether the scan sequence conveys the event, mechanism, and lesson. These are internal AI-assisted exercises.
+
+The export consistency check compares reviewed source and artifact hashes. It cannot be satisfied by merely generating a new unreviewed artifact. Keep the acceptance notes tied to the files inspected.

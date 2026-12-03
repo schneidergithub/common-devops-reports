@@ -33,7 +33,19 @@ For print and sharing exports, see [the export guide](docs/editorial/export-note
 
 The `Newsletter quality` GitHub Actions workflow runs the build and checks on pull requests and relevant changes to `main`. It preserves screenshots and JSON results for visual review. Browser checks cover 320, 375, 768, and 1280 CSS-pixel widths, enlarged text, focus, color pairs, and local downloads. Review the screenshots before merging.
 
-Drafts use `status: "draft"` and an explicit output under ignored `_build/` or `tmp/`; the builder rejects draft output inside `reports/`. Keep rehearsal output untracked.
+Drafts use `status: "draft"` and an explicit output under ignored `_build/` or `tmp/`; the builder and exporter reject draft destinations outside those working directories. Keep rehearsal output untracked.
+
+## Monthly production
+
+Use [the publishing guide](docs/publishing.md), [issue brief](docs/editorial/issue-brief-template.md), and [sample starter](templates/issue-starter.json). The next-issue rehearsal is one command after browser dependencies are available:
+
+```sh
+python3 scripts/rehearse_issue.py --browser-executable /path/to/chromium
+python3 scripts/reader_tasks.py --browser-executable /path/to/chromium --require-draft --output-dir tmp/qa/reader-tasks
+python3 scripts/check_exports.py docs/qa/2026-11-export-review.json
+```
+
+The Actions workflow uses the runner's installed Chrome. It also runs the rehearsal and reader checks and preserves their results. The export manifest links visual acceptance to exact sources and artifact hashes, so changed content cannot silently ship with an older PDF or preview.
 
 ### October 2026 — Cybersecurity Must Keep Pace with AI
 

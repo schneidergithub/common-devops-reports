@@ -23,7 +23,7 @@ from string import Template
 import threading
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
-from build_issue import render_issue, validate
+from build_issue import render_issue, validate, validate_draft_destination
 
 ROOT = Path(__file__).resolve().parents[1]
 PRINT_CSS = ROOT / "assets/newsletter-print.css"
@@ -129,23 +129,21 @@ def pdf_checks(path):
 
 
 def export(source, output, page_path=None, browser_executable=None):
-    from playwright.sync_api import sync_playwright
-
     source = Path(source).resolve()
     data = json.loads(source.read_text(encoding="utf-8"))
     validate(data)
     page_path = Path(page_path or ROOT / "reports" / data["issue"] / "index.html").resolve()
+    output = Path(output).resolve()
+    validate_draft_destination(data, page_path, "Rehearsal HTML")
+    validate_draft_destination(data, output, "Rehearsal exports")
     if not page_path.is_relative_to(ROOT):
         raise ValueError("--page must be inside the repository for local asset resolution")
     if not page_path.is_file():
         raise ValueError(f"Generate the issue HTML before exporting: {page_path}")
     if page_path.read_text(encoding="utf-8") != render_issue(data, page_path):
         raise ValueError("Issue HTML differs from its JSON/template. Run scripts/build_issue.py before exporting.")
-    if data.get("status", "draft") == "draft" and page_path.is_relative_to(ROOT / "reports"):
-        raise ValueError("Rehearsal HTML must stay outside reports/")
-    output = Path(output).resolve()
-    if data.get("status", "draft") == "draft" and output.is_relative_to(ROOT / "reports"):
-        raise ValueError("Rehearsal exports must stay outside reports/")
+    from playwright.sync_api import sync_playwright
+
     output.mkdir(parents=True, exist_ok=True)
     files_before = source_files(source, page_path, data)
     preview_html = share_html(data)

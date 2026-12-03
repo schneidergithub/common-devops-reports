@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "issue": "2026-12",
+  "month": "December",
+  "year": 2026,
+  "title": "Rehearsal: trace a release from evidence to recovery",
+  "deck": "A fictional release drill for exercising the newsletter workflow.",
+  "description": "Clearly marked sample content for a Common DevOps publishing rehearsal. This is not a published December newsletter.",
+  "canonical": "https://www.aaronschneider.org/common-devops-reports/reports/2026-12/",
+  "updated": "2026-12-03",
+  "cover": {
+    "src": "../2026-11/assets/fake-update-cover.jpg",
+    "mobile_src": "../2026-11/assets/fake-update-phone.jpg",
+    "width": 960,
+    "height": 1200,
+    "alt": "An approved package spills silver keys. Existing November artwork reused for this publishing rehearsal."
+  },
+  "share_image": {
+    "src": "../2026-11/assets/november-share-v2.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Existing November Common DevOps preview artwork reused as a draft-only placeholder."
+  },
+  "navigation": [
+    {
+      "href": "../../",
+      "label": "Newsletter archive"
+    },
+    {
+      "href": "../2026-11/",
+      "label": "Previous published issue: November 2026",
+      "rel": "prev"
+    }
+  ],
+  "intro": [
+    "This is a publishing rehearsal with fictional scenarios and synthetic measurements. The sample issue follows a team testing whether its release records contain enough information to recover a service. A rollback drill examines the connection between application versions and configuration, while a sample Lab exercise checks how reviewers apply an inclusion rule. Three brief items demonstrate the optional roundup format. The purpose is to exercise the real build, reading checks, export, and review steps before the next issue is assembled."
+  ],
+  "stories": [
+    {
+      "id": "sample-release-drill",
+      "heading_id": "sample-release-title",
+      "title": "A rollback drill exposed a missing configuration snapshot",
+      "category": "Delivery · Fictional exercise",
+      "category_key": "reliability",
+      "date_html": "Fictional exercise · December 2026",
+      "paragraphs": [
+        "In this fictional training scenario, a team rehearsed recovery from a failed application release. The deployment record identified the previous application image but did not retain the matching configuration snapshot. Restoring the image alone left the service using settings from the newer release.",
+        "The team added configuration identity to the release record and repeated the drill. The exercise then followed one sequence: select the previous release, restore its application and configuration together, and verify a representative request against the expected result.",
+        "The engineering lesson is concrete: a rollback target needs all the state required to reproduce the intended behavior. An image tag is useful, but the recovery procedure also needs the configuration and dependency versions that belonged to that release.",
+        "The sample measurements below are scenario inputs chosen to exercise the statistic layout. A real article would replace them with measured results, a collection date, and the supporting execution record."
+      ],
+      "sources_html": "Reading reference: <a href=\"../2026-11/#story-2\">November’s Microsoft 365 reporting and production-testing lesson</a>. The fictional exercise is defined in this draft.",
+      "figure": {
+        "src": "../2026-11/assets/outage-global-color-icons.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "World map and service icons from the November issue, reused as illustrative artwork for the fictional release drill.",
+        "caption": "Reused editorial illustration. The exercise asks whether recovery instructions restore a complete release."
+      },
+      "diagram": {
+        "title": "Sample recovery procedure",
+        "steps": [
+          {
+            "label": "Identify the release",
+            "description": "Find the application version and its recorded configuration."
+          },
+          {
+            "label": "Restore the pair",
+            "description": "Apply the two recorded versions to the training environment."
+          },
+          {
+            "label": "Check behavior",
+            "description": "Run a representative request and inspect the result."
+          }
+        ],
+        "caption": "Fictional training sequence used to demonstrate the shared educational-figure pattern.",
+        "source_url": "#sample-method",
+        "source_label": "Sample-content method"
+      },
+      "metrics": [
+        {
+          "value": "18 min",
+          "label": "Synthetic recovery duration",
+          "note": "Scenario input for the repeated training drill.",
+          "source_url": "#sample-method",
+          "source_label": "How this sample is defined"
+        },
+        {
+          "value": "4 of 4",
+          "label": "Synthetic checks passing after recovery",
+          "note": "Four invented verification cases; no production system was measured.",
+          "source_url": "#sample-method",
+          "source_label": "Sample-content method"
+        }
+      ]
+    },
+    {
+      "id": "sample-lab",
+      "heading_id": "sample-lab-title",
+      "title": "A comparison rule that reviewers can reproduce",
+      "category": "From the Common DevOps Lab · Sample",
+      "category_key": "lab",
+      "date_html": "Sample Lab entry · December 2026",
+      "paragraphs": [
+        "This sample Lab entry describes an invented evaluation exercise. Reviewers are given four fictional records and one explicit rule: include only records with both a recorded configuration identity and a completed recovery check.",
+        "The prototype output is a short decision table containing the record identifier, the inclusion decision, and the evidence supporting that decision. The exercise tests whether another reviewer can reproduce each decision from the same inputs.",
+        "The useful pattern is to make the rule and the evidence visible together. For a real Lab contribution, this section would identify the contributors, link the work product, and report the observed review outcome."
+      ],
+      "sources_html": "Pattern reference: <a href=\"../2026-11/#terminal-bench-science\">November’s Terminal-Bench-Science contribution</a>. This sample does not announce additional research.",
+      "figure": {
+        "src": "../2026-11/assets/terminal-bench-science-book-of-criticisms.jpg",
+        "width": 1536,
+        "height": 1024,
+        "alt": "People and android reviewers watch a small robot at a computer. Existing November illustration reused in the sample Lab section.",
+        "caption": "Reused November artwork illustrates review; this Lab entry is fictional."
+      }
+    }
+  ],
+  "briefs": [
+    {
+      "title": "Sample brief: identify the configuration",
+      "text": "A fictional team adds a configuration identifier beside the application image in its release record. The pair gives a recovery operator a precise target and gives a reviewer a way to check that the selected components belonged together.",
+      "source_url": "#sample-method",
+      "source_label": "Fictional scenario definition"
+    },
+    {
+      "title": "Sample brief: keep one representative check",
+      "text": "The training procedure includes a request that exercises the behavior the release is intended to provide. Recording its input and expected result makes the recovery check repeatable and gives the next operator a concrete starting point.",
+      "source_url": "#sample-method",
+      "source_label": "Fictional scenario definition"
+    },
+    {
+      "title": "Sample brief: preserve the review decision",
+      "text": "The sample evaluation table records why each fictional case was included or excluded. The purpose is to make a disagreement inspectable: reviewers can discuss the rule and evidence without inferring the reasoning from the final count.",
+      "source_url": "#sample-method",
+      "source_label": "Fictional scenario definition"
+    }
+  ],
+  "takeaways": [
+    "<strong>Record a complete recovery target.</strong> Keep the application and configuration identities together.",
+    "<strong>Exercise the procedure.</strong> Check the restored service through representative behavior.",
+    "<strong>Make review decisions reproducible.</strong> Put the rule, evidence, and decision in the same record."
+  ],
+  "takeaways_note": "These takeaways summarize the fictional training scenario and demonstrate the reusable editorial pattern.",
+  "reporting_notes": [
+    "This is a production rehearsal prepared on December 3, 2026. Every event, team, outcome, and measurement in the sample stories is fictional. December is the planned issue identifier; this draft does not report actual December news.",
+    "The November links provide real reading references for the layout. The original November artwork is reused only to exercise image references and export behavior.",
+    "The canonical URL is reserved as planned metadata for the next issue. This draft must remain within repository tmp/ or _build/ and must not receive an archive entry."
+  ],
+  "research_method": {
+    "id": "sample-method",
+    "title": "Sample-content method",
+    "paragraphs": [
+      "The recovery duration of 18 minutes and the result of four passing checks out of four were invented for this publishing rehearsal. They are scenario inputs, not measured outcomes.",
+      "The sample Lab uses four invented records to demonstrate an inclusion rule. It does not claim a new Common DevOps research contribution or external review.",
+      "Replace the sample text and numbers with verified reporting before creating a published issue. Keep the rehearsal HTML and exports in tmp/rehearsal/."
+    ]
+  }
+}
