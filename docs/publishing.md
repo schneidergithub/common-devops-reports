@@ -12,7 +12,7 @@ After the cutoff, accept factual corrections and consequential developments. Mov
 
 ## 2. Create the content source
 
-The [issue starter](../templates/issue-starter.json) is a complete fictional December rehearsal with a lead story, sample Lab, three sample briefs, sources, metrics, a process figure, and reused artwork. Its `status` is `draft`. Every number and outcome is explicitly synthetic.
+The [issue starter](../templates/issue-starter.json) is a complete December rehearsal with three fictional features, three workflow patterns, an incident timeline, one/two/three-value metric groups, three briefs, and a reused cover. Its `status` is `draft`. Story events and measurements are explicitly synthetic. Its separate November model reference resolves the five verified records from the published issue; those records retain their November dates and coverage label.
 
 Copy the starter to an ignored working location for rehearsal:
 
@@ -25,6 +25,10 @@ python3 scripts/build_issue.py tmp/rehearsal/2026-12/source.json --output tmp/re
 The draft builder adds a sample-content banner and `noindex, nofollow`, and restricts draft HTML and export destinations to repository `tmp/` or `_build/` before writing. Do not add an archive entry for the rehearsal. Its canonical URL is planned metadata; generating the draft does not publish that URL.
 
 For a real issue, create `content/issues/YYYY-MM.json` from the same structure. Replace the sample material with verified reporting, set the correct title, dates, canonical URL, artwork, and adjacent-issue navigation, then set `status` to `published` only for the release candidate. The content model is described in [the design system](design-system.md). Generated HTML belongs at `reports/YYYY-MM/index.html`.
+
+Use `model_releases.source_issue` only in a draft with `reference: true` to reuse verified monthly records. The renderer resolves their original title and coverage without copying records; the export and rehearsal provenance include the referenced issue. Choose `presentation: "digest"` or `"timeline"` from the same records.
+
+For the maintained reader edition, set `show_takeaways`, `show_reporting_notes`, and `show_footer` to `false`; keep those supporting fields and the source register in the repository. Give each feature exactly two `links` entries: a primary source and its supporting evidence record. The renderer consolidates duplicate figure and metric sources into that row. Preserve substantive media and narrative links.
 
 Keep `id` and `heading_id` values stable after publication. They are the targets of readers' deep links. JSON and the shared template are the maintained sources; edit them and rebuild instead of hand-editing generated HTML.
 
@@ -83,7 +87,7 @@ If the local runtime cannot run or install a browser, use the candidate pull req
 
 ## 5. Create visuals and exports
 
-Keep important labels, metrics, and process steps as real HTML text. Use the shared figure and metric patterns before adding custom artwork. Each explanatory visual needs a caption, source, and readable explanation of its meaning. Preserve image aspect ratios and provide meaningful alternatives. See [the November visual specification](editorial/2026-11-visual-spec.md) for examples.
+Keep important labels, metrics, and process steps as real HTML text. Use the shared figure and metric patterns before adding custom artwork. Keep approved editorial illustrations and color accents when reducing rules; judge borders, color, and artwork as separate design decisions. The [visual authoring playbook](design-system.md) covers format choice and field examples. Each explanatory visual needs a caption, source, and readable explanation of its meaning. Preserve image aspect ratios and provide meaningful alternatives. See [the November visual specification](editorial/2026-11-visual-spec.md) for examples.
 
 Export from the same generated page and JSON:
 

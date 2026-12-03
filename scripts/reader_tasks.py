@@ -47,38 +47,31 @@ def navigation(page, base, output):
 
 def statistic_and_method(page, base, output):
     load_page(page, f"{base}/{ISSUE}")
-    statement = page.locator("#terminal-bench-science .story-followup p").filter(
+    story = page.locator("#terminal-bench-science")
+    statement = story.locator(".story-followup p").filter(
         has_text="The 124 trial entries with reported costs totaled")
     expect(statement).to_have_count(1)
     expect(statement).to_contain_text("$569.47")
-    source = page.locator('#terminal-bench-science .story-followup a[href="#research-method"]')
-    expect(source).to_have_count(1)
-    label = source.inner_text()
-    href = source.get_attribute("href")
-    assert href == "#research-method", href
-    source.click()
-    method = page.locator("#research-method")
-    expect(method).to_be_in_viewport()
-    if not method.evaluate("element => element.open"):
-        method.locator("summary").click()
-    expect(method).to_contain_text("136 reported trial entries")
-    expect(method).to_contain_text("124 entries with numeric costs")
-    evidence_path = method.locator("a[download]").evaluate("anchor => new URL(anchor.href).pathname")
-    assert evidence_path == "/reports/2026-11/pr1513-evidence-2026-12-03.json", evidence_path
-    return {"value": "$569.47 USD", "meaning": "Sum of reported trial costs",
-            "scope": statement.inner_text(),
-            "source_label": label, "source_href": href,
-            "method_opened": method.evaluate("element => element.open"),
-            "evidence_download": method.locator("a[download]").get_attribute("href"),
-            "screenshot": snapshot(page, output, "reader-cost-method", method)}
+    links = story.locator(".story-links a")
+    expect(links).to_have_count(2)
+    support = links.filter(has_text="Research data and method")
+    expect(support).to_have_count(1)
+    href = support.get_attribute("href")
+    assert href == "https://github.com/schneidergithub/common-devops-reports/blob/main/docs/editorial/2026-11-source-register.md#research-metrics-and-correction", href
+    evidence = json.loads((ROOT / "reports/2026-11/pr1513-evidence-2026-12-03.json").read_text())
+    assert evidence, "The repository evidence snapshot must remain available"
+    return {"value": "$569.47 USD", "scope": statement.inner_text(),
+            "source_links": [{"label": links.nth(i).inner_text(), "href": links.nth(i).get_attribute("href")} for i in range(2)],
+            "supporting_detail_location": "Repository source register and dated evidence snapshot",
+            "external_navigation": "Destination checked; remote pages are outside the isolated browser run",
+            "screenshot": snapshot(page, output, "reader-research-links", story.locator(".story-links"))}
 
 
 def scan_stories(page, base, output):
     load_page(page, f"{base}/{ISSUE}")
     stories = page.locator("section.story")
-    takeaways = page.locator(".issue-takeaways li")
     expect(stories).to_have_count(3)
-    expect(takeaways).to_have_count(3)
+    expect(page.locator(".issue-takeaways, .reporting-notes, .research-method, .footer")).to_have_count(0)
     records = []
     for index in range(stories.count()):
         story = stories.nth(index)
@@ -86,7 +79,7 @@ def scan_stories(page, base, output):
         expect(story.locator("h2")).to_be_visible()
         expect(figure).to_be_visible()
         expect(figure.locator("figcaption")).not_to_be_empty()
-        expect(figure.locator("figcaption a")).to_have_count(1)
+        expect(story.locator(".story-links a")).to_have_count(2)
         assert figure.locator(".process-steps li").count() >= 3
         bounds = figure.evaluate("""element => {
             const r = element.getBoundingClientRect();
@@ -98,14 +91,13 @@ def scan_stories(page, base, output):
                         "figure_title": figure.locator(".figure-title").inner_text(),
                         "steps": figure.locator(".process-steps li").all_inner_texts(),
                         "caption": figure.locator("figcaption").inner_text(),
-                        "source": figure.locator("figcaption a").get_attribute("href"),
-                        "takeaway": takeaways.nth(index).inner_text(),
+                        "sources": story.locator(".story-links a").evaluate_all("links => links.map(a => ({label:a.textContent,href:a.href}))"),
+                        "relationships": figure.locator(".workflow-relationships").text_content(),
                         "figure_bounds": bounds,
                         "screenshot": snapshot(page, output, f"reader-figure-{index + 1}", figure)})
     width = page.evaluate("({viewport:innerWidth, document:document.documentElement.scrollWidth})")
     assert width["document"] <= width["viewport"] + 1, width
     return {"viewport": 375, "page_width": width, "stories": records,
-            "takeaways_screenshot": snapshot(page, output, "reader-takeaways", page.locator(".issue-takeaways")),
             "review_scope": "Checks that the scan sequence is visible and linked; editorial interpretation is reviewed by the team."}
 
 
@@ -127,22 +119,52 @@ def keyboard_skip(page, base, output):
 
 def reader_print(page, base, output):
     load_page(page, f"{base}/{ISSUE}")
-    method = page.locator("#research-method")
-    assert not method.evaluate("element => element.open"), "Method must start closed for this check"
     page.emulate_media(media="print")
-    state = method.evaluate("""element => {
-        const p = element.querySelector('p'), r = p.getBoundingClientRect();
-        return {open:element.open,
-            content_visibility:getComputedStyle(element, '::details-content').contentVisibility,
-            paragraph_width:r.width, paragraph_height:r.height,
-            paragraph_text:p.innerText};
-    }""")
-    assert state["content_visibility"] == "visible", state
-    assert state["paragraph_width"] > 0 and state["paragraph_height"] > 0, state
-    assert state["paragraph_text"].strip(), state
-    state["screenshot"] = snapshot(page, output, "reader-print-method", method)
+    expect(page.locator(".issue-takeaways, .reporting-notes, .research-method, .footer")).to_have_count(0)
+    expect(page.locator(".story-links a")).to_have_count(6)
+    expect(page.locator(".story-art img")).to_have_count(2)
+    expect(page.locator("#model-releases .release-entry")).to_have_count(5)
+    images = page.locator(".story-art img").evaluate_all("images => images.map(i => ({src:i.getAttribute('src'),loaded:i.complete && i.naturalWidth>0}))")
+    assert all(image["loaded"] for image in images), images
+    result = {"public_notes_absent": True, "feature_source_links": 6,
+              "restored_illustrations": images,
+              "screenshot": snapshot(page, output, "reader-print-features", page.locator("#story-2 .story-layout"))}
     page.emulate_media(media="screen")
-    return state
+    return result
+
+
+def model_and_timeline(page, base, output):
+    load_page(page, f"{base}/{ISSUE}")
+    page.locator('.issue-contents a[href="#model-releases"]').click()
+    roundup = page.locator("#model-releases")
+    expect(roundup).to_be_in_viewport()
+    expect(roundup.locator(".release-entry")).to_have_count(5)
+    entries = []
+    for item in roundup.locator(".release-entry").all():
+        entries.append({"model": item.locator("h3").inner_text(),
+                        "date": item.locator("time").get_attribute("datetime"),
+                        "change": item.locator(".release-change").inner_text(),
+                        "access": item.locator(".release-access").inner_text(),
+                        "source": item.locator("a").get_attribute("href")})
+    assert all(row["date"].startswith("2026-11-") and row["source"].startswith("https://") for row in entries)
+    roundup_image = snapshot(page, output, "reader-model-roundup", roundup)
+    timeline = page.locator("#story-2 .timeline-figure")
+    expect(timeline.locator(".timeline-event")).to_have_count(4)
+    expect(timeline.locator(".timeline-interval")).to_contain_text("23 hr 50 min")
+    kinds = timeline.locator(".timeline-event").evaluate_all("events => events.map(e => e.dataset.eventType)")
+    assert kinds == ["impact", "recovery", "closure", "report-publication"], kinds
+    publication = timeline.locator('[data-event-type="report-publication"] time')
+    expect(publication).to_have_attribute("datetime", "2026-11-20")
+    expect(publication.locator(".timeline-clock")).to_have_count(0)
+    loop = page.locator("#story-2 .workflow--feedback")
+    expect(loop.locator(".workflow-return-label")).to_contain_text("Adds load")
+    relationships = loop.locator(".workflow-relationships").text_content()
+    assert "→" in relationships and "Adds load" in relationships, relationships
+    return {"model_entries": entries, "event_types": kinds,
+            "duration": timeline.locator(".timeline-interval").inner_text(),
+            "feedback_relationships": relationships,
+            "screenshots": [roundup_image, snapshot(page, output, "reader-incident-timeline", timeline),
+                            snapshot(page, output, "reader-feedback", loop)]}
 
 
 def draft_journey(page, base, output, relative):
@@ -151,20 +173,27 @@ def draft_journey(page, base, output, relative):
     robots = page.locator('meta[name="robots"]').get_attribute("content") or ""
     assert "noindex" in robots and "nofollow" in robots, robots
     expect(page.locator(".issue-intro")).to_contain_text("fictional")
-    expect(page.locator("section.story")).to_have_count(2)
+    expect(page.locator("section.story")).to_have_count(3)
     expect(page.locator("section.category-lab")).to_have_count(1)
     expect(page.locator(".issue-briefs li")).to_have_count(3)
-    expect(page.locator(".process-figure")).to_have_count(1)
-    expect(page.locator(".metrics > div")).to_have_count(2)
+    expect(page.locator(".process-figure")).to_have_count(3)
+    for pattern in ("sequence", "decision", "feedback"):
+        expect(page.locator(".workflow--" + pattern)).to_have_count(1)
+    expect(page.locator(".metrics > div")).to_have_count(6)
+    for count in (1, 2, 3):
+        expect(page.locator(f".metrics--{count} > div")).to_have_count(count)
+    expect(page.locator(".reference-roundup")).to_contain_text("November 2026")
+    expect(page.locator(".model-release-timeline .timeline-event")).to_have_count(5)
     expect(page.locator("#sample-method")).to_have_count(1)
-    assert page.locator("img").count() >= 3
+    assert page.locator("img").count() >= 1
     missing = page.locator("img").evaluate_all("images => images.filter(i => !i.complete || !i.naturalWidth).map(i => i.src)")
     assert not missing, missing
     width = page.evaluate("({viewport:innerWidth, document:document.documentElement.scrollWidth})")
     assert width["document"] <= width["viewport"] + 1, width
     result = {"path": relative, "headline": page.locator("h1").inner_text(),
-              "robots": robots, "stories": 2, "lab_sections": 1, "briefs": 3,
-              "metrics": 2, "missing_images": missing, "page_width": width,
+              "robots": robots, "stories": 3, "lab_sections": 1, "briefs": 3,
+              "metrics": 6, "workflow_patterns": ["sequence", "decision", "feedback"],
+              "reference_model_events": 5, "missing_images": missing, "page_width": width,
               "screenshot": snapshot(page, output, "reader-draft-top")}
     page.locator('nav[aria-label="Report navigation"] a[rel="prev"]').click()
     expect(page.locator("h1")).to_contain_text("A fake security update")
@@ -186,9 +215,9 @@ def run(output, draft_page, require_draft=False, browser_executable=None):
     draft = (ROOT / draft_page).resolve()
     if not draft.is_relative_to(ROOT) or draft.is_relative_to(ROOT / "reports"):
         raise ValueError("The rehearsal page must be inside the repository and outside reports/")
-    tasks = [("issue_to_archive", navigation), ("statistic_to_method", statistic_and_method),
+    tasks = [("issue_to_archive", navigation), ("statistic_to_source_links", statistic_and_method),
              ("scan_stories_at_375", scan_stories), ("keyboard_skip_activation", keyboard_skip),
-             ("reader_initiated_print", reader_print)]
+             ("reader_initiated_print", reader_print), ("model_roundup_and_incident_timeline", model_and_timeline)]
     if draft.is_file():
         relative = draft.relative_to(ROOT).as_posix()
         tasks.append(("draft_reader_journey", lambda page, base, dest: draft_journey(page, base, dest, relative)))

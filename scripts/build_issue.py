@@ -8,6 +8,8 @@ content cannot overwrite published pages or other repository files. Relative loc
 from __future__ import annotations
 
 import argparse
+import calendar
+from datetime import date, datetime, timezone
 import html
 from html.parser import HTMLParser
 import json
@@ -16,6 +18,7 @@ from pathlib import Path
 import re
 from string import Template
 from urllib.parse import urljoin, urlsplit, urlunsplit
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = ROOT / "templates/issue.html"
@@ -23,6 +26,197 @@ TEMPLATE = ROOT / "templates/issue.html"
 
 def esc(value):
     return html.escape(str(value), quote=True)
+
+
+def text_field(record, key, context):
+    value = record.get(key)
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{context} needs nonempty {key}")
+    return value
+
+
+def record_id(value, context):
+    if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", value):
+        raise ValueError(f"Invalid {context} ID: {value}")
+    return value
+
+
+def calendar_date(value, context):
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        raise ValueError(f"{context} must be an ISO calendar date")
+    try:
+        return date.fromisoformat(value)
+    except ValueError as exc:
+        raise ValueError(f"Invalid {context}: {value}") from exc
+
+
+def event_time(value):
+    """Retain day precision; timed events must carry an explicit UTC offset."""
+    if isinstance(value, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return calendar_date(value, "event date")
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})", value):
+        raise ValueError("Timed events need an ISO timestamp with a UTC offset")
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError(f"Invalid event timestamp: {value}") from exc
+
+
+def source_url(value, draft=False):
+    if draft and isinstance(value, str) and re.fullmatch(r"#[A-Za-z][A-Za-z0-9_-]*", value):
+        return
+    parts = urlsplit(value) if isinstance(value, str) else None
+    if not parts or parts.scheme != "https" or not parts.netloc:
+        raise ValueError("Component sources need an HTTPS URL (or a draft method anchor)")
+
+
+def resolve_model_releases(data):
+    """A draft may demonstrate one published roundup without copying its records."""
+    module = data.get("model_releases")
+    if not module or not module.get("source_issue"):
+        return module
+    source_issue = module["source_issue"]
+    if data.get("status", "draft") != "draft" or module.get("reference") is not True:
+        raise ValueError("A model source_issue requires draft status and reference:true")
+    if not isinstance(source_issue, str) or not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", source_issue):
+        raise ValueError("Model source_issue must be YYYY-MM")
+    if set(module) - {"source_issue", "reference", "presentation"}:
+        raise ValueError("A referenced model roundup cannot also define inline fields or records")
+    try:
+        original = json.loads((ROOT / "content/issues" / f"{source_issue}.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot read model source issue: {source_issue}") from exc
+    source = original.get("model_releases")
+    if original.get("status") != "published" or original.get("issue") != source_issue or not source or source.get("source_issue"):
+        raise ValueError("Model source_issue must contain a published inline model roundup")
+    validate_model_releases(source, original)
+    return {**source, "reference": True, "source_issue": source_issue, "presentation": module.get("presentation", "digest")}
+
+
+def validate_model_releases(module, data):
+    text_field(module, "title", "Model releases")
+    start = calendar_date(module.get("coverage_start"), "coverage_start")
+    end = calendar_date(module.get("coverage_end"), "coverage_end")
+    if start > end:
+        raise ValueError("Model release coverage is reversed")
+    reference = module.get("reference", False)
+    if not isinstance(reference, bool) or (reference and data.get("status", "draft") != "draft"):
+        raise ValueError("Reference model coverage is allowed only in drafts")
+    year, month = map(int, data["issue"].split("-"))
+    if not reference and (start != date(year, month, 1) or end != date(year, month, calendar.monthrange(year, month)[1])):
+        raise ValueError("Model release coverage must match the issue calendar month")
+    if module.get("presentation", "digest") not in {"digest", "timeline"}:
+        raise ValueError("Model releases presentation must be digest or timeline")
+    records = module.get("records")
+    if not isinstance(records, list) or not records:
+        raise ValueError("Model releases needs records")
+    ids = set()
+    for item in records:
+        identifier = record_id(item.get("id"), "model release")
+        if identifier in ids:
+            raise ValueError(f"Duplicate model release ID: {identifier}")
+        ids.add(identifier)
+        for key in ("provider", "model", "change", "status", "access"):
+            text_field(item, key, "Model release")
+        if item.get("event_type") not in {"announcement", "preview", "release", "update"}:
+            raise ValueError("Invalid model release event_type")
+        when = calendar_date(item.get("event_date"), "model event_date")
+        if not start <= when <= end:
+            raise ValueError(f"Model event lies outside coverage: {identifier}")
+        source_url(item.get("source_url"))
+        for key in ("announcement_date", "availability_date", "source_publication_date", "verified_on"):
+            if item.get(key):
+                calendar_date(item[key], key)
+
+
+def validate_timeline(item, draft=False):
+    text_field(item, "title", "Timeline")
+    events = item.get("events")
+    if not isinstance(events, list) or not events:
+        raise ValueError("Timeline needs events")
+    parsed, previous, previous_timed, display_zone = {}, None, None, None
+    if item.get("timezone"):
+        try:
+            display_zone = ZoneInfo(item["timezone"])
+        except (ZoneInfoNotFoundError, ValueError, TypeError) as exc:
+            raise ValueError("Timeline timezone must be an IANA timezone") from exc
+    for event in events:
+        identifier = record_id(event.get("id"), "timeline event")
+        if identifier in parsed:
+            raise ValueError(f"Duplicate timeline event ID: {identifier}")
+        text_field(event, "label", "Timeline event")
+        kind = event.get("event_type", "milestone")
+        if not isinstance(kind, str) or not re.fullmatch(r"[a-z][a-z-]*", kind):
+            raise ValueError("Timeline event_type must be a lowercase hyphenated label")
+        source_url(event.get("source_url"), draft)
+        when = event_time(event.get("at"))
+        if isinstance(when, datetime):
+            if display_zone is None:
+                raise ValueError("Timed timeline events need a display timezone")
+            when = when.astimezone(display_zone)
+            if previous_timed is not None and when.astimezone(timezone.utc) < previous_timed:
+                raise ValueError("Known timed events must be chronological")
+            previous_timed = when.astimezone(timezone.utc)
+        if previous is not None:
+            previous_day = previous.date() if isinstance(previous, datetime) else previous
+            current_day = when.date() if isinstance(when, datetime) else when
+            if current_day < previous_day or (isinstance(previous, datetime) and isinstance(when, datetime) and when.astimezone(timezone.utc) < previous.astimezone(timezone.utc)):
+                raise ValueError("Timeline events must be chronological")
+        parsed[identifier], previous = when, when
+    interval = item.get("interval")
+    if interval:
+        text_field(interval, "label", "Timeline interval")
+        start, end = parsed.get(interval.get("start")), parsed.get(interval.get("end"))
+        if not isinstance(start, datetime) or not isinstance(end, datetime):
+            raise ValueError("Timeline durations need two timed event endpoints")
+        if end.astimezone(timezone.utc) <= start.astimezone(timezone.utc):
+            raise ValueError("Timeline interval must have positive elapsed time")
+
+
+def workflow_parts(item):
+    """Normalize three small layouts; legacy ordered steps remain a sequence."""
+    variant = item.get("variant", "sequence")
+    if variant not in {"sequence", "decision", "feedback"}:
+        raise ValueError("Diagram variant must be sequence, decision, or feedback")
+    text_field(item, "title", "Diagram")
+    raw_steps = item.get("steps")
+    if not isinstance(raw_steps, list) or not 2 <= len(raw_steps) <= 6:
+        raise ValueError("A workflow needs between two and six steps")
+    steps, ids = [], []
+    for index, step in enumerate(raw_steps):
+        text_field(step, "label", "Workflow step")
+        identifier = record_id(step.get("id", f"step-{index + 1}"), "workflow step")
+        if identifier in ids:
+            raise ValueError(f"Duplicate workflow step ID: {identifier}")
+        ids.append(identifier)
+        steps.append({**step, "id": identifier})
+    forward = [(ids[i], ids[i + 1]) for i in range(len(ids) - 1)]
+    edges = item.get("connections")
+    if edges is None and variant == "sequence":
+        edges = [{"from": start, "to": end} for start, end in forward]
+    if not isinstance(edges, list) or not edges:
+        raise ValueError("This workflow needs explicit connections")
+    pairs = []
+    for edge in edges:
+        pair = edge.get("from"), edge.get("to")
+        if pair[0] not in ids or pair[1] not in ids or pair[0] == pair[1] or pair in pairs:
+            raise ValueError("Workflow connection has an invalid, repeated, or self endpoint")
+        pairs.append(pair)
+    if variant == "sequence" and set(pairs) != set(forward):
+        raise ValueError("Sequence connections must follow step order")
+    if variant == "feedback":
+        back = [edge for edge in edges if (edge["from"], edge["to"]) not in forward]
+        if not set(forward).issubset(pairs) or len(back) != 1 or back[0]["from"] != ids[-1] or back[0]["to"] not in ids[:-1]:
+            raise ValueError("Feedback needs consecutive steps and one return from the last step")
+        text_field(back[0], "label", "Feedback connection")
+    if variant == "decision":
+        required = {("input", "decision"), ("decision", "pass"), ("decision", "fail"), ("pass", "output")}
+        if set(ids) != {"input", "decision", "pass", "fail", "output"} or not required.issubset(pairs) or not set(pairs).issubset(required | {("fail", "decision")}):
+            raise ValueError("Decision layout needs input, decision, pass, fail, output and its named branches")
+        for edge in edges:
+            if edge["from"] == "decision" or edge["from"] == "fail":
+                text_field(edge, "label", "Decision branch")
+    return variant, steps, edges
 
 
 class LinkRewriter(HTMLParser):
@@ -71,9 +265,13 @@ def validate(data):
         raise ValueError("issue must be YYYY-MM")
     if data.get("status", "draft") not in {"draft", "published"}:
         raise ValueError("status must be draft or published")
+    for key in ("show_takeaways", "show_reporting_notes", "show_footer"):
+        if key in data and not isinstance(data[key], bool):
+            raise ValueError(f"{key} must be a boolean")
     if not data["canonical"].startswith("https://"):
         raise ValueError("canonical must be an absolute HTTPS URL")
-    ids = {"top", "cover-title", "main-content", "takeaways-title", "reporting-title", "briefs-title"}
+    ids = {"top", "cover-title", "main-content", "takeaways-title", "reporting-title", "briefs-title", "model-releases", "model-releases-title"}
+    draft = data.get("status", "draft") == "draft"
     for story in data["stories"]:
         for key in ("id", "heading_id", "title", "category", "paragraphs"):
             if not story.get(key):
@@ -86,6 +284,30 @@ def validate(data):
         for metric in story.get("metrics", []):
             if not all(metric.get(k) for k in ("value", "label")):
                 raise ValueError("Each metric needs a value and label")
+        if "links" in story:
+            if not isinstance(story["links"], list) or len(story["links"]) != 2:
+                raise ValueError("Story links must contain exactly two entries")
+            for link in story["links"]:
+                text_field(link, "label", "Story link")
+                source_url(link.get("url"), draft)
+        if story.get("diagram"):
+            workflow_parts(story["diagram"])
+            if story["diagram"].get("source_url"):
+                source_url(story["diagram"]["source_url"], draft)
+            for suffix in ("workflow", "workflow-title", "workflow-relationships"):
+                value = f'{story["id"]}-{suffix}'
+                if value in ids:
+                    raise ValueError(f"Duplicate generated section ID: {value}")
+                ids.add(value)
+        if story.get("timeline"):
+            validate_timeline(story["timeline"], draft)
+            value = f'{story["id"]}-timeline-title'
+            if value in ids:
+                raise ValueError(f"Duplicate generated section ID: {value}")
+            ids.add(value)
+    model_releases = resolve_model_releases(data)
+    if model_releases:
+        validate_model_releases(model_releases, data)
     for image in [data.get("cover"), data.get("share_image")] + [s.get("figure") for s in data["stories"]]:
         if image and (not image.get("src") or not image.get("alt")):
             raise ValueError("Each image needs src and a meaningful alt description")
@@ -103,6 +325,7 @@ def validate_draft_destination(data, destination, label="Draft output"):
 def render_issue(data, output_path=None):
     """Return deterministic HTML. output_path controls preview-relative links."""
     validate(data)
+    model_releases = resolve_model_releases(data)
     issue_dir = ROOT / "reports" / data["issue"]
     output = Path(output_path).resolve() if output_path else issue_dir / "index.html"
 
@@ -135,45 +358,125 @@ def render_issue(data, output_path=None):
         caption = f'<figcaption>{rich(image["caption"])}</figcaption>' if image.get("caption") else ""
         return f'<figure class="{"cover-art" if cover else "story-art"}"><picture>{mobile}<img src="{esc(rebase(image["src"]))}"{dimensions}{loading} alt="{esc(image["alt"])}"></picture>{caption}</figure>'
 
-    def metrics(items, label):
+    def metrics(items, label, show_sources=True):
         if not items:
             return ""
         rows = []
         for item in items:
             note = f'<span class="metric-note">{rich(item["note"])}</span>' if item.get("note") else ""
-            source = f'<a class="metric-source" href="{esc(rebase(item["source_url"]))}">{esc(item.get("source_label", "Source"))}</a>' if item.get("source_url") else ""
+            source = f'<a class="metric-source" href="{esc(rebase(item["source_url"]))}">{esc(item.get("source_label", "Source"))}</a>' if show_sources and item.get("source_url") else ""
             rows.append(f'<div><dt>{esc(item["label"])}</dt><dd><strong>{esc(item["value"])}</strong>{note}{source}</dd></div>')
         return f'<dl class="metrics metrics--{min(len(items), 3)}" aria-label="{esc(label)}">' + "".join(rows) + "</dl>"
 
-    def diagram(item):
+    def diagram(item, scope, show_sources=True):
         if not item:
             return ""
-        steps = "".join(f'<li><strong>{esc(step["label"])}</strong><span>{rich(step.get("description", ""))}</span></li>' for step in item.get("steps", []))
-        loop = f'<p class="diagram-feedback">{rich(item["feedback"])}</p>' if item.get("feedback") else ""
+        variant, nodes, edges = workflow_parts(item)
+        labels = {node["id"]: node["label"] for node in nodes}
+        branch_labels = {edge["to"]: edge.get("label", "") for edge in edges if edge["from"] == "decision"}
+        rendered = []
+        for node in nodes:
+            branch = f'<span class="workflow-branch-label">{esc(branch_labels[node["id"]])}</span>' if node["id"] in branch_labels else ""
+            description = f'<span class="workflow-description">{rich(node["description"])}</span>' if node.get("description") else ""
+            branching = '<svg class="workflow-branch-arrows" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true"><path d="M500 2 V16 H250 V40 M500 16 H750 V40"/><path d="M244 34 L250 42 L256 34 M744 34 L750 42 L756 34"/></svg>' if variant == "decision" and node["id"] == "decision" else ""
+            rendered.append(f'<li class="workflow-node" data-step="{esc(node["id"])}">{branch}<strong>{esc(node["label"])}</strong>{description}{branching}</li>')
+        relationships = []
+        for edge in edges:
+            label = f' ({edge["label"]})' if edge.get("label") else ""
+            relationships.append(f'<li>{esc(labels[edge["from"]])} → {esc(labels[edge["to"]])}{esc(label)}.</li>')
+        return_path, return_label = "", ""
+        if variant == "feedback":
+            edge = next(edge for edge in edges if edge["from"] == nodes[-1]["id"])
+            start_x = round(1000 * (len(nodes) - .5) / len(nodes))
+            target_index = next(i for i, node in enumerate(nodes) if node["id"] == edge["to"])
+            end_x = round(1000 * (target_index + .5) / len(nodes))
+            return_path = f'<svg class="workflow-return" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M{start_x} 0 V28 H{end_x} V4"/><path d="M{end_x - 6} 10 L{end_x} 2 L{end_x + 6} 10"/></svg>'
+            return_label = f'<p class="workflow-return-label"><span aria-hidden="true">↺ </span><strong>{esc(edge["label"])}</strong>: {esc(labels[edge["from"]])} → {esc(labels[edge["to"]])}.</p>'
+        if variant == "decision":
+            edge = next((edge for edge in edges if edge["from"] == "fail"), None)
+            if edge:
+                return_label = f'<p class="workflow-return-label"><span aria-hidden="true">↺ </span><strong>{esc(edge["label"])}</strong>: {esc(labels["fail"])} → {esc(labels["decision"])}.</p>'
+        legacy_feedback = f'<p class="diagram-feedback">{rich(item["feedback"])}</p>' if item.get("feedback") else ""
         caption = rich(item.get("caption", ""))
-        if item.get("source_url"):
+        if show_sources and item.get("source_url"):
             caption += f' <a href="{esc(rebase(item["source_url"]))}">{esc(item.get("source_label", "Source"))}</a>'
-        return f'<figure class="process-figure"><div class="figure-title">{esc(item["title"])}</div><ol class="process-steps">{steps}</ol>{loop}<figcaption>{caption}</figcaption></figure>'
+        caption = f'<figcaption>{caption}</figcaption>' if caption else ""
+        return f'<figure class="process-figure workflow workflow--{variant}" id="{esc(scope)}-workflow" aria-labelledby="{esc(scope)}-workflow-title" aria-describedby="{esc(scope)}-workflow-relationships"><div class="figure-title" id="{esc(scope)}-workflow-title">{esc(item["title"])}</div><div class="workflow-canvas"><ol class="process-steps workflow-steps" style="--workflow-count: {len(nodes)}">{"".join(rendered)}</ol>{return_path}</div>{return_label}{legacy_feedback}{caption}<ul class="workflow-relationships sr-only" id="{esc(scope)}-workflow-relationships">{"".join(relationships)}</ul></figure>'
+
+    def timeline(item, scope, show_sources=True, show_title=True, extra_class=""):
+        if not item:
+            return ""
+        events = item["events"]
+        display_zone = ZoneInfo(item["timezone"]) if item.get("timezone") else None
+        heading_id = f"{scope}-timeline-title" if show_title else "model-releases-title"
+        heading = f'<div class="figure-title" id="{esc(heading_id)}">{esc(item["title"])}</div>' if show_title else ""
+        zone = f'<p class="timeline-zone">Times in {esc(item["timezone"])}</p>' if any(isinstance(event_time(event["at"]), datetime) for event in events) else ""
+        interval = ""
+        if item.get("interval"):
+            span = item["interval"]
+            by_id = {event["id"]: event_time(event["at"]) for event in events}
+            seconds = int((by_id[span["end"]].astimezone(timezone.utc) - by_id[span["start"]].astimezone(timezone.utc)).total_seconds())
+            hours, remainder = divmod(seconds, 3600)
+            minutes, seconds = divmod(remainder, 60)
+            duration = " ".join(f"{value} {unit}" for value, unit in ((hours, "hr"), (minutes, "min"), (seconds, "sec")) if value)
+            interval = f'<p class="timeline-interval"><strong>{duration}</strong><span>{esc(span["label"])}</span></p>'
+        common_source = events[0]["source_url"] if len({event["source_url"] for event in events}) == 1 else None
+        rendered = []
+        for event in events:
+            when = event_time(event["at"])
+            if isinstance(when, datetime):
+                when = when.astimezone(display_zone)
+            date_label = f"{calendar.month_abbr[when.month]} {when.day}, {when.year}"
+            clock = f'<span class="timeline-clock">{when:%H:%M}{f":{when.second:02d}" if when.second else ""}</span>' if isinstance(when, datetime) else ""
+            kind = event.get("event_type", "milestone")
+            detail = f'<p>{esc(event["detail"])}</p>' if event.get("detail") else ""
+            source = f'<a class="timeline-source" href="{esc(rebase(event["source_url"]))}">{esc(event.get("source_label", "Source"))}</a>' if show_sources and not common_source else ""
+            rendered.append(f'<li class="timeline-event" data-event-id="{esc(event["id"])}" data-event-type="{esc(kind)}"><time datetime="{esc(event["at"])}">{date_label}{clock}</time><div class="timeline-body"><span class="timeline-event-type">{esc(kind.replace("-", " ").capitalize())}</span><strong>{esc(event["label"])}</strong>{detail}{source}</div></li>')
+        caption = esc(item.get("caption", ""))
+        if show_sources and common_source:
+            caption += f' <a href="{esc(rebase(common_source))}">{esc(events[0].get("source_label", "Source"))}</a>'
+        caption = f'<figcaption>{caption}</figcaption>' if caption else ""
+        return f'<figure class="timeline-figure {esc(extra_class)}" aria-labelledby="{esc(heading_id)}">{heading}{zone}{interval}<ol class="timeline-events">{"".join(rendered)}</ol>{caption}</figure>'
+
+    def model_digest(module):
+        if not module:
+            return ""
+        records = sorted(module["records"], key=lambda record: record["event_date"])
+        start = calendar_date(module["coverage_start"], "coverage_start")
+        reference = f'<p class="reference-roundup">Reference roundup · {calendar.month_name[start.month]} {start.year}</p>' if module.get("reference") else ""
+        if module.get("presentation", "digest") == "timeline":
+            events = [{"id": row["id"], "at": row["event_date"], "event_type": row["event_type"], "label": f'{row["provider"]} · {row["model"]}', "detail": f'{row["change"].rstrip(".")}. {row["status"]}. {row["access"]}.', "source_url": row["source_url"], "source_label": row.get("source_label", "Source")} for row in records]
+            content = timeline({"title": module["title"], "events": events}, "model-releases", show_title=False, extra_class="model-release-timeline")
+        else:
+            rows = []
+            for row in records:
+                when = calendar_date(row["event_date"], "event_date")
+                rows.append(f'<li class="release-entry" data-release-id="{esc(row["id"])}"><div class="release-date"><time datetime="{esc(row["event_date"])}">{calendar.month_abbr[when.month]} {when.day}</time><span>{esc(row["event_type"].capitalize())}</span></div><div class="release-identity"><h3>{esc(row["model"])}</h3><p>{esc(row["provider"])}</p><a href="{esc(rebase(row["source_url"]))}">{esc(row.get("source_label", "Source"))}</a></div><p class="release-change">{esc(row["change"])}</p><div class="release-access"><strong>{esc(row["status"])}</strong><p>{esc(row["access"])}</p></div></li>')
+            content = '<ol class="release-list">' + "".join(rows) + '</ol>'
+        return f'<section class="model-releases" id="model-releases" aria-labelledby="model-releases-title"><h2 id="model-releases-title">{esc(module["title"])}</h2>{reference}{content}</section>'
 
     def story_html(story):
         category = re.sub(r"[^a-z-]", "", story.get("category_key", "general"))
         date = f'<p class="story-date">{rich(story["date_html"])}</p>' if story.get("date_html") else ""
-        source = f'<p class="source">{rich(story["sources_html"])}</p>' if story.get("sources_html") else ""
-        related = f'<p class="related">{rich(story["related_html"])}</p>' if story.get("related_html") else ""
+        show_sources = "links" not in story
+        source = f'<p class="source">{rich(story["sources_html"])}</p>' if show_sources and story.get("sources_html") else ""
+        related = f'<p class="related">{rich(story["related_html"])}</p>' if show_sources and story.get("related_html") else ""
         art = picture(story.get("figure"))
         media_class = " has-art" if art else ""
         prose = paragraphs(story["paragraphs"]) + source + related
-        explanation = diagram(story.get("diagram"))
-        figures = metrics(story.get("metrics", []), story.get("metrics_label", f'{story["title"]}: key figures'))
+        chronology = timeline(story.get("timeline"), story["id"], show_sources)
+        explanation = diagram(story.get("diagram"), story["id"], show_sources)
+        figures = metrics(story.get("metrics", []), story.get("metrics_label", f'{story["title"]}: key figures'), show_sources)
         after = f'<div class="story-followup">{paragraphs(story["after_content"])}</div>' if story.get("after_content") else ""
         video = ""
         if story.get("video"):
             v = story["video"]
             video = f'<figure class="story-film"><iframe src="{esc(v["src"])}" title="{esc(v["title"])}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe><figcaption><a href="{esc(v["url"])}">{esc(v["title"])}</a></figcaption></figure>'
+        links = '<div class="story-links">' + "".join(f'<a href="{esc(rebase(link["url"]))}">{esc(link["label"])}</a>' for link in story["links"]) + '</div>' if "links" in story else ""
         return f'''<section class="story category-{category}" id="{esc(story["id"])}" tabindex="-1" aria-labelledby="{esc(story["heading_id"])}">
 <header class="story-heading"><p class="eyebrow">{esc(story["category"])}</p><h2 id="{esc(story["heading_id"])}">{esc(story["title"])}</h2>{date}</header>
 <div class="story-layout{media_class}"><div class="story-copy">{prose}</div>{art}</div>
-{explanation}{after}{figures}{video}
+{chronology}{explanation}{after}{figures}{video}{links}
 </section>'''
 
     nav = []
@@ -187,13 +490,15 @@ def render_issue(data, output_path=None):
         f'<li><a href="#{esc(story["id"])}">{esc(story.get("nav_label", story["category"]))}</a></li>'
         for story in data["stories"]
     ]
+    if model_releases:
+        topics.append('<li><a href="#model-releases">Model releases</a></li>')
     if data.get("briefs"):
         topics.append('<li><a href="#briefs-title">In brief</a></li>')
-    if data.get("takeaways"):
+    if data.get("takeaways") and data.get("show_takeaways", True):
         topics.append('<li><a href="#takeaways-title">Takeaways</a></li>')
     contents = '<nav class="issue-contents" aria-label="In this issue"><span>In this issue</span><ul>' + "".join(topics) + '</ul></nav>'
     takeaways = ""
-    if data.get("takeaways"):
+    if data.get("takeaways") and data.get("show_takeaways", True):
         items = "".join(f"<li>{rich(item)}</li>" for item in data["takeaways"])
         note = f'<p class="reporting-note">{rich(data["takeaways_note"])}</p>' if data.get("takeaways_note") else ""
         takeaways = f'<section class="issue-takeaways" aria-labelledby="takeaways-title"><h2 id="takeaways-title">Engineering takeaways</h2><ul>{items}</ul>{note}</section>'
@@ -208,7 +513,7 @@ def render_issue(data, output_path=None):
     method = data.get("research_method")
     if method:
         notes += f'<details class="research-method" id="{esc(method.get("id", "research-method"))}"><summary>{esc(method["title"])}</summary>{paragraphs(method["paragraphs"])}</details>'
-    notes_section = f'<section class="reporting-notes" aria-labelledby="reporting-title"><h2 id="reporting-title">Sources and reporting notes</h2>{notes}</section>' if notes else ""
+    notes_section = f'<section class="reporting-notes" aria-labelledby="reporting-title"><h2 id="reporting-title">Sources and reporting notes</h2>{notes}</section>' if notes and data.get("show_reporting_notes", True) else ""
     social = []
     def meta(attr, key, value):
         social.append(f'<meta {attr}="{key}" content="{esc(value)}">')
@@ -231,13 +536,14 @@ def render_issue(data, output_path=None):
         "page_title":esc(data["title"] + " | Common DevOps"), "description":esc(data["description"]),
         "canonical":esc(data["canonical"]), "social_metadata":"\n".join(social),
         "robots_metadata":'<meta name="robots" content="noindex, nofollow">' if draft else "",
-        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=2",
-        "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=2",
+        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=3",
+        "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=3",
         "draft_banner":'<aside class="draft-banner">Production rehearsal · Sample content · Not a published issue</aside>' if draft else "",
         "archive_url":esc(rebase("../../")), "issue":esc(data["issue"]), "month":esc(data["month"]), "year":esc(data["year"]),
         "title_html":rich(data.get("title_html", esc(data["title"]))), "deck":esc(data["deck"]), "cover":picture(data.get("cover"), cover=True),
         "navigation":"\n".join(nav), "contents":contents, "intro":paragraphs(data["intro"]), "stories":"\n".join(story_html(s) for s in data["stories"]),
-        "briefs":briefs, "takeaways":takeaways, "reporting_notes":notes_section,
+        "model_releases":model_digest(model_releases), "briefs":briefs, "takeaways":takeaways, "reporting_notes":notes_section,
+        "footer":f'<footer class="shell footer"><strong>Common DevOps</strong><a href="{esc(rebase("../../"))}">Newsletter archive</a><a href="#top">Back to top ↑</a></footer>' if data.get("show_footer", True) else "",
     }
     return Template(TEMPLATE.read_text(encoding="utf-8")).substitute(context)
 

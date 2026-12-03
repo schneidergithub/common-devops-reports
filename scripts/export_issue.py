@@ -94,7 +94,10 @@ def server():
 
 
 def source_files(source, page, data):
-    files = {source, page, PRINT_CSS, SHARE_TEMPLATE, ROOT / "assets/newsletter.css", ROOT / "templates/issue.html", Path(__file__).resolve()}
+    files = {source, page, PRINT_CSS, SHARE_TEMPLATE, ROOT / "assets/newsletter.css", ROOT / "templates/issue.html", ROOT / "scripts/build_issue.py", Path(__file__).resolve()}
+    reference_issue = data.get("model_releases", {}).get("source_issue")
+    if reference_issue:
+        files.add(ROOT / "content/issues" / f"{reference_issue}.json")
     images = [data.get("cover")] + [story.get("figure") for story in data["stories"]]
     for image in images:
         if image:

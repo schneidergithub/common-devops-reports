@@ -5,7 +5,7 @@ The release checks cover the changed newsletter and archive behavior. They do no
 ## Static publication gate
 
 ```sh
-python3 scripts/test_check_site.py
+python3 -m unittest discover -s scripts -p 'test_*.py'
 python3 scripts/check_site.py --output tmp/qa/static-results.json
 ```
 
@@ -60,11 +60,11 @@ Retain the source commit, artifact hashes, proof paths, reviewer role, observed 
 | --- | --- |
 | Boundaries and hierarchy | An article has a clear boundary. Its figure, metric group, and next article do not create a stack of rules around the same transition. Heading, body, caption, and source have distinct emphasis. |
 | Editorial economy | Each figure answers a reader question. Prose, steps, captions, and metric groups do not repeat the same complete explanation without a separate purpose. |
-| Reading units | Headings stay with useful opening text; figures stay with captions and near the text introducing them. A short takeaway group stays with its heading when it fits. |
-| PDF flow | Page transitions preserve context. Metric columns reflect the number of values. No avoidable blank column, detached caption, clipped label, or stranded final takeaway remains. |
+| Reading units | Headings stay with useful opening text; figures stay with captions and near the text introducing them. The public issue ends each feature with two concise source links; supporting notes remain in the repository when the issue display flags disable them. |
+| PDF flow | Page transitions preserve context. Metric columns reflect the number of values. No avoidable blank column, detached caption, clipped label, or stranded source row remains. |
 | Visual meaning | Sequence, decision branches, and feedback connections match the source. Timeline order and date precision are correct; proportional spacing represents elapsed time only when the axis actually uses that scale. |
 | Accessibility | Labels remain readable at narrow widths and enlarged text sizes. Text equivalents convey each relationship. Grayscale preserves meaning through labels, structure, or shape. PDF text remains selectable. |
-| Artwork | The crop, caption, and placement support the story. Essential meaning is available outside small text embedded in artwork. |
+| Artwork and color | The crop, caption, and placement support the story. Preserve approved illustrations and useful brand/category/figure colors while simplifying separators. Essential meaning is available outside small embedded text and without relying on color alone. |
 
 Compare revisions with equivalent content and body type size. Record changes in scroll height or PDF page count as observations; accept the composition on readability and information value.
 
@@ -77,7 +77,8 @@ Run these focused reader exercises when the relevant component is present:
 - Find the month's model releases from the opening, then identify one model's change, event date, availability, and source.
 - Explain the incident sequence or workflow from the graphic, including its branch or feedback path.
 - Follow a statistic or timeline event to its evidence and confirm its units, scope, and date.
-- Read across each PDF page transition and finish the engineering takeaways with their section context intact.
+- Read across each PDF page transition and follow each feature’s two source links to the primary and supporting records.
+- Confirm restored artwork loads in web and print, useful color accents remain, and disabled notes/takeaways/footer are absent from the public issue.
 
 Record observed answers and navigation results. Keep **functional acceptance** and **editorial/visual acceptance** as separate dispositions; both must pass for release. Label AI-assisted reviews accurately. An absent relevant component is recorded as not applicable; an uninspected artifact remains pending. Resolve readability, meaning, and page-flow defects before accepting the increment.
 

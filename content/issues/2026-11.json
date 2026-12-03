@@ -7,7 +7,7 @@
   "title": "A fake security update ran on nearly 3,000 servers",
   "title_html": "A fake security update ran on <span>nearly 3,000</span> servers",
   "deck": "The fake cPGuard update used administrator privileges to collect SSH keys and database passwords.",
-  "description": "A compromised security update, Microsoft 365 resilience lessons, and our Terminal-Bench-Science research contribution.",
+  "description": "A compromised security update, Microsoft 365 resilience lessons, five model releases, and our Terminal-Bench-Science research contribution.",
   "canonical": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/",
   "updated": "2026-12-03",
   "cover": {
@@ -35,7 +35,7 @@
     }
   ],
   "intro": [
-    "This month: a compromised security update, a cascading Microsoft 365 outage, and our contribution to scientific AI evaluation. Each story examines the systems that engineers depend on—and how to test them."
+    "This month: a compromised security update, a cascading Microsoft 365 outage, five model releases, and our contribution to scientific AI evaluation."
   ],
   "stories": [
     {
@@ -56,24 +56,29 @@
         "steps": [
           {
             "label": "Billing server compromised",
-            "description": "The attacker gained access to the licensing infrastructure."
+            "description": "The attacker gained access to the licensing infrastructure.",
+            "id": "billing"
           },
           {
             "label": "Update key stolen",
-            "description": "The key granted access to update storage."
+            "description": "The key granted access to update storage.",
+            "id": "key"
           },
           {
             "label": "Malicious update published",
-            "description": "Customer servers received the attacker’s package."
+            "description": "Customer servers received the attacker’s package.",
+            "id": "update"
           },
           {
             "label": "Servers ran the update as root",
-            "description": "The script collected server credentials."
+            "description": "The script collected server credentials.",
+            "id": "execution"
           }
         ],
         "caption": "The stolen key turned a trusted update channel into the route to customer servers.",
         "source_url": "https://opsshield.com/notice/security-incident-disclosure-servermanage.html",
-        "source_label": "OPSSHIELD disclosure · November 3"
+        "source_label": "OPSSHIELD disclosure · November 3",
+        "variant": "sequence"
       },
       "metrics_label": "cPGuard malicious-update impact",
       "metrics": [
@@ -81,6 +86,16 @@
           "value": "About 2,950",
           "label": "Customer servers that ran the malicious update",
           "note": "Execution window: November 2, 2026 · 02:08–03:20 UTC."
+        }
+      ],
+      "links": [
+        {
+          "label": "OPSSHIELD disclosure",
+          "url": "https://opsshield.com/notice/security-incident-disclosure-servermanage.html"
+        },
+        {
+          "label": "Security evidence",
+          "url": "https://github.com/schneidergithub/common-devops-reports/blob/main/docs/editorial/2026-11-source-register.md#security-incident"
         }
       ]
     },
@@ -90,17 +105,12 @@
       "title": "How a gateway failure spread across Microsoft 365",
       "category": "Reliability",
       "category_key": "reliability",
-      "date_html": "Impact: <time datetime=\"2026-11-12\">November 12</time>–<time datetime=\"2026-11-13\">13, 2026</time> · Closed November 14",
+      "date_html": "Impact: <time datetime=\"2026-11-12\">November 12</time>–<time datetime=\"2026-11-13\">13, 2026</time>",
       "paragraphs": [
         "Microsoft says a Windows defect in Exchange Online’s gateways interrupted mailbox access and delayed messages across Microsoft 365. Failures spread worldwide in about two hours.",
-        "All queued enterprise messages were delivered; some messages sent to consumer mailboxes inactive for more than 30 days expired. Microsoft closed the incident on November 14 after monitoring."
+        "All queued enterprise messages were delivered; some messages sent to consumer mailboxes inactive for more than 30 days expired."
       ],
       "metrics": [
-        {
-          "value": "23 hr 50 min",
-          "label": "Active customer disruption",
-          "note": "November 12, 16:20 to November 13, 16:10 UTC."
-        },
         {
           "value": "More than 80%",
           "label": "North American gateways unresponsive at peak",
@@ -111,24 +121,106 @@
         "title": "How rerouting amplified the outage",
         "steps": [
           {
+            "id": "load",
             "label": "Less capacity, more traffic",
             "description": "Routine updates removed nearly 14% of gateway capacity. Redirected Teams traffic and peak demand added load."
           },
           {
-            "label": "Gateway defect exposed",
-            "description": "The increased load triggered a Windows defect on newer gateway hardware."
+            "id": "failure",
+            "label": "Gateway failures",
+            "description": "The extra load triggered a Windows defect on newer gateway hardware."
           },
           {
-            "label": "Traffic moved to remaining gateways",
-            "description": "Automatic rerouting moved requests off failed gateways."
+            "id": "reroute",
+            "label": "Traffic reroutes",
+            "description": "Requests moved to the remaining gateways."
           }
         ],
-        "feedback": "<strong>The feedback loop:</strong> rerouted traffic increased load on the gateways still serving requests.",
         "caption": "Microsoft’s load tests used older machines with fewer cores and different traffic conditions.",
         "source_url": "https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf",
-        "source_label": "Microsoft report · November 20 (PDF hosted by 365fanatic)"
+        "source_label": "Microsoft report · November 20 (PDF hosted by 365fanatic)",
+        "variant": "feedback",
+        "connections": [
+          {
+            "from": "load",
+            "to": "failure",
+            "label": "Exposes the defect"
+          },
+          {
+            "from": "failure",
+            "to": "reroute",
+            "label": "Moves requests"
+          },
+          {
+            "from": "reroute",
+            "to": "load",
+            "label": "Adds load"
+          }
+        ]
       },
-      "metrics_label": "Microsoft 365 active disruption and gateway impact"
+      "metrics_label": "Microsoft 365 gateway impact",
+      "timeline": {
+        "title": "Incident timeline",
+        "timezone": "UTC",
+        "events": [
+          {
+            "id": "impact",
+            "at": "2026-11-12T16:20:00Z",
+            "event_type": "impact",
+            "label": "Customer disruption begins",
+            "source_url": "https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf#page=5",
+            "source_label": "Microsoft report, page 5"
+          },
+          {
+            "id": "recovery",
+            "at": "2026-11-13T16:10:00Z",
+            "event_type": "recovery",
+            "label": "Active customer impact ends",
+            "detail": "Monitoring and mail-backlog recovery continued.",
+            "source_url": "https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf#page=5",
+            "source_label": "Microsoft report, page 5"
+          },
+          {
+            "id": "closure",
+            "at": "2026-11-14T04:15:00Z",
+            "event_type": "closure",
+            "label": "Incident declared resolved",
+            "detail": "Extended monitoring confirmed service stability.",
+            "source_url": "https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf#page=5",
+            "source_label": "Microsoft report, page 5"
+          },
+          {
+            "id": "report",
+            "at": "2026-11-20",
+            "event_type": "report-publication",
+            "label": "Post-incident report published",
+            "source_url": "https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf#page=1",
+            "source_label": "Microsoft report, page 1"
+          }
+        ],
+        "interval": {
+          "start": "impact",
+          "end": "recovery",
+          "label": "Active customer disruption"
+        }
+      },
+      "links": [
+        {
+          "label": "Microsoft incident report",
+          "url": "https://www.365fanatic.com/wp-content/uploads/2026/11/postincidentreport-mo1550821.pdf"
+        },
+        {
+          "label": "Incident evidence",
+          "url": "https://github.com/schneidergithub/common-devops-reports/blob/main/docs/editorial/2026-11-source-register.md#microsoft-365-incident"
+        }
+      ],
+      "figure": {
+        "src": "assets/outage-global-color-icons.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "World map with arcs extending from North America, above symbols for email, meetings, and documents.",
+        "caption": "One infrastructure failure affected mail, meetings, and documents."
+      }
     },
     {
       "id": "terminal-bench-science",
@@ -144,8 +236,7 @@
       ],
       "after_content": [
         "Our December 3 snapshot captured 230 discussion comments and 41 automated job-analysis summaries.",
-        "The 124 trial entries with reported costs totaled <strong>$569.47</strong>.",
-        "<a href=\"#research-method\">Research data and counting method</a>"
+        "The 124 trial entries with reported costs totaled <strong>$569.47</strong>."
       ],
       "video": {
         "src": "https://www.youtube.com/embed/Qt2BdoXe4QI",
@@ -157,20 +248,24 @@
         "steps": [
           {
             "label": "Find the original studies",
-            "description": "Retrieve the relevant papers."
+            "description": "Retrieve the relevant papers.",
+            "id": "papers"
           },
           {
             "label": "Apply the inclusion rules",
-            "description": "Select the eligible comparisons."
+            "description": "Select the eligible comparisons.",
+            "id": "selection"
           },
           {
             "label": "Calculate the group differences",
-            "description": "Reconstruct the effect sizes."
+            "description": "Reconstruct the effect sizes.",
+            "id": "effect-sizes"
           }
         ],
         "caption": "The workflow connects original research papers to a reproducible calculation.",
         "source_url": "https://github.com/harbor-framework/terminal-bench-science/pull/1513",
-        "source_label": "MDD Executive Function contribution"
+        "source_label": "MDD Executive Function contribution",
+        "variant": "sequence"
       },
       "metrics_label": "MDD Executive Function development record",
       "metrics": [
@@ -181,7 +276,24 @@
           "source_url": "https://github.com/harbor-framework/terminal-bench-science/pull/1513",
           "source_label": "Pull request #1513"
         }
-      ]
+      ],
+      "links": [
+        {
+          "label": "Merged pull request",
+          "url": "https://github.com/harbor-framework/terminal-bench-science/pull/1513"
+        },
+        {
+          "label": "Research data and method",
+          "url": "https://github.com/schneidergithub/common-devops-reports/blob/main/docs/editorial/2026-11-source-register.md#research-metrics-and-correction"
+        }
+      ],
+      "figure": {
+        "src": "assets/terminal-bench-science-book-of-criticisms.jpg",
+        "width": 1536,
+        "height": 1024,
+        "alt": "Five smiling men and two frowning androids watch a tiny blue robot type at a burning computer. The men have green checks, the androids have red Xs, and one holds a thick Book of Criticisms.",
+        "caption": "Review examines the reasoning behind a result."
+      }
     }
   ],
   "briefs": [],
@@ -209,5 +321,106 @@
     "href": "common-devops-november-2026-current.pdf",
     "label": "Download current PDF"
   },
-  "share_subtitle": "Update security. Resilience testing. Scientific evaluation."
+  "share_subtitle": "Update security. Resilience testing. Scientific evaluation.",
+  "model_releases": {
+    "title": "Model releases in November",
+    "coverage_start": "2026-11-01",
+    "coverage_end": "2026-11-30",
+    "presentation": "digest",
+    "records": [
+      {
+        "id": "gpt-6-cyber",
+        "event_date": "2026-11-05",
+        "event_type": "release",
+        "provider": "OpenAI",
+        "model": "GPT-6 Cyber",
+        "change": "Vulnerability discovery and patch development, with stronger adherence to the researcher’s authorized scope.",
+        "status": "Limited release",
+        "access": "API and Codex for selected approved Daybreak Red customers",
+        "source_url": "https://openai.com/index/introducing-gpt-6-cyber/",
+        "source_label": "OpenAI announcement",
+        "announcement_date": "2026-11-05",
+        "availability_date": "2026-11-05",
+        "source_publication_date": "2026-11-05",
+        "verified_on": "2026-12-03"
+      },
+      {
+        "id": "claude-fable-5-2",
+        "event_date": "2026-11-09",
+        "event_type": "release",
+        "provider": "Anthropic",
+        "model": "Claude Fable 5.2",
+        "change": "Improved coding, reasoning, and vision, with lower standard token prices.",
+        "status": "Available",
+        "access": "Claude apps, Claude Code, API, and cloud platforms",
+        "source_url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+        "source_label": "Anthropic announcement",
+        "announcement_date": "2026-11-09",
+        "availability_date": "2026-11-09",
+        "source_publication_date": "2026-11-09",
+        "verified_on": "2026-12-03"
+      },
+      {
+        "id": "claude-mythos-5-2",
+        "event_date": "2026-11-09",
+        "event_type": "release",
+        "provider": "Anthropic",
+        "model": "Claude Mythos 5.2",
+        "change": "The Fable 5.2 model with safeguards configured for verified cybersecurity and life-sciences research.",
+        "status": "Verification required",
+        "access": "Cyber and Life Sciences Verification Programs",
+        "source_url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+        "source_label": "Anthropic announcement",
+        "announcement_date": "2026-11-09",
+        "availability_date": "2026-11-09",
+        "source_publication_date": "2026-11-09",
+        "verified_on": "2026-12-03"
+      },
+      {
+        "id": "gpt-6-2-astra",
+        "event_date": "2026-11-17",
+        "event_type": "release",
+        "provider": "OpenAI",
+        "model": "GPT-6.2 Astra",
+        "change": "Improved professional outputs, coding, and scientific research, with lower token prices than GPT-6 Astra.",
+        "status": "API available; app preview",
+        "access": "OpenAI API; ChatGPT Work and Codex desktop",
+        "source_url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+        "source_label": "OpenAI announcement",
+        "announcement_date": "2026-11-17",
+        "availability_date": "2026-11-17",
+        "source_publication_date": "2026-11-17",
+        "verified_on": "2026-12-03",
+        "verification_sources": [
+          "https://help.openai.com/en/articles/9624314-model-release-notes",
+          "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+          "https://openai.com/news/product-releases/?display=list"
+        ]
+      },
+      {
+        "id": "gpt-6-2-sol",
+        "event_date": "2026-11-17",
+        "event_type": "release",
+        "provider": "OpenAI",
+        "model": "GPT-6.2 Sol",
+        "change": "More efficient everyday coding and multistep agent workflows; keeps GPT-6.1 Sol’s standard API token prices.",
+        "status": "API available; app preview",
+        "access": "OpenAI API; ChatGPT Work and Codex desktop",
+        "source_url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+        "source_label": "OpenAI announcement",
+        "announcement_date": "2026-11-17",
+        "availability_date": "2026-11-17",
+        "source_publication_date": "2026-11-17",
+        "verified_on": "2026-12-03",
+        "verification_sources": [
+          "https://help.openai.com/en/articles/9624314-model-release-notes",
+          "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+          "https://openai.com/news/product-releases/?display=list"
+        ]
+      }
+    ]
+  },
+  "show_takeaways": false,
+  "show_reporting_notes": false,
+  "show_footer": false
 }

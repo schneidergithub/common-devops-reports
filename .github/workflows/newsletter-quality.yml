@@ -52,7 +52,7 @@ jobs:
           python scripts/export_issue.py content/issues/2026-11.json --output-dir tmp/exports/2026-11 --browser-executable "$NEWSLETTER_BROWSER"
       - name: Check generated issue and internal references
         run: |
-          python scripts/test_check_site.py
+          python -m unittest discover -s scripts -p 'test_*.py'
           python scripts/build_issue.py content/issues/2026-11.json --check
           python scripts/check_site.py --output tmp/qa/static-results.json
           python scripts/audit_pr1513_metrics.py reports/2026-11/pr1513-evidence-2026-12-03.json > tmp/qa/research-audit.json
