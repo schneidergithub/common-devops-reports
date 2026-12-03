@@ -51,13 +51,15 @@ class Document(HTMLParser):
             self.meta[name] = attrs.get("content", "")
             if name in {"og:image", "twitter:image"} and attrs.get("content"):
                 self.references.append((attrs["content"], tag))
-        if tag == "link" and "canonical" in attrs.get("rel", "").split():
+        canonical_link = tag == "link" and "canonical" in attrs.get("rel", "").split()
+        if canonical_link:
             self.canonical = attrs.get("href", "")
         if tag == "img" and "alt" not in attrs:
             self.images_without_alt += 1
         for name in ("href", "src", "poster"):
             if attrs.get(name):
-                self.references.append((attrs[name], tag))
+                kind = "link:canonical" if canonical_link and name == "href" else tag
+                self.references.append((attrs[name], kind))
         if attrs.get("srcset"):
             for value in attrs["srcset"].split(","):
                 if value.strip():
@@ -165,9 +167,18 @@ def check(root: Path, pages: list[Path], *, check_build: bool = True):
                 errors.append(f"{name}: heading level jumps from h{before} to h{after}")
         if doc.images_without_alt:
             errors.append(f"{name}: {doc.images_without_alt} image(s) lack an alt attribute")
+        # A noindex preview may name its intended publication URL before that
+        # issue exists. This applies only to canonical metadata in the ignored
+        # preview directories, never to navigation, artwork, or published pages.
+        robots = set(re.split(r"[,\s]+", doc.meta.get("robots", "").lower()))
+        draft_preview = "noindex" in robots and any(
+            page.is_relative_to(root / folder) for folder in ("tmp", "_build")
+        )
         for reference, tag in doc.references:
             if reference.lower().startswith("javascript:"):
                 errors.append(f"{name}: JavaScript URL in {tag}")
+            if tag == "link:canonical" and draft_preview:
+                continue
             check_reference(page, reference)
 
     # Styles are included because missing fonts/background assets can remain
