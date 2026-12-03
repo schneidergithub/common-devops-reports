@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "issue": "2026-11",
-  "generated_at_utc": "2026-12-03T22:31:07.756113+00:00",
+  "generated_at_utc": "2026-12-03T22:46:47.833966+00:00",
   "browser_version": "158.0.8127.88",
   "source_sha256": {
-    "assets/newsletter-print.css": "f202d46fb9c28e75d72d8a1f4dbd7f6bd4e5d692c2682c90f6ab7aca59c1240d",
-    "assets/newsletter.css": "6a4d98eae484fd049e721dfd1ab7478a9151cf85da94ec335a93684834223b9c",
+    "assets/newsletter-print.css": "839d8fdc415f21a987116eed9a310b4ddf31e8c4041bcc75e152a3216914693a",
+    "assets/newsletter.css": "d51ae4d1387b5068ee6ad0263315c4d249f0976c95a4dcbfbd7c6e46e23ed508",
     "content/issues/2026-11.json": "4b6928f51a1724c3f76e51a31ffdb3e4b71836a398dc9dd9288be443e938675f",
     "reports/2026-11/assets/fake-update-cover.jpg": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122",
     "reports/2026-11/assets/fake-update-phone.jpg": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500",
     "reports/2026-11/assets/outage-global-color-icons.jpg": "5eaca9a62da4ae85702b8aa961d61268d6959b4ce90cef5944862443633f59be",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
-    "reports/2026-11/index.html": "c81b0daa5af19d8ce4a5833f4accefc1a506b0817033d9d036f4a740e98c021f",
-    "scripts/build_issue.py": "b260fcbd4b9f27c9a8b82990728f1cab9cf1669a652431843ca4c490c6e99129",
+    "reports/2026-11/index.html": "4238b202b4d878a4065b144cf8faec81d58a1c07a663c5c6a1b4f8b6fe46059a",
+    "scripts/build_issue.py": "d4f59922fb905b732ce924c2449adc0ce25124e9556ec3a6c35d2b3fd4759dad",
     "scripts/export_issue.py": "55e8a15f7c9904167284c2293c1cc73e78e6319620664deee9766f87d72eacae",
     "templates/issue.html": "7806202d49090bca77a6a51458e1bdd7a2cfcfbec3ca3d35eb13c857b66138dc",
     "templates/share.html": "7d3ecc7cb107226211583243ebc9dcdb4bb8cfae4b825498443b0e43cdfc18a6"
@@ -24,12 +24,12 @@
     "local_preview_links": 0,
     "blank_text_pages": []
   },
-  "source_revision": "e6ffc6c2c65cdd19ac2a49ec1872eae5798024f1",
-  "workflow_run": 47218164292,
+  "source_revision": "f447ce1c51d2d059e634b966de981cee9b83edf4",
+  "workflow_run": 47220887087,
   "artifacts": {
     "reports/2026-11/common-devops-november-2026-current.pdf": {
       "bytes": 1014751,
-      "sha256": "ffc2e97ffd7e1c9d20af2c1fe9cec6a5c3f5a67b5b8ace3d3bacac7a37531281"
+      "sha256": "311134ee263cb231c509d7f0655398232d69e84afbbabf3064e0ac3e2df72d3a"
     },
     "reports/2026-11/assets/november-share-v3.png": {
       "bytes": 371149,
@@ -39,14 +39,14 @@
   "visual_review": {
     "status": "accepted",
     "reviewer": "AI-assisted editorial, art direction, frontend and independent QA review",
-    "reviewed_at_utc": "2026-12-03T22:34:20.748500+00:00",
+    "reviewed_at_utc": "2026-12-03T22:50:44.539625+00:00",
     "notes": [
-      "Inspected every published PDF page; final page 1 is pixel-identical to the inspected first candidate, and final pages 2–4 were reinspected after print grouping fixes.",
-      "Restored Microsoft and TBS illustrations, native mobile cover crop, category colors, tinted workflows, and print brand colors are visible and readable.",
-      "Public takeaways, reporting notes, counting-method disclosure and repeated footer are absent; each feature ends with two concise source links.",
-      "Microsoft metric and source row stay together; model digest heading and all five release records stay together.",
-      "Reviewed desktop, 320/375 px, 200% text, new component captures, grayscale figure proofs and sharing image. Labels, chronology and feedback relationships remain clear.",
-      "PDF has 4 pages, 18 links, no local preview URLs and no blank text pages. Sharing image hash is unchanged from the inspected Sprint 5 proof."
+      "All four published PDF pages render pixel-identically to the accepted Sprint 6 PDF using the same renderer and settings. The restored illustrations and colors are preserved.",
+      "Public takeaways, reporting notes, counting-method disclosure and repeated footer remain absent; each feature ends with two concise source links.",
+      "Independent QA inspected all five draft PDF pages, affected page transitions, 320/375 px and 200% text, grayscale and sharing proofs.",
+      "The small comparison now keeps its title, basis, three records, caption and source together. Words and identifiers remain intact on narrow and enlarged views.",
+      "The named comparison scroll region has visible keyboard focus and reaches the Decision column with no page-wide horizontal overflow.",
+      "Published PDF: four pages, eighteen links, no local preview URLs and no blank text pages. Sharing image hash is unchanged from the accepted proof."
     ]
   }
 }
