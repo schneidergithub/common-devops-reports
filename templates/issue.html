@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$page_title</title>
+<meta name="description" content="$description">
+<link rel="canonical" href="$canonical">
+$social_metadata
+$robots_metadata
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;family=Inter:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="$stylesheet">
+</head>
+<body class="newsletter" id="top">
+<a class="skip" href="#cover-title">Skip to the report headline</a>
+$draft_banner
+<header class="opening">
+  <div class="bar"><div class="shell bar-inner">
+    <a class="wordmark" href="$archive_url" aria-label="Common DevOps newsletter archive">Common <span>DevOps</span></a>
+    <time class="issue-date" datetime="$issue"><span class="issue-month">$month</span> <span class="issue-year">$year</span></time>
+  </div></div>
+  <div class="cover shell">
+    <div class="cover-text">
+      <h1 id="cover-title" tabindex="-1">$title_html</h1>
+      <p class="deck">$deck</p>
+    </div>
+    $cover
+  </div>
+</header>
+<main class="shell" id="main-content"><article>
+  <nav class="issue-nav" aria-label="Report navigation">$navigation</nav>
+  <div class="issue-intro">$intro</div>
+  <div class="stories">$stories</div>
+$briefs
+$takeaways
+$reporting_notes
+</article></main>
+<footer class="shell footer"><strong>Common DevOps</strong><a href="$archive_url">Newsletter archive</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
