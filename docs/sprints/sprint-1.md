@@ -41,7 +41,22 @@ Completed checks:
 
 The static pass checked 51 internal file and fragment references, found no broken targets, and passed `git diff --check`. The cost calculation was independently reproduced from the original table excerpts.
 
-Release candidate: the implementation is ready for the existing GitHub Pages workflow. Live visual, navigation, and evidence-download verification follows deployment; the roadmap will retain the final release receipt.
+## Release and sprint closure
+
+Status: NL-01 through NL-05 completed and deployed on December 3, 2026. The AI-assisted QA closeout found no remaining blocker to the Sprint 1 acceptance criteria.
+
+- [PR #22](https://github.com/schneidergithub/common-devops-reports/pull/22) merged the increment.
+- Deployed commit: `320c6ba7c72dcc15e80b9a9f119976d36e7d10f2`.
+- [GitHub Pages run 47189006267](https://github.com/schneidergithub/common-devops-reports/actions/runs/47189006267) completed successfully.
+- [Live November issue](https://www.aaronschneider.org/common-devops-reports/reports/2026-11/) shows the corrected reporting, introduction, takeaways, and source notes.
+
+Live verification confirmed the desktop layout at a 1363-pixel viewport, no horizontal overflow, all three images loaded, the research-method disclosure expanded correctly, and navigation worked from November to October to September and back. The [public evidence endpoint](https://www.aaronschneider.org/common-devops-reports/reports/2026-11/pr1513-evidence-2026-12-03.json) loaded as `application/json` with the December 3 collection timestamp.
+
+Verification limits: the browser's download-event wait timed out, so successful operation of the download control was not confirmed independently of the working evidence URL. The available browser controls did not provide a narrower viewport; mobile rendering was not verified. Broader responsive, keyboard, zoom, and contrast checks remain in Sprint 2.
+
+The original November Markdown and PDF remain historical exports of the earlier edition. This release updates the maintained website; synchronized print/PDF output remains in the later roadmap.
+
+The sprint used asynchronous planning, implementation checkpoints, independent SME review, QA, release verification, and this retrospective. These were AI-assisted working reviews, not a meeting with external human participants. Sprint 2 has not started.
 
 ## Retrospective
 
