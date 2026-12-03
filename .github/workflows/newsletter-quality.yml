@@ -46,6 +46,10 @@ jobs:
               env.write(f'NEWSLETTER_BROWSER={browser}\n')
           print(f'Using runner browser: {browser}')
           PY
+      - name: Export the maintained issue and sharing preview
+        run: |
+          python scripts/build_issue.py content/issues/2026-11.json --check
+          python scripts/export_issue.py content/issues/2026-11.json --output-dir tmp/exports/2026-11 --browser-executable "$NEWSLETTER_BROWSER"
       - name: Check generated issue and internal references
         run: |
           python scripts/test_check_site.py
@@ -59,6 +63,8 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: newsletter-quality-${{ github.sha }}
-          path: tmp/qa/
+          path: |
+            tmp/qa/
+            tmp/exports/
           if-no-files-found: error
           retention-days: 14

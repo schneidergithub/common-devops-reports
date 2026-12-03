@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title | Common DevOps preview</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+* { box-sizing: border-box; }
+html, body { width: 1200px; height: 630px; margin: 0; }
+body { font-family: Arial, "Liberation Sans", sans-serif; background: #191d24; color: #faf8f5; }
+.preview { display: grid; grid-template-columns: 710px 490px; width: 1200px; height: 630px; overflow: hidden; }
+.copy { display: flex; flex-direction: column; padding: 42px 48px; min-width: 0; }
+.brand { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 19px; border-bottom: 1px solid #626b7b; }
+.wordmark { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -.7px; white-space: nowrap; }
+.wordmark span { color: #aac3ff; }
+.issue { margin: 0; color: #d4dae4; font-size: 17px; line-height: 1.3; text-align: right; }
+h1 { margin: 30px 0 0; font-size: 56px; line-height: 1.06; font-weight: 800; letter-spacing: -1.9px; overflow-wrap: normal; }
+.subtitle { margin: 23px 0 0; padding-left: 15px; border-left: 3px solid #aac3ff; color: #d4dae4; font-size: 21px; line-height: 1.45; }
+.destination { margin: auto 0 0; padding-top: 20px; font-size: 13px; line-height: 1.4; color: #aac3ff; overflow-wrap: anywhere; }
+.destination a { color: inherit; text-decoration: none; }
+.art { margin: 0; width: 490px; height: 630px; }
+.art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.art-empty { display: flex; align-items: center; justify-content: center; background: #263348; color: #aac3ff; padding: 40px; font-size: 40px; font-weight: 700; }
+</style>
+</head>
+<body>
+<main class="preview" aria-label="Common DevOps issue preview">
+  <section class="copy">
+    <div class="brand"><p class="wordmark">Common <span>DevOps</span></p><p class="issue">$issue_label</p></div>
+    <h1>$title</h1>
+    <p class="subtitle">$subtitle</p>
+    <p class="destination"><a href="$canonical">$display_url</a></p>
+  </section>
+  $art
+</main>
+</body>
+</html>

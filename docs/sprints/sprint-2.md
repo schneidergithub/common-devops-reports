@@ -2,7 +2,7 @@
 
 Date: December 3, 2026.
 
-Status: implementation and review in progress.
+Status: complete and deployed.
 
 ## Planning
 
@@ -14,10 +14,10 @@ Stakeholder feedback added a writing constraint: use direct prose and place deta
 
 | Story | Increment | Status |
 | --- | --- | --- |
-| NL-06 Visual style | Documented type, spacing, reading width, captions, links, and category accents | In progress |
-| NL-07 Reusable template | Content-driven issue generation with optional Lab, brief items, metrics, sources, and navigation | In progress |
-| NL-08 Accessible reading | 320/375/768/1280 viewport checks, keyboard focus, enlarged text, contrast, and readable visual equivalents | In progress |
-| NL-09 Archive compatibility | Shared navigation and scoped improvements preserving September/October context, assets, downloads, and anchors | In progress |
+| NL-06 Visual style | Documented type, spacing, reading width, captions, links, and category accents | Done |
+| NL-07 Reusable template | Content-driven issue generation with optional Lab, brief items, metrics, sources, and navigation | Done |
+| NL-08 Accessible reading | 320/375/768/1280 viewport checks, keyboard focus, enlarged text, contrast, and readable visual equivalents | Done |
+| NL-09 Archive compatibility | Shared navigation and scoped improvements preserving September/October context, assets, downloads, and anchors | Done |
 
 ## Implementation checkpoints
 
@@ -27,4 +27,10 @@ The quality workflow uses read-only repository permissions and pinned GitHub Act
 
 ## Review, release, and retrospective
 
-Pending the completed increment and observed QA results.
+[PR 23](https://github.com/schneidergithub/common-devops-reports/pull/23) merged as `4da13e5961ea7e697af80b421e7c0f488512a259`. [GitHub Pages deployment 47200321873](https://github.com/schneidergithub/common-devops-reports/actions/runs/47200321873) succeeded.
+
+The [final candidate quality run 47199358373](https://github.com/schneidergithub/common-devops-reports/actions/runs/47199358373) passed with Chrome 158.0.8127.88. It covered 12 viewport cases across November, October, and September at 320, 375, 768, and 1280 px; all three 200% text cases; keyboard focus and disclosure activation; and native research JSON/October PDF downloads. Five pages and 63 local references passed static checks; six validator regression cases and the research-cost audit passed.
+
+The independent QA workstream inspected the archive screenshots and enlarged-text cases. The delivery lead inspected final November desktop, mobile, and enlarged-text screenshots, including the stakeholder's removal of the specified paragraph and link pair. No blocking defects remained. Solid-background contrast checks passed; the November gradient received a separate conservative color calculation and visual review.
+
+Retrospective: reusing the runner's installed browser removed repeated browser-install setup and produced reviewable evidence. Shared CSS and a deterministic builder now keep article structure consistent. The next increment adds explanatory figures and exports using the same source. Sprint 4 will exercise complete reader journeys and a new-issue rehearsal; these checks do not constitute a human usability study or a complete accessibility audit.
