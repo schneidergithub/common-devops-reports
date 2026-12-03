@@ -1,0 +1,183 @@
+{
+  "verified_at_utc": "2026-12-03T23:29:36.886581+00:00",
+  "revision": "6b88e1880470e6195dbc139262da85d6070d8e8a",
+  "files": [
+    {
+      "path": "reports/2026-11/index.html",
+      "http_status": 200,
+      "bytes": 20828,
+      "sha256": "ba91d117cc81b0fa153a01a5cb3f67c95d9f3a93e6236d94911b227e2a8e05bc",
+      "matches_revision": true
+    },
+    {
+      "path": "assets/newsletter.css",
+      "http_status": 200,
+      "bytes": 18199,
+      "sha256": "dab9b08dfbab91eaff06f16485f967a758085b8b052dcc6b5234a44c5d34cc9f",
+      "matches_revision": true
+    },
+    {
+      "path": "assets/newsletter-print.css",
+      "http_status": 200,
+      "bytes": 9292,
+      "sha256": "c4d16199f4200361de3d553a72ed154a558214bb3accc86549211cb77d095075",
+      "matches_revision": true
+    },
+    {
+      "path": "reports/2026-11/common-devops-november-2026-current.pdf",
+      "http_status": 200,
+      "bytes": 1281697,
+      "sha256": "229e327c64041e7e8af26b6a59794d373e2c106bfc3602197062bbc33d005906",
+      "matches_revision": true
+    },
+    {
+      "path": "index.html",
+      "http_status": 200,
+      "bytes": 3256,
+      "sha256": "6b963972391d9e338089e798d6229454a06175ec2ca62ea2bdda8e8331f48d41",
+      "matches_revision": true
+    },
+    {
+      "path": "reports/index.html",
+      "http_status": 200,
+      "bytes": 3201,
+      "sha256": "001f1ab8c8e7e907f2578f0d3bc5cdc8e51d024dbe3906aa5ddcf84d397a9981",
+      "matches_revision": true
+    },
+    {
+      "path": "assets/archive-index.css",
+      "http_status": 200,
+      "bytes": 3481,
+      "sha256": "c3a13aed127892dbf6bfb2e798b863ea791d1c4d98ada0a621e0ba799597f0d6",
+      "matches_revision": true
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-outage.png",
+      "http_status": 200,
+      "bytes": 222508,
+      "sha256": "f85f9c4c4c2fc3e1a2db57fe42ad1d15ad6081b0a220acb2ea9225a50fc15092",
+      "matches_revision": true
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-research.png",
+      "http_status": 200,
+      "bytes": 315179,
+      "sha256": "dd6d8cd3219d21b41054a5292148e27f9573737b2aab356fc604c9657b344894",
+      "matches_revision": true
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-models.png",
+      "http_status": 200,
+      "bytes": 69218,
+      "sha256": "95ecdb9279a077d0910fd4e9cd20ee5d6ae361f0abd65c63dd406c5ced6147a2",
+      "matches_revision": true
+    }
+  ],
+  "browser": {
+    "title": "A fake security update ran on nearly 3,000 servers | Common DevOps",
+    "contents": [
+      {
+        "text": "Compromised security update",
+        "href": "#story-5"
+      },
+      {
+        "text": "Microsoft 365 outage",
+        "href": "#story-2"
+      },
+      {
+        "text": "Terminal-Bench-Science",
+        "href": "#terminal-bench-science"
+      },
+      {
+        "text": "November AI model releases",
+        "href": "#model-releases"
+      }
+    ],
+    "images": [
+      {
+        "src": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/fake-update-cover.jpg",
+        "loaded": true
+      },
+      {
+        "src": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/outage-global-color-icons-640.webp",
+        "loaded": true
+      },
+      {
+        "src": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp",
+        "loaded": true
+      }
+    ],
+    "colors": [
+      "rgb(132, 53, 44)",
+      "rgb(38, 91, 85)",
+      "rgb(37, 78, 177)"
+    ],
+    "models": 5,
+    "finalLinks": [
+      2,
+      2,
+      2
+    ],
+    "removedSections": 0,
+    "mobile": {
+      "viewport": 375,
+      "documentWidth": 375,
+      "images": [
+        {
+          "src": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/fake-update-phone.jpg",
+          "loaded": true
+        },
+        {
+          "src": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/outage-global-color-icons-640.webp",
+          "loaded": true
+        },
+        {
+          "src": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp",
+          "loaded": true
+        }
+      ]
+    },
+    "wide_desktop": [
+      {
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "shell": 1216,
+        "models": 5
+      },
+      {
+        "viewport": 1920,
+        "documentWidth": 1920,
+        "shell": 1216,
+        "models": 5
+      },
+      {
+        "viewport": 2560,
+        "documentWidth": 2560,
+        "shell": 1216,
+        "models": 5
+      }
+    ],
+    "archives": [
+      {
+        "title": "Common DevOps Reports",
+        "topics": 4,
+        "follow": "https://www.youtube.com/@commondevops",
+        "latest": "Latest issue",
+        "documentWidth": 2560,
+        "viewport": 2560
+      },
+      {
+        "title": "Common DevOps Reports",
+        "topics": 4,
+        "follow": "https://www.youtube.com/@commondevops",
+        "latest": "Latest issue",
+        "documentWidth": 2560,
+        "viewport": 2560
+      }
+    ]
+  },
+  "passed": true,
+  "limitations": [
+    "Focused live checks; embedded video playback not tested."
+  ]
+}

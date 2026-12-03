@@ -1,6 +1,6 @@
 # Newsletter Sprint 9
 
-Date: December 3, 2026. Status: candidate review. Base: merged Sprint 8 `c1afcab`. Commitment: NQ18, NQ19, NQ21 and NQ22.
+Date: December 3, 2026. Status: released. Base: merged Sprint 8 `c1afcab`. Commitment: NQ18, NQ19, NQ21 and NQ22.
 
 ## Planning and refinement
 
@@ -32,7 +32,7 @@ All four actual PDF pages remain pixel-identical to the accepted Sprint 8 proof.
 
 Local Playwright 1.60.0 and pypdf 7.2.0 differ from CI pins 1.62.0 and 6.21.4; CI remains the publication gate. 640 CSS pixels models 1280px-at-200% reflow; browser-menu zoom is not automated. The tests are not full accessibility certification. Live video playback and actual reader comprehension were not evaluated.
 
-Local checks passed, including 27 tests, all five pages at nine viewport widths, complete draft rehearsal, eight reader journeys and 18-source/9-artifact provenance. Wide visual review at 1920/2560 accepted the opening, illustrated feature, digest and both archive layouts: bounded reading width, centered alignment, proportional artwork and no clipping. CI and live release evidence pending.
+Local checks passed, including 27 tests, all five pages at nine viewport widths, complete draft rehearsal, eight reader journeys and 18-source/9-artifact provenance. Wide visual review at 1920/2560 accepted the opening, illustrated feature, digest and both archive layouts: bounded reading width, centered alignment, proportional artwork and no clipping. [PR #30](https://github.com/schneidergithub/common-devops-reports/pull/30) passed [quality run 47227402135](https://github.com/schneidergithub/common-devops-reports/actions/runs/47227402135) and merged as `6b88e18`. Main quality run 47227671872 and [Pages deployment 47227670309](https://github.com/schneidergithub/common-devops-reports/actions/runs/47227670309) passed. Live verification records the deployed HTML, CSS, PDF, both archive indexes and three story-specific cards matching the merged revision byte-for-byte. Live mobile and 1440/1920/2560 desktop reflow, all loaded illustrations, category colors, five model records, two final sources per feature, four archive topics and the existing YouTube destination passed. See [live evidence](../qa/sprint-9-live.json).
 
 ## Retrospective
 
