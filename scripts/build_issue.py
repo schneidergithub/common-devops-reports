@@ -143,7 +143,7 @@ def render_issue(data, output_path=None):
             note = f'<span class="metric-note">{rich(item["note"])}</span>' if item.get("note") else ""
             source = f'<a class="metric-source" href="{esc(rebase(item["source_url"]))}">{esc(item.get("source_label", "Source"))}</a>' if item.get("source_url") else ""
             rows.append(f'<div><dt>{esc(item["label"])}</dt><dd><strong>{esc(item["value"])}</strong>{note}{source}</dd></div>')
-        return f'<dl class="metrics" aria-label="{esc(label)}">' + "".join(rows) + "</dl>"
+        return f'<dl class="metrics metrics--{min(len(items), 3)}" aria-label="{esc(label)}">' + "".join(rows) + "</dl>"
 
     def diagram(item):
         if not item:
@@ -183,6 +183,15 @@ def render_issue(data, output_path=None):
     pdf = data.get("current_pdf")
     if pdf:
         nav.append(f'<a href="{esc(rebase(pdf["href"]))}" download>{esc(pdf.get("label", "Download current PDF"))}</a>')
+    topics = [
+        f'<li><a href="#{esc(story["id"])}">{esc(story.get("nav_label", story["category"]))}</a></li>'
+        for story in data["stories"]
+    ]
+    if data.get("briefs"):
+        topics.append('<li><a href="#briefs-title">In brief</a></li>')
+    if data.get("takeaways"):
+        topics.append('<li><a href="#takeaways-title">Takeaways</a></li>')
+    contents = '<nav class="issue-contents" aria-label="In this issue"><span>In this issue</span><ul>' + "".join(topics) + '</ul></nav>'
     takeaways = ""
     if data.get("takeaways"):
         items = "".join(f"<li>{rich(item)}</li>" for item in data["takeaways"])
@@ -222,12 +231,12 @@ def render_issue(data, output_path=None):
         "page_title":esc(data["title"] + " | Common DevOps"), "description":esc(data["description"]),
         "canonical":esc(data["canonical"]), "social_metadata":"\n".join(social),
         "robots_metadata":'<meta name="robots" content="noindex, nofollow">' if draft else "",
-        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=1",
-        "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=1",
+        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=2",
+        "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=2",
         "draft_banner":'<aside class="draft-banner">Production rehearsal · Sample content · Not a published issue</aside>' if draft else "",
         "archive_url":esc(rebase("../../")), "issue":esc(data["issue"]), "month":esc(data["month"]), "year":esc(data["year"]),
         "title_html":rich(data.get("title_html", esc(data["title"]))), "deck":esc(data["deck"]), "cover":picture(data.get("cover"), cover=True),
-        "navigation":"\n".join(nav), "intro":paragraphs(data["intro"]), "stories":"\n".join(story_html(s) for s in data["stories"]),
+        "navigation":"\n".join(nav), "contents":contents, "intro":paragraphs(data["intro"]), "stories":"\n".join(story_html(s) for s in data["stories"]),
         "briefs":briefs, "takeaways":takeaways, "reporting_notes":notes_section,
     }
     return Template(TEMPLATE.read_text(encoding="utf-8")).substitute(context)

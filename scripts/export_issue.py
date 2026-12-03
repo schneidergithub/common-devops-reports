@@ -183,7 +183,6 @@ def export(source, output, page_path=None, browser_executable=None):
         response = page.goto(f"{origin}/{path}", wait_until="load")
         if not response or response.status != 200:
             raise ValueError(f"Could not load the generated issue: {page_path}")
-        page.add_style_tag(content=PRINT_CSS.read_text(encoding="utf-8"))
         page.emulate_media(media="print")
         report["page_preparation"] = page.evaluate("""({canonical, projectBase, origin, videoLinks}) => {
             document.querySelectorAll('details').forEach(node => { node.open = true; });

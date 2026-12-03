@@ -47,12 +47,12 @@ def navigation(page, base, output):
 
 def statistic_and_method(page, base, output):
     load_page(page, f"{base}/{ISSUE}")
-    card = page.locator("#terminal-bench-science .metrics > div").filter(
-        has=page.locator("strong", has_text="$569.47 USD"))
-    expect(card).to_have_count(1)
-    expect(card.locator("dt")).to_have_text("Sum of reported trial costs")
-    expect(card.locator(".metric-note")).to_contain_text("124 entries")
-    source = card.locator("a.metric-source")
+    statement = page.locator("#terminal-bench-science .story-followup p").filter(
+        has_text="The 124 trial entries with reported costs totaled")
+    expect(statement).to_have_count(1)
+    expect(statement).to_contain_text("$569.47")
+    source = page.locator('#terminal-bench-science .story-followup a[href="#research-method"]')
+    expect(source).to_have_count(1)
     label = source.inner_text()
     href = source.get_attribute("href")
     assert href == "#research-method", href
@@ -65,8 +65,8 @@ def statistic_and_method(page, base, output):
     expect(method).to_contain_text("124 entries with numeric costs")
     evidence_path = method.locator("a[download]").evaluate("anchor => new URL(anchor.href).pathname")
     assert evidence_path == "/reports/2026-11/pr1513-evidence-2026-12-03.json", evidence_path
-    return {"value": "$569.47 USD", "meaning": card.locator("dt").inner_text(),
-            "scope": card.locator(".metric-note").inner_text(),
+    return {"value": "$569.47 USD", "meaning": "Sum of reported trial costs",
+            "scope": statement.inner_text(),
             "source_label": label, "source_href": href,
             "method_opened": method.evaluate("element => element.open"),
             "evidence_download": method.locator("a[download]").get_attribute("href"),

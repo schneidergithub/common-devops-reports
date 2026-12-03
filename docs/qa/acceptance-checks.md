@@ -40,6 +40,47 @@ For a draft, use the same command with `--page tmp/rehearsal/index.html`. The ou
 
 Inspect the generated images before release. Check wrapping, heading and paragraph rhythm, captions, metric labels, figure text, and navigation. Investigate the overflow candidates in the JSON even if page-wide overflow is absent. Verify focus is easy to see in its actual background.
 
+### Proof set
+
+Use the existing browser and export artifacts from the candidate commit. Assemble a contact sheet or open the views together; inspect text and labels at their actual reading size as well as the overall composition.
+
+| View | Evidence to inspect |
+| --- | --- |
+| Desktop | The 1280 px opening and one complete feature, including its figure and source |
+| Mobile | The 375 px issue and the 320 px views of long headings, figures, timelines, and model entries |
+| Enlarged text | The existing 200% text capture and its overflow findings |
+| PDF | Every rendered page, each page ending beside the following page opening, and the sharing preview |
+| New components | One-, two-, and three-value metric groups; long labels; same-day events; each workflow pattern used in the issue or draft |
+
+Retain the source commit, artifact hashes, proof paths, reviewer role, observed defects, repairs, and final disposition in the sprint record. Reuse the current capture pipeline; add a capture only when a specific new component or interaction is missing from the evidence.
+
+### Composition acceptance
+
+| Review area | Acceptance condition |
+| --- | --- |
+| Boundaries and hierarchy | An article has a clear boundary. Its figure, metric group, and next article do not create a stack of rules around the same transition. Heading, body, caption, and source have distinct emphasis. |
+| Editorial economy | Each figure answers a reader question. Prose, steps, captions, and metric groups do not repeat the same complete explanation without a separate purpose. |
+| Reading units | Headings stay with useful opening text; figures stay with captions and near the text introducing them. A short takeaway group stays with its heading when it fits. |
+| PDF flow | Page transitions preserve context. Metric columns reflect the number of values. No avoidable blank column, detached caption, clipped label, or stranded final takeaway remains. |
+| Visual meaning | Sequence, decision branches, and feedback connections match the source. Timeline order and date precision are correct; proportional spacing represents elapsed time only when the axis actually uses that scale. |
+| Accessibility | Labels remain readable at narrow widths and enlarged text sizes. Text equivalents convey each relationship. Grayscale preserves meaning through labels, structure, or shape. PDF text remains selectable. |
+| Artwork | The crop, caption, and placement support the story. Essential meaning is available outside small text embedded in artwork. |
+
+Compare revisions with equivalent content and body type size. Record changes in scroll height or PDF page count as observations; accept the composition on readability and information value.
+
+### Specialist participation and reader review
+
+At sprint planning, assign an editor, an art or graphic-design reviewer, a frontend developer, and QA to the selected work. Include the relevant subject expert for incident mechanisms, research methods, or model-release facts. During refinement, that expert checks proposed labels, dates, and relationships before rendering. At sprint review, the same roles inspect the actual web and PDF evidence and record their disposition.
+
+Run these focused reader exercises when the relevant component is present:
+
+- Find the month's model releases from the opening, then identify one model's change, event date, availability, and source.
+- Explain the incident sequence or workflow from the graphic, including its branch or feedback path.
+- Follow a statistic or timeline event to its evidence and confirm its units, scope, and date.
+- Read across each PDF page transition and finish the engineering takeaways with their section context intact.
+
+Record observed answers and navigation results. Keep **functional acceptance** and **editorial/visual acceptance** as separate dispositions; both must pass for release. Label AI-assisted reviews accurately. An absent relevant component is recorded as not applicable; an uninspected artifact remains pending. Resolve readability, meaning, and page-flow defects before accepting the increment.
+
 Complex text backgrounds, such as gradients or images, are explicitly reported for manual review instead of receiving an invented solid-background contrast result. Automated contrast and layout checks cannot establish meaning, reading order, or complete assistive-technology compatibility. Inspect educational figures and their text equivalents against the editorial source register.
 
 Use [W3C Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html), [Contrast Minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), and [Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) as the acceptance references. Ordinary text needs 4.5:1 contrast; qualifying large text needs 3:1. This gate checks the widths in the backlog and a text-enlargement condition; it does not simulate every browser, device, or assistive technology.

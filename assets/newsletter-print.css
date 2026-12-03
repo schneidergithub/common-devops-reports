@@ -1,11 +1,11 @@
-/* Print the maintained issue and its source notes from the same generated HTML. */
+/* All print layout belongs here. Web and PDF use the same generated content. */
 @media print {
   @page { size: A4; margin: 14mm 15mm 18mm; }
   html { font-size: 10.5pt; }
   body.newsletter { color: #191d24; background: #fff; font: 1rem/1.43 Arial, "Liberation Sans", sans-serif; }
   h1, h2, h3, .wordmark, .issue-month { font-family: Arial, "Liberation Sans", sans-serif; }
   .shell { width: 100%; max-width: none; }
-  .skip, .issue-nav, .footer { display: none !important; }
+  .skip, .issue-nav, .issue-contents, .footer { display: none !important; }
   .opening { color: #191d24; background: #fff; break-inside: avoid; }
   .bar-inner { min-height: 0; padding: 0 0 3mm; border-color: #b7bec9; }
   .wordmark, .wordmark span, .issue-date, .issue-year, h1 span { color: #191d24; }
@@ -15,42 +15,46 @@
   .cover-text { padding: 0; }
   h1 { font-size: 25pt; line-height: 1.08; letter-spacing: -.5pt; text-wrap: initial; }
   .deck { font-size: 10.5pt; line-height: 1.4; margin-top: 4mm; max-width: none; background: none; padding: 0 0 0 3mm; }
-  .cover-art { display: block !important; position: static; min-height: 0; width: 100%; height: 59mm; overflow: hidden; }
+  .cover-art { display: block; position: static; min-height: 0; width: 100%; height: 53mm; overflow: hidden; aspect-ratio: auto; }
   .cover-art picture, .cover-art img { display: block; width: 100%; height: 100%; }
-  .cover-art img { position: static; object-fit: cover; object-position: center; }
-  .issue-intro, .issue-takeaways, .reporting-notes, .issue-briefs { padding: 5mm 0; }
+  .cover-art img { position: static; object-fit: cover; object-position: center; aspect-ratio: auto; }
+  .issue-intro, .issue-takeaways, .reporting-notes, .issue-briefs { margin: 0; padding: 5mm 0; }
   .issue-intro p, .issue-takeaways ul, .issue-briefs ul, .reporting-notes p { max-width: none; }
   .stories { display: block; margin: 0; }
-  .story { margin: 4mm 0 0; padding: 5mm 0; background: #fff; border-top-width: 1.5pt; break-inside: auto; }
+  .story { margin: 4mm 0 0; padding: 5mm 0; border-top: .6pt solid #b7bec9; break-inside: auto; }
   .story-heading { margin-bottom: 3mm; max-width: none; break-inside: avoid; break-after: avoid; }
   .eyebrow { font-size: 8.5pt; margin-bottom: 2mm; }
   .story h2 { font-size: 18pt; line-height: 1.16; letter-spacing: -.3pt; }
   .story-date { font-size: 9pt; margin-top: 2mm; }
-  .story-layout, .story-layout.has-art { display: block; }
+  .story-layout { display: block; }
+  .story-layout.has-art { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 6mm; align-items: start; break-inside: avoid; }
   .story-copy, .story-followup { max-width: none; }
   .story-copy p + p, .story-followup p + p { margin-top: 3mm; }
   .source, .related { font-size: 9pt; line-height: 1.4; }
-  .story-art { width: 100%; max-width: 100mm; margin: 4mm 0 0; break-inside: avoid; }
+  .story-art { width: 100%; max-width: none; margin: 0; break-inside: avoid; }
   .story-art picture, .story-art img { display: block; width: 100%; height: auto; }
-  .story-art img { max-height: 55mm; object-fit: contain; object-position: left; }
+  .story-art img { max-height: 53mm; object-fit: contain; object-position: left; }
   figcaption { font-size: 9pt; line-height: 1.4; color: #3c4654; max-width: none; margin-top: 2mm; }
-  .process-figure { margin-top: 4mm; padding: 4mm; border: 1pt solid #b7bec9; background: #fff; break-inside: avoid; }
+  .process-figure { margin-top: 4mm; max-width: none; break-inside: avoid; }
   .figure-title { font-size: 11pt; margin-bottom: 3mm; }
   .process-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm 10mm; }
-  .process-steps li { padding-left: 6mm; }
+  .process-steps li { padding-inline-start: 6mm; break-inside: avoid; }
   .process-steps strong { font-size: 10pt; line-height: 1.3; }
   .process-steps span, .process-steps li::before { font-size: 9pt; line-height: 1.4; }
-  .diagram-feedback { font-size: 9pt; margin-top: 3mm; padding-top: 2mm; }
+  .diagram-feedback { font-size: 9pt; margin-top: 3mm; }
   .process-figure figcaption { margin-top: 3mm; }
   .story-followup { margin-top: 4mm; }
-  .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 4mm; max-width: none; break-inside: avoid; }
-  .metrics > div { padding: 3mm 5mm 3mm 0; }
+  .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4mm 8mm; margin-top: 4mm; max-width: none; break-inside: avoid; }
+  .metrics--1 { grid-template-columns: minmax(0, 1fr); }
+  .metrics--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metrics > div { padding: 0; }
   .metrics dt { font-size: 9pt; line-height: 1.35; }
   .metrics strong { font-size: 17pt; }
   .metric-note, .metric-source { font-size: 8.5pt; line-height: 1.35; margin-top: 2mm; }
   .story-film { display: block; margin-top: 3mm; max-width: none; break-inside: avoid; }
   .story-film iframe { display: none !important; }
   .story-film figcaption { display: block; }
+  .issue-takeaways { break-inside: avoid; }
   .issue-takeaways h2, .reporting-notes h2, .issue-briefs h2 { font-size: 15pt; margin-bottom: 3mm; break-after: avoid; }
   .issue-takeaways li + li { margin-top: 3mm; }
   .issue-briefs ul { display: block; }

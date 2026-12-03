@@ -1,73 +1,62 @@
 {
   "schema_version": 1,
   "issue": "2026-11",
-  "generated_at_utc": "2026-12-03T21:06:14.713514+00:00",
+  "generated_at_utc": "2026-12-03T22:11:57.374811+00:00",
   "browser_version": "158.0.8127.88",
-  "source_revision": "1236bf58c860149b37c05372b2f4da712b6f44db",
-  "workflow_run": 47203002184,
   "source_sha256": {
-    "assets/newsletter-print.css": "482a736d6fcaf0077cf12b6e387a1449bc93b6dd61b7cca3597c40832fa078dc",
-    "assets/newsletter.css": "b43563511bdd3c3c7972356b03a24eda4b0a7e931254048d5f5131b7a5f552ad",
-    "content/issues/2026-11.json": "21bcab17ec1bbd1ea4ed57e5ff80e6b4e889110d5a7a9aa40b9f1c8ceb5325f1",
+    "assets/newsletter-print.css": "b00bb273ef6543d31fdeb2176316de4af7ca5a72e26b0981e622e316e31468c8",
+    "assets/newsletter.css": "57f43b607582ca18d630ac57578eaa7ecbd849fd86c51b7922c6ee0ef697498d",
+    "content/issues/2026-11.json": "cce98ca3731dec4d11b89799c74a5526c8337d6ca6d8cc191412b171f01d60d6",
     "reports/2026-11/assets/fake-update-cover.jpg": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122",
     "reports/2026-11/assets/fake-update-phone.jpg": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500",
-    "reports/2026-11/assets/outage-global-color-icons.jpg": "5eaca9a62da4ae85702b8aa961d61268d6959b4ce90cef5944862443633f59be",
-    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
-    "reports/2026-11/index.html": "c466e2b782234af727a60d1158cd7f2559ef663ca53edd5bc4339c0961c00f60",
-    "scripts/export_issue.py": "73f223b57a04ca00267e51826061d3ee326961697e4625346c10370e1ac15fee",
-    "templates/issue.html": "a19f855caf7d321436bf9e3b88c59279824d460da1cbc3b32847fcb72d75a9ed",
+    "reports/2026-11/index.html": "652bd55d10dfbc27407fd20da66d766f668631f71fff245286335d3ee7ce9849",
+    "scripts/export_issue.py": "3869063d449afc7aa0acc83b41b1ce9a5f10ce8fda4da4baed4dc5d0066487b8",
+    "templates/issue.html": "39d890f82d623cd480592098e11e6e66dd384c2425951d2922d898f79ad75ad4",
     "templates/share.html": "7d3ecc7cb107226211583243ebc9dcdb4bb8cfae4b825498443b0e43cdfc18a6"
   },
+  "pdf_structure": {
+    "available": true,
+    "pages": 3,
+    "link_count": 15,
+    "local_preview_links": 0,
+    "blank_text_pages": []
+  },
+  "source_revision": "49bfbc3f987d28cac2c7f3877adc0a055ff4c13d",
+  "workflow_run": 47214760896,
   "artifacts": {
     "reports/2026-11/common-devops-november-2026-current.pdf": {
-      "bytes": 1011901,
-      "sha256": "5ea922d9828af56b9903ce318c1a3be87931adb7ceac5b565ab425c7fcc20d8a"
+      "bytes": 216481,
+      "sha256": "3b671b611e30ff98a3f6524914cbc45127af3bab9b7f6ee1406916e1048895af"
     },
     "reports/2026-11/assets/november-share-v3.png": {
       "bytes": 371149,
       "sha256": "c29297695e83e53047a0f6481737543230a63296fa2a1aafabe25f4d68ef90bb"
     }
   },
-  "pdf_structure": {
-    "available": true,
-    "pages": 5,
-    "link_count": 21,
-    "local_preview_links": 0,
-    "blank_text_pages": []
-  },
   "visual_review": {
     "status": "accepted",
-    "reviewer": "AI-assisted delivery review",
-    "reviewed_at_utc": "2026-12-03T21:09:56.468837+00:00",
+    "reviewer": "AI-assisted editorial, art direction, frontend and independent QA review",
+    "reviewed_at_utc": "2026-12-03T22:14:30.352442+00:00",
     "notes": [
-      "Inspected all five PDF pages as rendered PNGs.",
-      "Increased print figure column gap after finding a crowded label, then reinspected the changed pages.",
-      "Unchanged pages 1 and 5 were pixel-identical to the inspected first export.",
-      "No clipping, missing artwork, or detached figure captions remained.",
-      "Sharing image inspected at 1200 by 630; exact headline and canonical destination retained.",
-      "Independent content review matched 69 issue content items and public HTTPS link destinations.",
-      "Sprint 4 regenerated after draft-output protection changed the exporter. All five rendered pages are pixel-identical to the inspected Sprint 3 PDF; sharing PNG hash is unchanged."
+      "Inspected all three PDF pages in the first candidate; final pages 1 and 2 are pixel-identical to those inspected pages.",
+      "Reinspected final page 3 after concise copy update; takeaways and method remain together without clipping.",
+      "Restored native 4:3 mobile artwork after review found clipped key teeth and check tip; inspected corrected mobile opening.",
+      "Inspected desktop, 375px mobile, 200% text and sharing preview; automated checks also cover 320px reflow, keyboard and contrast.",
+      "Article boundaries are restrained; figures and count-aware metrics have no stacked decorative frames.",
+      "PDF has three pages, fifteen links, no local preview links and no blank text pages."
     ],
     "pixel_comparison": [
       {
         "page": 1,
-        "pixel_identical_to_reviewed_sprint3": true
+        "identical_to_inspected_first_candidate": true
       },
       {
         "page": 2,
-        "pixel_identical_to_reviewed_sprint3": true
+        "identical_to_inspected_first_candidate": true
       },
       {
         "page": 3,
-        "pixel_identical_to_reviewed_sprint3": true
-      },
-      {
-        "page": 4,
-        "pixel_identical_to_reviewed_sprint3": true
-      },
-      {
-        "page": 5,
-        "pixel_identical_to_reviewed_sprint3": true
+        "identical_to_inspected_first_candidate": false
       }
     ]
   }

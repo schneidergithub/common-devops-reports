@@ -1,0 +1,45 @@
+# Newsletter design quality backlog
+
+Approved December 3, 2026. This continues the completed four-sprint roadmap with three AI-assisted delivery increments. The stakeholder authorized implementation, review, and release of Sprints 5 through 7.
+
+The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b3367) contains the original review, detailed acceptance criteria, and planning estimates. This repository record maps delivery to source and release evidence.
+
+## Delivery board
+
+| Story | Outcome | Sprint | Role owner | Status |
+| --- | --- | --- | --- | --- |
+| NQ01 | Simplify separators and surfaces | 5 | Frontend and art direction | In progress |
+| NQ02 | Strengthen hierarchy and topic navigation | 5 | Editorial, marketing, frontend | In progress |
+| NQ03 | Remove repeated explanations | 5 | Editor and technical SME | In progress |
+| NQ04 | Compose the PDF as a publication | 5 | Frontend, newspaper editor, QA | In progress |
+| NQ11 | Add visual quality acceptance | 5 | QA and art direction | In progress |
+| NQ05 | Restore the monthly model digest | 6 | Editor, AI model SME, frontend | Ready |
+| NQ06 | Reusable timeline | 6 | Designer, frontend, subject SME | Ready |
+| NQ07 | Sequence, decision, and feedback workflows | 6 | Designer, technical SME, frontend | Ready |
+| NQ10 | Visual authoring playbook and examples | 6 | Editor, designer, frontend | Ready |
+| NQ08 | Comparison and key-fact formats | 7 | Editor and designer | Ready |
+| NQ09 | Illustration and caption standards | 7 | Art director and editor | Ready |
+| NQ12 | Complete draft production pilot | 7 | Editor, AI model SME, frontend, QA | Ready |
+
+## Sprint goals and planning estimates
+
+- **Sprint 5:** improve the current web/PDF reading experience and introduce a visual proof gate; 13–22 person-hours forecast.
+- **Sprint 6:** deliver reusable monthly releases, timelines, and workflows through the existing JSON/Python/CSS publishing path; 16–23 person-hours forecast.
+- **Sprint 7:** standardize comparisons and artwork, then execute the next-issue draft pilot; 7–11 person-hours forecast.
+
+These ranges are planning estimates, not measured labor or elapsed calendar sprints. Each iteration records its own planning, refinement, implementation, review, release, and retrospective.
+
+## Definition of done
+
+1. The editor gives narrative, visuals, captions, and statistics distinct jobs and preserves the stakeholder's direct wording and approved removals.
+2. The relevant SME verifies facts, dates, model availability, metric scope, and diagram connections.
+3. Frontend and QA preserve semantic text, keyboard use, narrow-screen reflow, downloads, and draft isolation.
+4. Art direction reviews actual desktop/mobile captures, every PDF page, and page transitions for the candidate revision.
+5. Reviewed exports and provenance are committed with the matching generated HTML.
+6. The release has a passing quality run, successful Pages deployment, and live verification.
+
+## Scope decisions
+
+Model-release records hold facts once; the digest and timeline render those records. The digest can ship before the timeline renderer. November source leads are checked against primary announcements before publication. The pilot uses a bounded set of verified November releases and clearly identified draft material, outside the public archive.
+
+The visual review gate complements the existing functional suite. Extend tests only for new behavior or a concrete regression risk. Use the existing rehearsal path for component specimens and the production pilot.
