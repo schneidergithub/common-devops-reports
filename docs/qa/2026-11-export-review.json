@@ -1,12 +1,13 @@
 {
   "schema_version": 1,
   "issue": "2026-11",
-  "generated_at_utc": "2026-12-03T23:25:39.646049+00:00",
+  "generated_at_utc": "2026-12-03T23:46:22.750041+00:00",
   "browser_version": "158.0.8127.89",
   "source_sha256": {
-    "assets/newsletter-print.css": "c4d16199f4200361de3d553a72ed154a558214bb3accc86549211cb77d095075",
-    "assets/newsletter.css": "dab9b08dfbab91eaff06f16485f967a758085b8b052dcc6b5234a44c5d34cc9f",
-    "content/issues/2026-11.json": "ffd41647ad24dde4611b6ea1941684adc28d302324047e11bad06f5a1cb8ba05",
+    "assets/newsletter-print.css": "359dfda4a479669e0bb08bc704dafcbdfde1ce887a4b6e1f88ee711839577cc0",
+    "assets/newsletter-video.js": "0a2fd1cc40795ebc3df5651a57d9b2c69c59f5217f62cee807aff184fbe58f54",
+    "assets/newsletter.css": "de6b08c2c6835a96b0438dcc88d98774cf25eea2f11246d8ec113a8bf90a6456",
+    "content/issues/2026-11.json": "971961b86cd2acb8e63649fb4ad882ba54a639680b9d593c2d71e4d3285d2dae",
     "reports/2026-11/assets/fake-update-cover.jpg": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122",
     "reports/2026-11/assets/fake-update-phone.jpg": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500",
     "reports/2026-11/assets/outage-global-color-icons-1200.webp": "4c09144201b635097b87832d04af9eb768aa49404918558a8f1d12c3ac752578",
@@ -17,11 +18,11 @@
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp": "a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp": "75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
-    "reports/2026-11/index.html": "ba91d117cc81b0fa153a01a5cb3f67c95d9f3a93e6236d94911b227e2a8e05bc",
-    "scripts/build_issue.py": "886066db6ffa1b4141ceb9c6bbeab945f7ddbcca2930941114c6abb06d850763",
-    "scripts/export_issue.py": "f0579407229c31aa1c43b3ed84ad0969b8d9ddc317ff9c81f5eced6f49772545",
-    "templates/issue.html": "0b9fd258f3149d2477bfdece26b065ebefbcc049af39794357eb4ad325eb63dc",
-    "templates/share.html": "b7606cf83c2f223d1d3d5c98538a0d3bc8839a66225338ab323323d181ca6e3e"
+    "reports/2026-11/index.html": "ec6772db7138c6447e5194b6c0505f5fddbcdf9d04936eeb1f5de0967595f7bf",
+    "scripts/build_issue.py": "6f15bc6d919b8539f5a44390e76c324c247877706250b0e14986f12888a348e4",
+    "scripts/export_issue.py": "01aa6f7a336d5349f846be9ebe17cc9199dabf421a3b02188ed82bf4bb96d648",
+    "templates/issue.html": "59205135f423dd929ea0fd4a587f49fe4f110a40eb017daabdcca36cfa0bbf2e",
+    "templates/share.html": "7a710884c40b7082b8f887bc7cb2d3c158cd73fa3d8a64c9c283c6573555976e"
   },
   "pdf_structure": {
     "available": true,
@@ -30,11 +31,11 @@
     "local_preview_links": 0,
     "blank_text_pages": []
   },
-  "source_revision": "Sprint 9 candidate based on c1afcab; exact source hashes recorded",
+  "source_revision": "Sprint 10 candidate based on f54158d. Exact source hashes recorded.",
   "artifacts": {
     "reports/2026-11/common-devops-november-2026-current.pdf": {
-      "bytes": 1281697,
-      "sha256": "229e327c64041e7e8af26b6a59794d373e2c106bfc3602197062bbc33d005906"
+      "bytes": 1288080,
+      "sha256": "6e341b7d388079fa562cae965269e99dcb341f5ff0b8b832498672ddee17c498"
     },
     "reports/2026-11/assets/november-share-v3.png": {
       "bytes": 371165,
@@ -61,12 +62,12 @@
       "sha256": "cdca7806123f91306599437d2eaa39a5bad6a88d6d4d9491a6a8b332a99eba7a"
     },
     "reports/2026-11/assets/november-share-models.png": {
-      "bytes": 69218,
-      "sha256": "95ecdb9279a077d0910fd4e9cd20ee5d6ae361f0abd65c63dd406c5ced6147a2"
+      "bytes": 96734,
+      "sha256": "9b1b3b421833a95b9693afc5a18ef85d171cfbfd6ffefba3cec1deeffb79b10c"
     },
     "reports/2026-11/assets/november-share-models-thumbnail.png": {
-      "bytes": 20981,
-      "sha256": "df632585edd853566ca017c36a7a4fc265966326eb65dd97d541c02f8a1bc296"
+      "bytes": 33012,
+      "sha256": "d4619d09660cdb7bdcebcc731a83ff688bbc91d9a4d47b07873bfa210943ef72"
     }
   },
   "promotions": {
@@ -125,15 +126,12 @@
   },
   "visual_review": {
     "status": "accepted",
-    "reviewer": "AI-assisted editorial and simulated design specialists",
-    "reviewed_at_utc": "2026-12-03T23:25:41.528253+00:00",
+    "reviewer": "AI-assisted editorial and design review",
+    "reviewed_at_utc": "2026-12-03T23:49:41.599455+00:00",
     "notes": [
-      "All four actual PDF pages are pixel-identical to the accepted Sprint 8 proof: original artwork, colors, complete stories, five model records and 18 links intact.",
-      "Reviewed four 1200x630 cards and four 300x158 thumbnails, including complete outage and research compositions and all five model names.",
-      "Corrected observed browser compositor strips: disable GPU and wait for settled paint; thumbnails derive from final PNG pixels.",
-      "Screen review at mobile, desktop, 640px reflow and 200% text accepted; both archives included. Compressed derivatives preserve composition.",
-      "Reviews are simulated; no reader study, real-user speed improvement or video playback claim.",
-      "Additional requested wide desktop review passed at 1440, 1920 and 2560 CSS pixels."
+      "Inspected all four rasterized PDF pages. Pages 1–3 match the previous release pixel for pixel. Page 4 retains all five complete model records and five working source annotations with larger type. The PDF has 18 links including the direct watch link.",
+      "Reviewed the 300×158 model PNG at native size and the 1200×630 original. Names are 11.75 pixels at thumbnail scale. Provider and date text is 8 pixels. All five entries fit. The other three sharing cards and thumbnails match the previous release pixel for pixel.",
+      "The November reader journey and visual checks cover mobile and wide layouts. A separate isolated Chrome session confirmed native 200% zoom at 1280 and 1920 and keyboard return from the digest."
     ]
   },
   "print_images": [

@@ -8,6 +8,7 @@
   "title_html": "A fake security update ran on <span>nearly 3,000</span> servers",
   "deck": "The fake cPGuard update used administrator privileges to collect SSH keys and database passwords.",
   "description": "A compromised security update, Microsoft 365 resilience lessons, five model releases, and our Terminal-Bench-Science research contribution.",
+  "archive_summary": "Three stories on a compromised security update, the Microsoft 365 outage, and our Terminal-Bench-Science contribution, plus five AI model releases.",
   "canonical": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/",
   "updated": "2026-12-03",
   "cover": {

@@ -22,10 +22,17 @@ import time
 
 from playwright.sync_api import sync_playwright
 
+from build_archive import listings
+
 
 ROOT = Path(__file__).resolve().parents[1]
 WIDTHS = [320, 375, 640, 768, 960, 1280, 1440, 1920, 2560]
-DEFAULT_PAGES = ["index.html", "reports/index.html"] + [f"reports/2026-{month}/index.html" for month in ["11", "10", "09"]]
+
+
+def published_pages(root):
+    return ["index.html", "reports/index.html"] + [
+        f'reports/{entry["issue"]}/index.html' for entry in listings(root)
+    ]
 
 # Deliberately independent of content JSON: removing an approved image from the
 # source must not silently redefine a passing visual contract. New artwork or
@@ -281,6 +288,16 @@ def load_page(page, url):
     page.evaluate("window.scrollTo(0,0)")
 
 
+def set_review_media(page, media):
+    """Allow responsive pictures to select and decode after a media transition."""
+    page.emulate_media(media=media)
+    page.evaluate("""async () => {
+        for (const image of document.images) image.loading = 'eager';
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await Promise.allSettled(Array.from(document.images, image => image.decode()));
+    }""")
+
+
 def keyboard_check(page, url):
     load_page(page, url)
     samples = []
@@ -375,7 +392,7 @@ def run(root, pages, output, browser_executable=None):
                     record["downloads"] = download_checks(page, base)
                     if maintained:
                         record["story_navigation"] = story_navigation_check(page, data)
-                        page.emulate_media(media="print")
+                        set_review_media(page, "print")
                         record["protected_print_styles"] = page.evaluate(VISUAL_CONTRACT, {"data": data, "media": "print"})
                         page.emulate_media(media="screen")
                 context.close()
@@ -420,7 +437,7 @@ def main():
     parser.add_argument("--browser-executable", help="Optional installed Chromium executable")
     args = parser.parse_args()
     try:
-        result = run(args.root.resolve(), args.page or DEFAULT_PAGES,
+        result = run(args.root.resolve(), args.page or published_pages(args.root),
                      args.output_dir.resolve(), args.browser_executable)
     except Exception as exc:
         result = {"passed": False, "runner_error": str(exc),

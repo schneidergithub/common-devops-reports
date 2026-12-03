@@ -8,6 +8,7 @@ on:
     paths:
       - 'assets/**'
       - 'content/**'
+      - 'docs/qa/*-export-review.json'
       - 'templates/**'
       - 'reports/**'
       - 'scripts/**'
@@ -46,24 +47,29 @@ jobs:
               env.write(f'NEWSLETTER_BROWSER={browser}\n')
           print(f'Using runner browser: {browser}')
           PY
+      - name: Select the latest published issue
+        run: echo "ISSUE=$(python scripts/build_archive.py --latest)" >> "$GITHUB_ENV"
       - name: Export the maintained issue and sharing preview
         run: |
-          python scripts/build_issue.py content/issues/2026-11.json --check
-          python scripts/export_issue.py content/issues/2026-11.json --output-dir tmp/exports/2026-11 --browser-executable "$NEWSLETTER_BROWSER"
+          python scripts/build_issue.py "content/issues/${ISSUE}.json" --check
+          python scripts/export_issue.py "content/issues/${ISSUE}.json" --output-dir "tmp/exports/${ISSUE}" --browser-executable "$NEWSLETTER_BROWSER"
       - name: Check generated issue and internal references
         run: |
+          python scripts/build_archive.py --check
           python -m unittest discover -s scripts -p 'test_*.py'
-          python scripts/build_issue.py content/issues/2026-11.json --check
+          python scripts/build_issue.py "content/issues/${ISSUE}.json" --check
           python scripts/check_site.py --output tmp/qa/static-results.json
           python scripts/audit_pr1513_metrics.py reports/2026-11/pr1513-evidence-2026-12-03.json > tmp/qa/research-audit.json
       - name: Inspect responsive reading and interactions
         run: python scripts/qa_site.py --output-dir tmp/qa --browser-executable "$NEWSLETTER_BROWSER"
       - name: Rehearse the next issue
         run: python scripts/rehearse_issue.py --browser-executable "$NEWSLETTER_BROWSER"
+      - name: Rehearse draft to published archive promotion
+        run: python scripts/rehearse_archive.py --browser-executable "$NEWSLETTER_BROWSER"
       - name: Exercise reader journeys
         run: python scripts/reader_tasks.py --output-dir tmp/qa/reader-tasks --browser-executable "$NEWSLETTER_BROWSER" --require-draft
       - name: Verify reviewed distribution assets
-        run: python scripts/check_exports.py docs/qa/2026-11-export-review.json --output tmp/qa/export-consistency.json
+        run: python scripts/check_exports.py "docs/qa/${ISSUE}-export-review.json" --issue "$ISSUE" --output tmp/qa/export-consistency.json
       - name: Preserve review evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

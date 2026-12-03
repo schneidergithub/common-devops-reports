@@ -368,6 +368,14 @@ def validate_draft_destination(data, destination, label="Draft output"):
         raise ValueError(f"{label} must stay within this repository's tmp/ or _build/")
 
 
+def feature_topics(data, models):
+    topics = [(story["id"], story.get("nav_label", story["title"]), story.get("category_key", "general"))
+              for story in data["stories"]]
+    if models:
+        topics.append(("model-releases", models.get("nav_label", models["title"]), "lab"))
+    return topics
+
+
 def render_issue(data, output_path=None):
     """Return deterministic HTML. output_path controls preview-relative links."""
     validate(data)
@@ -501,9 +509,11 @@ def render_issue(data, output_path=None):
             rows = []
             for row in records:
                 when = calendar_date(row["event_date"], "event_date")
-                rows.append(f'<li class="release-entry" data-release-id="{esc(row["id"])}"><div class="release-date"><time datetime="{esc(row["event_date"])}">{calendar.month_abbr[when.month]} {when.day}</time><span>{esc(row["event_type"].capitalize())}</span></div><div class="release-identity"><h3>{esc(row["model"])}</h3><p>{esc(row["provider"])}</p><a href="{esc(rebase(row["source_url"]))}">{esc(row.get("source_label", "Source"))}</a></div><p class="release-change">{esc(row["change"])}</p><div class="release-access"><strong>{esc(row["status"])}</strong><p>{esc(row["access"])}</p></div></li>')
+                rows.append(f'<li class="release-entry" data-release-id="{esc(row["id"])}"><div class="release-date"><time datetime="{esc(row["event_date"])}">{calendar.month_abbr[when.month]} {when.day}</time><span>{esc(row["event_type"].capitalize())}</span></div><div class="release-identity"><h3>{esc(row["model"])}</h3><p>{esc(row["provider"])}</p><a href="{esc(rebase(row["source_url"]))}" aria-label="{esc(row.get("source_label", "Source"))} for {esc(row["model"])}">{esc(row.get("source_label", "Source"))}</a></div><p class="release-change">{esc(row["change"])}</p><div class="release-access"><strong>{esc(row["status"])}</strong><p>{esc(row["access"])}</p></div></li>')
             content = '<div class="release-headings" aria-hidden="true"><span>Event date</span><span>Model / provider</span><span>Practical change</span><span>Status / access</span></div><ol class="release-list">' + "".join(rows) + '</ol>'
-        return f'<section class="model-releases" id="model-releases" tabindex="-1" aria-labelledby="model-releases-title"><h2 id="model-releases-title">{esc(module["title"])}</h2>{reference}{content}</section>'
+        context = f'<p class="digest-context">{esc(data["month"])} {esc(data["year"])}</p>'
+        back = '<a class="back-to-contents" href="#issue-contents">In this issue</a>'
+        return f'<section class="model-releases" id="model-releases" tabindex="-1" aria-labelledby="model-releases-title">{context}<h2 id="model-releases-title">{esc(module["title"])}</h2>{back}{reference}{content}</section>'
 
     def comparison(item, scope, show_sources=True):
         if not item:
@@ -539,7 +549,10 @@ def render_issue(data, output_path=None):
         video = ""
         if story.get("video"):
             v = story["video"]
-            video = f'<figure class="story-film"><iframe src="{esc(v["src"])}" title="{esc(v["title"])}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe><figcaption><a href="{esc(v["url"])}">{esc(v["title"])}</a></figcaption></figure>'
+            video = (f'<figure class="story-film"><button type="button" class="film-play" hidden '
+                     f'data-embed="{esc(v["src"])}" aria-label="Play video: {esc(v["title"])}">'
+                     f'<span aria-hidden="true">▶</span> Play discussion</button>'
+                     f'<figcaption><a href="{esc(v["url"])}">{esc(v["title"])}</a></figcaption></figure>')
         links = '<div class="story-links">' + "".join(f'<a href="{esc(rebase(link["url"]))}">{esc(link["label"])}</a>' for link in story["links"]) + '</div>' if "links" in story else ""
         return f'''<section class="story category-{category}" id="{esc(story["id"])}" tabindex="-1" aria-labelledby="{esc(story["heading_id"])}">
 <header class="story-heading"><p class="eyebrow">{esc(story["category"])}</p><h2 id="{esc(story["heading_id"])}">{esc(story["title"])}</h2>{date}<a class="back-to-contents" href="#issue-contents">In this issue</a></header>
@@ -555,11 +568,9 @@ def render_issue(data, output_path=None):
     if pdf:
         nav.append(f'<a href="{esc(rebase(pdf["href"]))}" download>{esc(pdf.get("label", "Download current PDF"))}</a>')
     topics = [
-        f'<li class="category-{esc(story.get("category_key", "general"))}"><a href="#{esc(story["id"])}">{esc(story.get("nav_label", story["title"]))}</a></li>'
-        for story in data["stories"]
+        f'<li class="category-{esc(category)}"><a href="#{esc(anchor)}">{esc(label)}</a></li>'
+        for anchor, label, category in feature_topics(data, model_releases)
     ]
-    if model_releases:
-        topics.append(f'<li class="category-lab"><a href="#model-releases">{esc(model_releases.get("nav_label", model_releases["title"]))}</a></li>')
     if data.get("briefs"):
         topics.append('<li><a href="#briefs-title">In brief</a></li>')
     if data.get("takeaways") and data.get("show_takeaways", True):
@@ -604,8 +615,10 @@ def render_issue(data, output_path=None):
         "page_title":esc(data["title"] + " | Common DevOps"), "description":esc(data["description"]),
         "canonical":esc(data["canonical"]), "social_metadata":"\n".join(social),
         "robots_metadata":'<meta name="robots" content="noindex, nofollow">' if draft else "",
-        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=6",
-        "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=6",
+        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=7",
+        "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=7",
+        "player_script": (f'<script defer src="{esc(rebase("../../assets/newsletter-video.js"))}"></script>'
+                          if any(story.get("video") for story in data["stories"]) else ""),
         "draft_banner":'<aside class="draft-banner">Production rehearsal · Sample content · Not a published issue</aside>' if draft else "",
         "archive_url":esc(rebase("../../")), "issue":esc(data["issue"]), "month":esc(data["month"]), "year":esc(data["year"]),
         "title_html":rich(data.get("title_html", esc(data["title"]))), "deck":esc(data["deck"]), "cover":picture(data.get("cover"), cover=True),

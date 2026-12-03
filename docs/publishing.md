@@ -143,15 +143,18 @@ Keep all sample HTML and exports under ignored `tmp/rehearsal/`. They must not e
 
 Use one pull request for a reviewable increment. Include the problem, changes, evidence, test results, and any concrete limitations. Ask a second reviewer to inspect changed claims, diagram relationships, metric scope, and the reader tasks. Label AI-assisted review accurately.
 
-Before merging, require the generated build and focused checks to pass, inspect the screenshots and final exports for the candidate commit, confirm all old deep links and downloads still work, and review both archive editions when shared presentation changes. Add the new issue to both archive listings only when it is ready to publish. Commit content, generated HTML, shared assets, and reviewed distribution assets together.
+Before merging, require the generated build and focused checks to pass, inspect the screenshots and final exports for the candidate commit, confirm all old deep links and downloads still work, and review both archive editions when shared presentation changes. When the issue is ready to publish, use its published status to generate both archive listings. Commit content, generated HTML, shared assets, and reviewed distribution assets together.
 
 For each real new issue, explicitly include its published page in browser acceptance; the default runner list currently covers November, October, and September:
 
 ```sh
-python3 scripts/qa_site.py --page reports/YYYY-MM/index.html --page reports/2026-11/index.html --page reports/2026-10/index.html --page reports/2026-09/index.html --output-dir tmp/qa
+python3 scripts/build_archive.py
+python3 scripts/build_archive.py --check
+python3 scripts/qa_site.py --output-dir tmp/qa
+python3 scripts/rehearse_archive.py --browser-executable /path/to/chromium
 ```
 
-Replace `YYYY-MM` with the issue being released. Before opening its release PR, update `.github/workflows/newsletter-quality.yml` so its export step selects that issue's JSON/output directory, its browser step includes the new page and archive regression pages, and its export-consistency step selects that issue's accepted review manifest. Retain November's dated research audit as a separate regression check. The build validator already checks every published JSON source; browser and distribution coverage must include the new issue explicitly.
+Both archive indexes derive dates, topics, titles and PDF links from published issue sources. Use the optional `archive_summary` for archive-specific copy. Historical September and October listings live in `content/archive-legacy.json`. The workflow selects the latest published JSON month with `scripts/build_archive.py --latest`, exports that issue, and checks its dated review manifest. The browser suite covers both indexes and every listed issue. November's editorial and research checks remain dated regression fixtures. The disposable archive rehearsal checks draft exclusion, promotion, topic destinations and downloads.
 
 Merge through the existing GitHub workflow. Confirm the GitHub Pages deployment succeeds for the merged revision, then check the live canonical page, previous/next navigation, a primary-source link, the PDF, the evidence download, and the sharing metadata. Record the PR, deployed commit, workflow run, findings, and remaining backlog disposition in the sprint record.
 

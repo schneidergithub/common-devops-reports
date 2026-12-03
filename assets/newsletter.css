@@ -76,7 +76,12 @@ h1 span { color: var(--accent); }
 .story-art picture, .story-art img { display: block; width: 100%; height: auto; }
 figcaption { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-top: .65rem; max-width: var(--measure); }
 .story-film { max-width: 46rem; margin-top: 1.75rem; }
-.story-film iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; background: var(--ink); }
+.story-film iframe, .film-play { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; background: var(--ink); }
+.film-play { color: white; cursor: pointer; font-family: inherit; font-size: 1.125rem; font-weight: 700; }
+.film-play[hidden] { display: none; }
+.film-play span { display: block; font-size: 2rem; color: var(--accent); }
+.film-play:focus-visible { outline: 3px solid var(--lab); outline-offset: 3px; }
+.digest-context { color: var(--muted); font-size: .875rem; margin-bottom: .35rem; }
 .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.25rem 2rem; max-width: var(--editorial-width); margin: 1.75rem 0 0; padding: 0; }
 .metrics > div { min-width: 0; display: flex; flex-direction: column; }
 .metrics dt { font-size: .9375rem; line-height: 1.5; font-weight: 700; }
@@ -148,7 +153,7 @@ figcaption { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-t
 .release-date span { display: block; margin-top: .2rem; font-size: .8125rem; font-weight: 400; color: var(--muted); }
 .release-identity h3 { font-size: 1.0625rem; line-height: 1.35; }
 .release-identity p { margin-top: .25rem; color: var(--muted); font-size: .875rem; }
-.release-identity a { display: inline-block; margin-top: .4rem; font-size: .8125rem; }
+.release-identity a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .4rem; font-size: .8125rem; }
 .release-change { font-size: 1rem; line-height: 1.5; }
 .release-access { font-size: .9375rem; line-height: 1.5; }
 .release-access strong { display: block; color: var(--lab); }
