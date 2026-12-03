@@ -1,0 +1,373 @@
+{
+  "base": "f54158da211a66747d9fdc7bfddc1b0c7f8d4389",
+  "browser": "158.0.8127.89",
+  "widths": [
+    320,
+    375,
+    640,
+    768,
+    960,
+    1280,
+    1440,
+    1920,
+    2560
+  ],
+  "pages": [
+    {
+      "page": "index.html",
+      "passed": true
+    },
+    {
+      "page": "reports/index.html",
+      "passed": true
+    },
+    {
+      "page": "reports/2026-11/index.html",
+      "passed": true
+    },
+    {
+      "page": "reports/2026-10/index.html",
+      "passed": true
+    },
+    {
+      "page": "reports/2026-09/index.html",
+      "passed": true
+    }
+  ],
+  "reader_journeys": [
+    {
+      "task": "issue_to_archive",
+      "passed": true
+    },
+    {
+      "task": "archive_discovery",
+      "passed": true
+    },
+    {
+      "task": "statistic_to_source_links",
+      "passed": true
+    },
+    {
+      "task": "scan_stories_at_375",
+      "passed": true
+    },
+    {
+      "task": "keyboard_skip_activation",
+      "passed": true
+    },
+    {
+      "task": "reader_initiated_print",
+      "passed": true
+    },
+    {
+      "task": "model_roundup_and_incident_timeline",
+      "passed": true
+    },
+    {
+      "task": "video_activation",
+      "passed": true
+    },
+    {
+      "task": "draft_reader_journey",
+      "passed": true
+    }
+  ],
+  "archive_rehearsal": {
+    "rehearsed_issue": "2026-12",
+    "latest_while_draft": "2026-11",
+    "draft_hidden_on_both_indexes": true,
+    "latest_once_published": "2026-12",
+    "archives": [
+      {
+        "archive": "index.html",
+        "dates": [
+          "2026-12",
+          "2026-11",
+          "2026-10",
+          "2026-09"
+        ],
+        "reviewed": [
+          {
+            "issue": "2026-12",
+            "topics": 1,
+            "pdf_sha256": "b528cc19924acdf3877109f2f89a7696a693c8caca1c82a96884ff687c6ce86d"
+          },
+          {
+            "issue": "2026-11",
+            "topics": 4,
+            "pdf_sha256": "6e341b7d388079fa562cae965269e99dcb341f5ff0b8b832498672ddee17c498"
+          },
+          {
+            "issue": "2026-10",
+            "topics": 0,
+            "pdf_sha256": null
+          },
+          {
+            "issue": "2026-09",
+            "topics": 0,
+            "pdf_sha256": null
+          }
+        ],
+        "screenshot": "reader-archive-index.png"
+      },
+      {
+        "archive": "reports/index.html",
+        "dates": [
+          "2026-12",
+          "2026-11",
+          "2026-10",
+          "2026-09"
+        ],
+        "reviewed": [
+          {
+            "issue": "2026-12",
+            "topics": 1,
+            "pdf_sha256": "b528cc19924acdf3877109f2f89a7696a693c8caca1c82a96884ff687c6ce86d"
+          },
+          {
+            "issue": "2026-11",
+            "topics": 4,
+            "pdf_sha256": "6e341b7d388079fa562cae965269e99dcb341f5ff0b8b832498672ddee17c498"
+          },
+          {
+            "issue": "2026-10",
+            "topics": 0,
+            "pdf_sha256": null
+          },
+          {
+            "issue": "2026-09",
+            "topics": 0,
+            "pdf_sha256": null
+          }
+        ],
+        "screenshot": "reader-archive-reports-index.png"
+      }
+    ]
+  },
+  "native_zoom_and_media": {
+    "browser": "158.0.8127.89",
+    "url": "local release candidate",
+    "responsive": [
+      {
+        "cssWidth": 1440,
+        "contentWidth": 1440,
+        "column": 1216,
+        "digest": "November 2026",
+        "models": [
+          {
+            "name": "OpenAI announcement for GPT-6 Cyber",
+            "height": 44
+          },
+          {
+            "name": "Anthropic announcement for Claude Fable 5.2",
+            "height": 44
+          },
+          {
+            "name": "Anthropic announcement for Claude Mythos 5.2",
+            "height": 44
+          },
+          {
+            "name": "OpenAI announcement for GPT-6.2 Astra",
+            "height": 44
+          },
+          {
+            "name": "OpenAI announcement for GPT-6.2 Sol",
+            "height": 44
+          }
+        ],
+        "window": 1440,
+        "browserZoom": 1,
+        "contentsFocus": true
+      },
+      {
+        "cssWidth": 1920,
+        "contentWidth": 1920,
+        "column": 1216,
+        "digest": "November 2026",
+        "models": [
+          {
+            "name": "OpenAI announcement for GPT-6 Cyber",
+            "height": 44
+          },
+          {
+            "name": "Anthropic announcement for Claude Fable 5.2",
+            "height": 44
+          },
+          {
+            "name": "Anthropic announcement for Claude Mythos 5.2",
+            "height": 44
+          },
+          {
+            "name": "OpenAI announcement for GPT-6.2 Astra",
+            "height": 44
+          },
+          {
+            "name": "OpenAI announcement for GPT-6.2 Sol",
+            "height": 44
+          }
+        ],
+        "window": 1920,
+        "browserZoom": 1,
+        "contentsFocus": true
+      },
+      {
+        "cssWidth": 2560,
+        "contentWidth": 2560,
+        "column": 1216,
+        "digest": "November 2026",
+        "models": [
+          {
+            "name": "OpenAI announcement for GPT-6 Cyber",
+            "height": 44
+          },
+          {
+            "name": "Anthropic announcement for Claude Fable 5.2",
+            "height": 44
+          },
+          {
+            "name": "Anthropic announcement for Claude Mythos 5.2",
+            "height": 44
+          },
+          {
+            "name": "OpenAI announcement for GPT-6.2 Astra",
+            "height": 44
+          },
+          {
+            "name": "OpenAI announcement for GPT-6.2 Sol",
+            "height": 44
+          }
+        ],
+        "window": 2560,
+        "browserZoom": 1,
+        "contentsFocus": true
+      },
+      {
+        "cssWidth": 960,
+        "contentWidth": 960,
+        "column": 928,
+        "digest": "November 2026",
+        "models": [
+          {
+            "name": "OpenAI announcement for GPT-6 Cyber",
+            "height": 44
+          },
+          {
+            "name": "Anthropic announcement for Claude Fable 5.2",
+            "height": 44
+          },
+          {
+            "name": "Anthropic announcement for Claude Mythos 5.2",
+            "height": 44
+          },
+          {
+            "name": "OpenAI announcement for GPT-6.2 Astra",
+            "height": 44
+          },
+          {
+            "name": "OpenAI announcement for GPT-6.2 Sol",
+            "height": 44
+          }
+        ],
+        "window": 1920,
+        "browserZoom": 2,
+        "contentsFocus": true
+      },
+      {
+        "cssWidth": 640,
+        "contentWidth": 640,
+        "column": 608,
+        "digest": "November 2026",
+        "models": [
+          {
+            "name": "OpenAI announcement for GPT-6 Cyber",
+            "height": 44
+          },
+          {
+            "name": "Anthropic announcement for Claude Fable 5.2",
+            "height": 44
+          },
+          {
+            "name": "Anthropic announcement for Claude Mythos 5.2",
+            "height": 44
+          },
+          {
+            "name": "OpenAI announcement for GPT-6.2 Astra",
+            "height": 44
+          },
+          {
+            "name": "OpenAI announcement for GPT-6.2 Sol",
+            "height": 44
+          }
+        ],
+        "window": 1280,
+        "browserZoom": 2,
+        "contentsFocus": true
+      }
+    ],
+    "video": [
+      {
+        "width": 375,
+        "height": 812,
+        "activation": "pointer",
+        "requestsBefore": 0,
+        "requestsAfter": 35,
+        "activatedURL": "https://www.youtube.com/embed/Qt2BdoXe4QI?autoplay=1",
+        "stableSize": [
+          327,
+          183.9375
+        ],
+        "videoTimeAdvanced": true,
+        "media": {
+          "time": 0.307745,
+          "paused": false,
+          "state": 4
+        },
+        "playerMessage": ""
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "activation": "keyboard",
+        "requestsBefore": 0,
+        "requestsAfter": 30,
+        "activatedURL": "https://www.youtube.com/embed/Qt2BdoXe4QI?autoplay=1",
+        "stableSize": [
+          736,
+          414
+        ],
+        "videoTimeAdvanced": true,
+        "media": {
+          "time": 0.874013,
+          "paused": false,
+          "state": 4
+        },
+        "playerMessage": ""
+      }
+    ],
+    "noScriptWatchURL": "https://www.youtube.com/watch?v=Qt2BdoXe4QI"
+  },
+  "pdf": {
+    "pages": 4,
+    "links": 18,
+    "model_source_annotations": 5,
+    "unchanged_page_pixels": [
+      1,
+      2,
+      3
+    ],
+    "digest_core_pt": 10.5,
+    "provider_source_pt": 9.5
+  },
+  "model_promo": {
+    "full_png": [
+      1200,
+      630
+    ],
+    "thumbnail_png": [
+      300,
+      158
+    ],
+    "nominal_thumbnail_model_name_px": 11.75,
+    "nominal_thumbnail_provider_date_px": 8
+  }
+}

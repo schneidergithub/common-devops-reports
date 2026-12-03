@@ -193,7 +193,7 @@ def check(root: Path, pages: list[Path], *, check_build: bool = True):
     if check_build and builder.is_file():
         for issue in sorted((root / "content/issues").glob("*.json")):
             data = json.loads(issue.read_text(encoding="utf-8"))
-            if data.get("status") == "draft":
+            if data.get("status", "draft") == "draft":
                 continue
             completed = subprocess.run(
                 [sys.executable, str(builder), str(issue), "--check"],

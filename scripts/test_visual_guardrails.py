@@ -9,7 +9,7 @@ import unittest
 
 from playwright.sync_api import sync_playwright
 
-from qa_site import ROOT, VISUAL_CONTRACT, load_page, local_server
+from qa_site import ROOT, VISUAL_CONTRACT, load_page, local_server, set_review_media
 
 
 @unittest.skipUnless(os.environ.get("NEWSLETTER_BROWSER"), "Set NEWSLETTER_BROWSER for visual mutation checks")
@@ -38,7 +38,7 @@ class VisualGuardrailMutationTests(unittest.TestCase):
         self.context.close()
 
     def contract(self, media="screen"):
-        self.page.emulate_media(media=media)
+        set_review_media(self.page, media)
         return self.page.evaluate(VISUAL_CONTRACT, {"data": self.data, "media": media})
 
     def test_hidden_and_replaced_art_are_rejected(self):

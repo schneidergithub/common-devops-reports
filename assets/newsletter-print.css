@@ -86,8 +86,9 @@
   .release-date { grid-row: auto; font-size: 9pt; }
   .release-date span { display: block; margin: 1mm 0 0; font-size: 8pt; }
   .release-identity h3 { font-size: 10pt; }
-  .release-identity p, .release-identity a { font-size: 8.5pt; }
-  .release-change, .release-access { grid-column: auto; font-size: 9pt; }
+  .release-identity a { display: inline; min-height: 0; }
+  .release-identity p, .release-identity a { font-size: 9.5pt; }
+  .release-change, .release-access { grid-column: auto; font-size: 10.5pt; }
   .story-followup { margin-top: 4mm; }
   .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4mm 8mm; margin-top: 4mm; max-width: none; break-inside: avoid; }
   .metrics--1 { grid-template-columns: minmax(0, 1fr); }
@@ -97,7 +98,7 @@
   .metrics strong { font-size: 17pt; }
   .metric-note, .metric-source { font-size: 8.5pt; line-height: 1.35; margin-top: 2mm; }
   .story-film { display: block; margin-top: 3mm; max-width: none; break-inside: avoid; }
-  .story-film iframe { display: none !important; }
+  .story-film iframe, .film-play, .digest-context { display: none !important; }
   .story-film figcaption { display: block; }
   .story-links { margin-top: 3mm; gap: 2mm 6mm; font-size: 9pt; break-before: avoid; break-inside: avoid; }
   .story-links a { min-height: 0; }

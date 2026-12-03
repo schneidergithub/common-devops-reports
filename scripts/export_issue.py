@@ -102,6 +102,8 @@ def server():
 
 def source_files(source, page, data):
     files = {source, page, PRINT_CSS, SHARE_TEMPLATE, ROOT / "assets/newsletter.css", ROOT / "templates/issue.html", ROOT / "scripts/build_issue.py", Path(__file__).resolve()}
+    if any(story.get("video") for story in data["stories"]):
+        files.add(ROOT / "assets/newsletter-video.js")
     reference_issue = data.get("model_releases", {}).get("source_issue")
     if reference_issue:
         files.add(ROOT / "content/issues" / f"{reference_issue}.json")
@@ -184,7 +186,6 @@ def export(source, output, page_path=None, browser_executable=None):
     if not public.path.endswith(marker):
         raise ValueError("canonical must end in /reports/YYYY-MM/ to resolve repository links")
     project_base = urlunsplit((public.scheme, public.netloc, public.path[:-len(marker)] + "/", "", ""))
-    video_links = {story["video"]["src"]: story["video"] for story in data["stories"] if story.get("video")}
 
     with server() as origin, sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True, executable_path=browser_executable, args=["--disable-gpu"])
@@ -205,23 +206,12 @@ def export(source, output, page_path=None, browser_executable=None):
         if not response or response.status != 200:
             raise ValueError(f"Could not load the generated issue: {page_path}")
         page.emulate_media(media="print")
-        report["page_preparation"] = page.evaluate("""({canonical, projectBase, origin, videoLinks}) => {
+        report["page_preparation"] = page.evaluate("""({canonical, projectBase, origin}) => {
             // Explicitly remove screen derivatives before printing: Chromium can
             // retain a cached picture candidate across media changes.
             document.querySelectorAll('picture source[media="screen"]').forEach(node => node.remove());
             document.querySelectorAll('details').forEach(node => { node.open = true; });
             document.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
-            document.querySelectorAll('iframe').forEach(frame => {
-                const figure = frame.closest('figure');
-                const video = videoLinks[frame.getAttribute('src')];
-                if (figure && video && !figure.querySelector('a[href]')) {
-                    const caption = document.createElement('figcaption');
-                    const link = document.createElement('a');
-                    link.href = video.url; link.textContent = video.title;
-                    caption.append(link); figure.append(caption);
-                }
-                frame.remove();
-            });
             let rebased = 0;
             for (const anchor of document.querySelectorAll('a[href]')) {
                 const raw = anchor.getAttribute('href');
@@ -240,7 +230,7 @@ def export(source, output, page_path=None, browser_executable=None):
                 anchor.href = target.href; anchor.removeAttribute('download'); rebased++;
             }
             return {expanded_details: document.querySelectorAll('details[open]').length, canonicalized_links: rebased};
-        }""", {"canonical": data["canonical"], "projectBase": project_base, "origin": origin, "videoLinks": video_links})
+        }""", {"canonical": data["canonical"], "projectBase": project_base, "origin": origin})
         page.wait_for_function("Array.from(document.images).every(image => image.complete)", timeout=15000)
         missing_images = page.evaluate("Array.from(document.images).filter(image => !image.naturalWidth).map(image => image.getAttribute('src'))")
         if missing_images:

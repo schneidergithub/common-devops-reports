@@ -10,12 +10,14 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
+import re
 from pathlib import Path
 import time
 from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
+from build_archive import listings
 from qa_site import ROOT, load_page, local_server
 
 
@@ -50,54 +52,59 @@ def navigation(page, base, output):
             "screenshot": snapshot(page, output, "reader-archive")}
 
 
-def archive_discovery(page, base, output):
-    """Follow archive reading, topic and PDF actions on both public listings."""
+def archive_discovery(page, base, output, root=ROOT):
+    """Follow each published issue's actions from both archive locations."""
+    expected = listings(root)
+    dates = [entry["issue"] for entry in expected]
     records = []
     for archive_path in ("index.html", "reports/index.html"):
-        load_page(page, f"{base}/{archive_path}")
-        expect(page.locator("h1")).to_have_text("Common DevOps Reports")
+        url = f"{base}/{archive_path}"
+        load_page(page, url)
         entries = page.locator(".archive-issue-entry")
-        expect(entries).to_have_count(3)
+        assert entries.locator("time").evaluate_all("els => els.map(e => e.dateTime)") == dates
+        expect(entries.locator("strong", has_text="Latest issue")).to_have_count(1)
         expect(entries.first).to_contain_text("Latest issue")
-        expect(entries.first).to_contain_text("five AI model releases")
-        dates = entries.locator("time").evaluate_all("nodes => nodes.map(node => node.dateTime)")
-        assert dates == ["2026-11", "2026-10", "2026-09"], dates
-        expect(page.locator(".archive-actions a[download]")).to_have_count(1)
-        channel = page.get_by_role("link", name="Common DevOps on YouTube", exact=True)
-        expect(channel).to_have_attribute("href", "https://www.youtube.com/@commondevops")
-        all_links = page.locator("a[href]").evaluate_all("nodes => nodes.map(node => node.href)")
-        draft_links = [url for url in all_links if any(part in urlsplit(url).path
-                      for part in ("/tmp/", "/_build/", "/reports/2026-12/"))]
-        assert not draft_links, draft_links
         expect(page.locator("form, input[type='email'], dialog")).to_have_count(0)
-        topic_links = page.locator(".archive-topics a").evaluate_all(
-            "nodes => nodes.map(node => ({label:node.textContent,href:node.href,fragment:new URL(node.href).hash}))")
-        assert [link["fragment"] for link in topic_links] == [
-            "#story-5", "#story-2", "#terminal-bench-science", "#model-releases"], topic_links
-        for link in topic_links:
-            page.get_by_role("link", name=link["label"], exact=True).click()
-            expect(page.locator(link["fragment"])).to_be_in_viewport()
-            assert urlsplit(page.url).fragment == link["fragment"][1:], page.url
-            load_page(page, f"{base}/{archive_path}")
-        page.get_by_role("link", name="Read November 2026 report", exact=True).click()
-        expect(page.locator("h1")).to_contain_text("A fake security update")
-        page.locator('nav[aria-label="Report navigation"]').get_by_role("link", name="Browse issues", exact=True).click()
-        expect(page.locator("h1")).to_have_text("Common DevOps Reports")
-        load_page(page, f"{base}/{archive_path}")
-        with page.expect_download() as download_event:
-            page.get_by_role("link", name="November PDF edition", exact=True).click()
-        download = download_event.value
-        assert download.failure() is None
-        downloaded = Path(download.path()).read_bytes()
-        expected = (ROOT / "reports/2026-11/common-devops-november-2026-current.pdf").read_bytes()
-        assert downloaded == expected, "Archive PDF must match the reviewed current artifact"
+        expect(page.get_by_role("link", name="Common DevOps on YouTube")).to_have_attribute("href", "https://www.youtube.com/@commondevops")
+        assert not page.locator('a[href*="/tmp/"], a[href*="/_build/"]').count()
+        reviewed = []
+        for index, source in enumerate(expected):
+            row = entries.nth(index)
+            month = source["issue"]
+            public = f"{base}/reports/{month}/"
+            expect(row.locator("h2")).to_have_text(source["title"])
+            read = row.locator(".archive-read")
+            assert read.evaluate("el => el.href") == public
+            read.click()
+            assert page.url == public
+            expect(page.locator("h1")).to_be_visible()
+            load_page(page, url)
+            topics = row.locator(".archive-topics a")
+            targets = source.get("topics", [])
+            expect(topics).to_have_count(len(targets))
+            for i, (anchor, label, _) in enumerate(targets):
+                link = topics.nth(i)
+                expect(link).to_have_text(label)
+                assert link.evaluate("el => el.href") == public + "#" + anchor
+                link.click()
+                expect(page.locator("#" + anchor)).to_be_in_viewport()
+                load_page(page, url)
+            pdf = row.locator("a[download]")
+            expected_pdf = source.get("pdf")
+            expect(pdf).to_have_count(1 if expected_pdf else 0)
+            digest = None
+            if expected_pdf:
+                assert pdf.evaluate("el => el.href") == public + expected_pdf
+                with page.expect_download() as download:
+                    pdf.click()
+                contents = Path(download.value.path()).read_bytes()
+                assert contents == (root / "reports" / month / expected_pdf).read_bytes()
+                assert contents.startswith(b"%PDF-")
+                digest = hashlib.sha256(contents).hexdigest()
+            reviewed.append({"issue": month, "topics": len(targets), "pdf_sha256": digest})
         screenshot = snapshot(page, output, "reader-archive-" + archive_path.replace("/", "-").replace(".html", ""))
-        records.append({"archive": archive_path, "dates": dates, "topic_links": topic_links,
-                        "draft_links": draft_links, "channel": channel.get_attribute("href"),
-                        "pdf_bytes": len(downloaded), "pdf_sha256": hashlib.sha256(downloaded).hexdigest(),
-                        "screenshot": screenshot})
-    return {"archives": records,
-            "external_channel": "Destination identity checked here; live HTTP/title verification is recorded separately in the sprint evidence"}
+        records.append({"archive": archive_path, "dates": dates, "reviewed": reviewed, "screenshot": screenshot})
+    return {"archives": records}
 
 
 def statistic_and_method(page, base, output):
@@ -188,6 +195,39 @@ def reader_print(page, base, output):
     return result
 
 
+def video_activation(page, base, output):
+    """Count attempted player loads, with a local stand-in for third-party playback."""
+    requests = []
+    def player_request(route):
+        requests.append(route.request.url)
+        route.fulfill(content_type="text/html", body="<title>Player request received</title>")
+
+    page.route("https://www.youtube.com/embed/**", player_request)
+    evidence = []
+    for width, activation in [(375, "pointer"), (1920, "keyboard")]:
+        page.set_viewport_size({"width": width, "height": 900})
+        load_page(page, f"{base}/{ISSUE}")
+        button = page.get_by_role("button", name=re.compile("^Play video:"))
+        button.scroll_into_view_if_needed()
+        expect(page.locator(".story-film iframe")).to_have_count(0)
+        assert not requests
+        before = button.bounding_box()
+        with page.expect_request("https://www.youtube.com/embed/**"):
+            if activation == "keyboard":
+                button.focus()
+                page.keyboard.press("Enter")
+            else:
+                button.click()
+        frame = page.locator(".story-film iframe")
+        expect(frame).to_be_focused()
+        expect(frame).to_have_attribute("src", "https://www.youtube.com/embed/Qt2BdoXe4QI?autoplay=1")
+        after = frame.bounding_box()
+        assert all(abs(before[k] - after[k]) < 1 for k in ("width", "height"))
+        evidence.append({"width": width, "activation": activation, "player_requests_before": 0,
+                         "player_url": requests.pop(), "frame": after})
+    return {"activation": evidence, "scope": "Initiation and layout. External media playback is checked separately."}
+
+
 def model_and_timeline(page, base, output):
     load_page(page, f"{base}/{ISSUE}")
     page.locator('.issue-contents a[href="#model-releases"]').click()
@@ -202,6 +242,15 @@ def model_and_timeline(page, base, output):
                         "access": item.locator(".release-access").inner_text(),
                         "source": item.locator("a").get_attribute("href")})
     assert all(row["date"].startswith("2026-11-") and row["source"].startswith("https://") for row in entries)
+    expect(roundup.locator(".digest-context")).to_have_text("November 2026")
+    for item in roundup.locator(".release-entry").all():
+        source = item.get_by_role("link")
+        expect(source).to_have_accessible_name(re.compile(re.escape(item.locator("h3").inner_text())))
+        assert source.bounding_box()["height"] >= 44
+    back = roundup.get_by_role("link", name="In this issue")
+    back.focus()
+    page.keyboard.press("Enter")
+    expect(page.locator("#issue-contents")).to_be_focused()
     roundup_image = snapshot(page, output, "reader-model-roundup", roundup)
     timeline = page.locator("#story-2 .timeline-figure")
     expect(timeline.locator(".timeline-event")).to_have_count(4)
@@ -302,6 +351,7 @@ def run(output, draft_page, require_draft=False, browser_executable=None):
     tasks = [("issue_to_archive", navigation), ("archive_discovery", archive_discovery), ("statistic_to_source_links", statistic_and_method),
              ("scan_stories_at_375", scan_stories), ("keyboard_skip_activation", keyboard_skip),
              ("reader_initiated_print", reader_print), ("model_roundup_and_incident_timeline", model_and_timeline)]
+    tasks.append(("video_activation", video_activation))
     if draft.is_file():
         relative = draft.relative_to(ROOT).as_posix()
         tasks.append(("draft_reader_journey", lambda page, base, dest: draft_journey(page, base, dest, relative)))

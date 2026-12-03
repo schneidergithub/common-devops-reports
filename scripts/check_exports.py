@@ -32,7 +32,7 @@ def repository_file(root, name):
     return target
 
 
-def check_manifest(manifest, root=ROOT):
+def check_manifest(manifest, root=ROOT, expected_issue=None):
     root, manifest = Path(root).resolve(), Path(manifest).resolve()
     errors = []
     result = {"passed": False, "manifest": str(manifest), "issue": None,
@@ -51,6 +51,21 @@ def check_manifest(manifest, root=ROOT):
     issue = data.get("issue")
     if not isinstance(issue, str) or not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", issue):
         errors.append("issue must be a valid YYYY-MM identifier")
+
+    if expected_issue is not None:
+        if issue != expected_issue:
+            errors.append(f"Expected an accepted manifest for {expected_issue}, found {issue}")
+        else:
+            source_name = f"content/issues/{issue}.json"
+            sources = data.get("source_sha256") or {}
+            if source_name not in sources or f"reports/{issue}/index.html" not in sources:
+                errors.append("The review must cover the selected issue source and generated page")
+            source_path = root / source_name
+            if source_path.is_file():
+                source = json.loads(source_path.read_text(encoding="utf-8"))
+                for relative in (source.get("current_pdf", {}).get("href"), source.get("share_image", {}).get("src")):
+                    if relative and f"reports/{issue}/{relative}" not in (data.get("artifacts") or {}):
+                        errors.append(f"Selected issue artifact missing from review: {relative}")
 
     review = data.get("visual_review")
     if not isinstance(review, dict):
@@ -108,9 +123,10 @@ def check_manifest(manifest, root=ROOT):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path, help="Reviewed export manifest JSON")
+    parser.add_argument("--issue", help="Require the reviewed source and distributed files of this issue")
     parser.add_argument("--output", type=Path, help="Write the JSON check result")
     args = parser.parse_args()
-    result = check_manifest(args.manifest)
+    result = check_manifest(args.manifest, expected_issue=args.issue)
     output = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
