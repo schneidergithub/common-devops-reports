@@ -17,3 +17,7 @@ Three simulated reviewers inspected the implementation. The senior frontend revi
 ## Verification
 
 The release was checked at eight normal-zoom widths (320, 375, 390, 560, 561, 1920, 2560 and 3440 pixels). A secondary native 200% reflow check used a 1280-pixel window. All four rendered PDF pages matched the prior edition at 144 dpi, including their 14 bookmarks and 16 link rectangles and destinations. All eight regenerated promotional PNGs matched their prior bytes. [Export provenance](../qa/2026-11-export-review.json)
+
+## Publication
+
+[PR #45](https://github.com/schneidergithub/common-devops-reports/pull/45) merged at `42f15f7993f7` after the release checks passed. The [main quality run](https://github.com/schneidergithub/common-devops-reports/actions/runs/47267972293) and [Pages deployment](https://github.com/schneidergithub/common-devops-reports/actions/runs/47267971496) passed. [Live verification](../qa/sprint-15-live.json) matched 32 public files to the release. Live measurements matched the reviewed candidate at all eight normal-zoom sizes and in the secondary reflow check.
