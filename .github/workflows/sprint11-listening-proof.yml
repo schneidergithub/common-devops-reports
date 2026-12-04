@@ -1,0 +1,21 @@
+name: Sprint 11 NVDA reading proof
+on:
+  push:
+    branches: [newsletter-s11-screen-reader-proof]
+permissions:
+  contents: read
+jobs:
+  listen:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install the test tools on the disposable runner
+        run: |
+          npm install --no-save @guidepup/setup@0.29.3 @guidepup/guidepup@0.40.0 playwright-core@1.65.2
+          npx --no-install guidepup setup --ci
+          npx --no-install guidepup install
+      - name: Read the newsletter workflows with NVDA
+        run: node scripts/sprint11-listening-proof.cjs
