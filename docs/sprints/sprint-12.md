@@ -38,3 +38,7 @@ NVDA read each of the four evidence titles as a level-three heading. The transcr
 The suite covered 29 component and regression tests, nine viewport widths from 320 through 2560, keyboard story jumps and returns, text enlargement, the December draft and archive rehearsals, internal links, and export consistency. The results describe controlled Chrome rendering and automated NVDA output. Reader task times, human preference, physical devices and VoiceOver were outside this review.
 
 [Rendered layout comparison](../qa/sprint-12-layout.jpg) · [Measured results and protected artwork hashes](../qa/sprint-12-review.json) · [NVDA transcript](../qa/sprint-12-nvda.json) · [Export provenance](../qa/2026-11-export-review.json)
+
+## Publication
+
+[Release PR #39](https://github.com/schneidergithub/common-devops-reports/pull/39) merged at `0b89410cf592` after its quality gate passed. The [main quality run](https://github.com/schneidergithub/common-devops-reports/actions/runs/47258321124) and [Pages deployment](https://github.com/schneidergithub/common-devops-reports/actions/runs/47258320308) passed. [Live verification](../qa/sprint-12-live.json) matched 32 public files to the release, including the issue, the four-page PDF, both archives, the protected artwork, the video poster and all eight promotional assets. Live geometry at mobile, both wide desktop sizes and native 200% zoom matched the reviewed measurements.

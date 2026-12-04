@@ -1,0 +1,482 @@
+{
+  "verified_at_utc": "2026-12-04T03:20:19.503148+00:00",
+  "revision": "0b89410cf592d974204249cd75c2d3bd8675860f",
+  "files_matching_revision": [
+    {
+      "path": "index.html",
+      "url": "https://www.aaronschneider.org/common-devops-reports/",
+      "bytes": 3261,
+      "sha256": "369ba08986dce9b6a50729b019814a50bbc665e46526202c7ac08c38509eeee5"
+    },
+    {
+      "path": "reports/index.html",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/",
+      "bytes": 3206,
+      "sha256": "90c89779ae00261ebf2d6e764a960cd64982397e8bdaae5b602ceb9c2ac3a537"
+    },
+    {
+      "path": "reports/2026-11/index.html",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/",
+      "bytes": 21531,
+      "sha256": "5c77f7910448ab877170a67f4aa6df15958f7ed9500023296108840127d3b22b"
+    },
+    {
+      "path": "assets/newsletter.css",
+      "url": "https://www.aaronschneider.org/common-devops-reports/assets/newsletter.css",
+      "bytes": 22773,
+      "sha256": "a6230bff9eb1bafe2aba8137be1386e538465064f44be190f6e86a62bdb4d211"
+    },
+    {
+      "path": "assets/newsletter-print.css",
+      "url": "https://www.aaronschneider.org/common-devops-reports/assets/newsletter-print.css",
+      "bytes": 9956,
+      "sha256": "6481118364ff8792d3e6ff0db13f36a1f564bf142023d84b2670c56d85b7c8c6"
+    },
+    {
+      "path": "assets/newsletter-video.js",
+      "url": "https://www.aaronschneider.org/common-devops-reports/assets/newsletter-video.js",
+      "bytes": 699,
+      "sha256": "0a2fd1cc40795ebc3df5651a57d9b2c69c59f5217f62cee807aff184fbe58f54"
+    },
+    {
+      "path": "assets/archive-index.css",
+      "url": "https://www.aaronschneider.org/common-devops-reports/assets/archive-index.css",
+      "bytes": 3481,
+      "sha256": "c3a13aed127892dbf6bfb2e798b863ea791d1c4d98ada0a621e0ba799597f0d6"
+    },
+    {
+      "path": "reports/2026-11/common-devops-november-2026-current.pdf",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/common-devops-november-2026-current.pdf",
+      "bytes": 3698458,
+      "sha256": "7fd01ffbab38852768ba185a5e833058f2bf1332021aee9a6b1a77b3823564d3",
+      "pages": 4,
+      "links": 18,
+      "completeModelRecords": 5,
+      "bookmark_count": 14,
+      "repaired_labels": [
+        "A fake security update ran on nearly 3,000 servers",
+        "Fake update for OPSSHIELD’s cPGuard exposed server credentials"
+      ]
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-v3.png",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/november-share-v3.png",
+      "bytes": 371165,
+      "sha256": "0f1bacf322b17d2bd26b33b738dc71a4da5b770cc5e51122f7efa0ec7bfb9acd"
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-thumbnail.png",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/november-share-thumbnail.png",
+      "bytes": 41881,
+      "sha256": "d3e0bc470012864d6fa5d72d68a1aa88c0233ec786a2c1d98683f85e41cc95c9",
+      "pixels": [
+        300,
+        158
+      ]
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-outage.png",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/november-share-outage.png",
+      "bytes": 222508,
+      "sha256": "f85f9c4c4c2fc3e1a2db57fe42ad1d15ad6081b0a220acb2ea9225a50fc15092"
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-outage-thumbnail.png",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/november-share-outage-thumbnail.png",
+      "bytes": 32411,
+      "sha256": "83d19aab5ef50bdabcb885f396e7107d938e0dcca1473df97769279b0c73f5fd",
+      "pixels": [
+        300,
+        158
+      ]
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-research.png",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/november-share-research.png",
+      "bytes": 315179,
+      "sha256": "dd6d8cd3219d21b41054a5292148e27f9573737b2aab356fc604c9657b344894"
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-research-thumbnail.png",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/november-share-research-thumbnail.png",
+      "bytes": 35501,
+      "sha256": "cdca7806123f91306599437d2eaa39a5bad6a88d6d4d9491a6a8b332a99eba7a",
+      "pixels": [
+        300,
+        158
+      ]
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-models.png",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/november-share-models.png",
+      "bytes": 96734,
+      "sha256": "9b1b3b421833a95b9693afc5a18ef85d171cfbfd6ffefba3cec1deeffb79b10c"
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-models-thumbnail.png",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/november-share-models-thumbnail.png",
+      "bytes": 33012,
+      "sha256": "d4619d09660cdb7bdcebcc731a83ff688bbc91d9a4d47b07873bfa210943ef72",
+      "pixels": [
+        300,
+        158
+      ]
+    },
+    {
+      "path": "reports/2026-11/assets/ending-north-american-gateway-interruption.webp",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/ending-north-american-gateway-interruption.webp",
+      "bytes": 97684,
+      "sha256": "1cee7f4019aa55a0b3b79b62975b640d39e62b5764209d36648ceaedfe96c4a3"
+    },
+    {
+      "path": "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks-screen.webp",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks-screen.webp",
+      "bytes": 96202,
+      "sha256": "fa8bbafbc4199917ed580235ab55be89983a186a1401464acfe953918df3ec89"
+    },
+    {
+      "path": "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks.webp",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks.webp",
+      "bytes": 492946,
+      "sha256": "e48e0fdee78ccf1c0e16820f243d551a4bda579b8f0fdcf13956e51738a821a4"
+    },
+    {
+      "path": "reports/2026-11/assets/ending-update-reaching-customer-servers.webp",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/ending-update-reaching-customer-servers.webp",
+      "bytes": 110040,
+      "sha256": "d61ad2fb9c1951fbea1542ce6fc7105f9d54d6db8d5b281058d545abff23f6fe"
+    },
+    {
+      "path": "reports/2026-11/assets/fake-update-cover.jpg",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/fake-update-cover.jpg",
+      "bytes": 141826,
+      "sha256": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122"
+    },
+    {
+      "path": "reports/2026-11/assets/fake-update-phone.jpg",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/fake-update-phone.jpg",
+      "bytes": 81454,
+      "sha256": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500"
+    },
+    {
+      "path": "reports/2026-11/assets/outage-global-color-icons-1200.webp",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/outage-global-color-icons-1200.webp",
+      "bytes": 55526,
+      "sha256": "4c09144201b635097b87832d04af9eb768aa49404918558a8f1d12c3ac752578"
+    },
+    {
+      "path": "reports/2026-11/assets/outage-global-color-icons-640.webp",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/outage-global-color-icons-640.webp",
+      "bytes": 25468,
+      "sha256": "a04c091038d514c587e7ae32a41eb4af353cf5ab3bc843ee6363afa80e96847b"
+    },
+    {
+      "path": "reports/2026-11/assets/outage-global-color-icons-960.webp",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/outage-global-color-icons-960.webp",
+      "bytes": 41980,
+      "sha256": "c2f4e0fb887a6dc3760a4ff09f2b4c539af717ad435e554f14899b78a23f7299"
+    },
+    {
+      "path": "reports/2026-11/assets/outage-global-color-icons.jpg",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/outage-global-color-icons.jpg",
+      "bytes": 191382,
+      "sha256": "5eaca9a62da4ae85702b8aa961d61268d6959b4ce90cef5944862443633f59be"
+    },
+    {
+      "path": "reports/2026-11/assets/terminal-bench-discussion-poster.jpg",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/terminal-bench-discussion-poster.jpg",
+      "bytes": 131020,
+      "sha256": "97bc9974c8ccf16e8ee5cfbaa0c69959f79a5a0bf65cdfcd283f91527e101142"
+    },
+    {
+      "path": "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-1536.webp",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/terminal-bench-science-book-of-criticisms-1536.webp",
+      "bytes": 236988,
+      "sha256": "d6480f6f3cb62d96dd7587c51b94e297877d04091a03f580e70de03c7c0e3f62"
+    },
+    {
+      "path": "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp",
+      "bytes": 63988,
+      "sha256": "a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f"
+    },
+    {
+      "path": "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp",
+      "bytes": 122022,
+      "sha256": "75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d"
+    },
+    {
+      "path": "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg",
+      "bytes": 591580,
+      "sha256": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0"
+    },
+    {
+      "path": "reports/2026-11/assets/ending-pull-request-open-to-merge.webp",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/ending-pull-request-open-to-merge.webp",
+      "bytes": 99734,
+      "sha256": "957f255dec6c8f3dc753fffbd80d18e116fdc389b282b50f95e687f8d86dea52"
+    }
+  ],
+  "archives": [
+    {
+      "path": "/",
+      "months": [
+        "2026-11",
+        "2026-10",
+        "2026-09"
+      ]
+    },
+    {
+      "path": "reports/",
+      "months": [
+        "2026-11",
+        "2026-10",
+        "2026-09"
+      ]
+    }
+  ],
+  "320px_digest_keyboard_return": true,
+  "illustrations": [
+    "assets/fake-update-cover.jpg",
+    "assets/outage-global-color-icons.jpg",
+    "assets/terminal-bench-science-book-of-criticisms.jpg"
+  ],
+  "category_colors": [
+    "rgb(132, 53, 44)",
+    "rgb(38, 91, 85)",
+    "rgb(37, 78, 177)"
+  ],
+  "final_feature_sources": [
+    2,
+    2,
+    2
+  ],
+  "digest_landings": [
+    {
+      "width": 375,
+      "height": 812,
+      "arrival": "shared",
+      "heading_top": 83.15625
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "arrival": "contents",
+      "heading_top": 83.15625
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "arrival": "shared",
+      "heading_top": 82.359375
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "arrival": "contents",
+      "heading_top": 82.359375
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "arrival": "shared",
+      "heading_top": 82.359375
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "arrival": "contents",
+      "heading_top": 82.359375
+    }
+  ],
+  "passed": true,
+  "layout_checks": [
+    {
+      "window": 375,
+      "zoom": 1,
+      "viewport": 375,
+      "documentWidth": 375,
+      "timeline": 541,
+      "digest": 1690,
+      "leadTop": 1011,
+      "art": 192,
+      "statuses": [
+        [
+          "Limited release",
+          "rgb(135, 74, 11)"
+        ],
+        [
+          "Available",
+          "rgb(33, 99, 63)"
+        ],
+        [
+          "Verification required",
+          "rgb(135, 74, 11)"
+        ],
+        [
+          "API available; app preview",
+          "rgb(71, 85, 105)"
+        ],
+        [
+          "API available; app preview",
+          "rgb(71, 85, 105)"
+        ]
+      ],
+      "storyLinks": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "window": 1024,
+      "zoom": 1,
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "timeline": 318,
+      "digest": 807,
+      "leadTop": 683,
+      "art": 233,
+      "statuses": [
+        [
+          "Limited release",
+          "rgb(135, 74, 11)"
+        ],
+        [
+          "Available",
+          "rgb(33, 99, 63)"
+        ],
+        [
+          "Verification required",
+          "rgb(135, 74, 11)"
+        ],
+        [
+          "API available; app preview",
+          "rgb(71, 85, 105)"
+        ],
+        [
+          "API available; app preview",
+          "rgb(71, 85, 105)"
+        ]
+      ],
+      "storyLinks": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "window": 1920,
+      "zoom": 1,
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "timeline": 318,
+      "digest": 786,
+      "leadTop": 742,
+      "art": 233,
+      "statuses": [
+        [
+          "Limited release",
+          "rgb(135, 74, 11)"
+        ],
+        [
+          "Available",
+          "rgb(33, 99, 63)"
+        ],
+        [
+          "Verification required",
+          "rgb(135, 74, 11)"
+        ],
+        [
+          "API available; app preview",
+          "rgb(71, 85, 105)"
+        ],
+        [
+          "API available; app preview",
+          "rgb(71, 85, 105)"
+        ]
+      ],
+      "storyLinks": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "window": 2560,
+      "zoom": 1,
+      "viewport": 2560,
+      "documentWidth": 2560,
+      "timeline": 318,
+      "digest": 786,
+      "leadTop": 742,
+      "art": 233,
+      "statuses": [
+        [
+          "Limited release",
+          "rgb(135, 74, 11)"
+        ],
+        [
+          "Available",
+          "rgb(33, 99, 63)"
+        ],
+        [
+          "Verification required",
+          "rgb(135, 74, 11)"
+        ],
+        [
+          "API available; app preview",
+          "rgb(71, 85, 105)"
+        ],
+        [
+          "API available; app preview",
+          "rgb(71, 85, 105)"
+        ]
+      ],
+      "storyLinks": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "window": 1280,
+      "zoom": 2,
+      "viewport": 640,
+      "documentWidth": 640,
+      "timeline": 387,
+      "digest": 1314,
+      "leadTop": 1026,
+      "art": 169,
+      "statuses": [
+        [
+          "Limited release",
+          "rgb(135, 74, 11)"
+        ],
+        [
+          "Available",
+          "rgb(33, 99, 63)"
+        ],
+        [
+          "Verification required",
+          "rgb(135, 74, 11)"
+        ],
+        [
+          "API available; app preview",
+          "rgb(71, 85, 105)"
+        ],
+        [
+          "API available; app preview",
+          "rgb(71, 85, 105)"
+        ]
+      ],
+      "storyLinks": [
+        2,
+        2,
+        2
+      ]
+    }
+  ]
+}
