@@ -96,6 +96,8 @@
   .metrics > div { padding: 0; }
   .metrics dt { font-size: 9pt; line-height: 1.35; }
   .metrics strong { font-size: 17pt; }
+  .metrics--1 > div { column-gap: 5mm; }
+  .metrics--1 strong { font: 700 17pt/1.1 Arial, sans-serif; }
   .metric-note, .metric-source { font-size: 8.5pt; line-height: 1.35; margin-top: 2mm; }
   .story-film { display: block; margin-top: 3mm; max-width: none; break-inside: avoid; }
   .story-film iframe, .film-play, .digest-context { display: none !important; }

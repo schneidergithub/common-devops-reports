@@ -105,6 +105,9 @@ def source_files(source, page, data):
     files = {source, page, PRINT_CSS, SHARE_TEMPLATE, ROOT / "assets/newsletter.css", ROOT / "templates/issue.html", ROOT / "scripts/build_issue.py", Path(__file__).resolve()}
     if any(story.get("video") for story in data["stories"]):
         files.add(ROOT / "assets/newsletter-video.js")
+    for story in data["stories"]:
+        if poster := (story.get("video") or {}).get("poster"):
+            files.add(local_asset(data["issue"], poster))
     reference_issue = data.get("model_releases", {}).get("source_issue")
     if reference_issue:
         files.add(ROOT / "content/issues" / f"{reference_issue}.json")

@@ -84,9 +84,12 @@ h1 span { color: var(--accent); }
 figcaption { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-top: .65rem; max-width: var(--measure); }
 .story-film { max-width: 46rem; margin-top: 1.75rem; }
 .story-film iframe, .film-play { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; background: var(--ink); }
-.film-play { color: white; cursor: pointer; font-family: inherit; font-size: 1.125rem; font-weight: 700; }
+.film-play { position: relative; overflow: hidden; padding: 0; color: white; cursor: pointer; font-family: inherit; font-size: 1.125rem; font-weight: 700; }
 .film-play[hidden] { display: none; }
-.film-play span { display: block; font-size: 2rem; color: var(--accent); }
+.film-poster { display: block; width: 100%; height: 100%; object-fit: contain; }
+.film-control { display: inline-flex; align-items: center; gap: .55em; padding: .45em .85em; border-radius: .35em; background: #141820; color: white; font-size: 1rem; }
+.film-poster + .film-control { position: absolute; bottom: .7rem; right: .7rem; }
+.film-play:hover .film-control, .film-play:focus-visible .film-control { background: var(--lab); }
 .film-play:focus-visible { outline: 3px solid var(--lab); outline-offset: 3px; }
 .digest-context { color: var(--muted); font-size: .875rem; margin-bottom: .35rem; }
 .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.25rem 2rem; max-width: var(--editorial-width); margin: 1.75rem 0 0; padding: 0; }
@@ -116,6 +119,22 @@ figcaption { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-t
 .comparison-table th { color: var(--story-accent); font-weight: 700; }
 .comparison-table tbody tr { border-bottom: 1px solid var(--rule); }
 .story-links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1.25rem; font-size: .9375rem; }
+/* Keep a single finding together, with the value beside its explanation. */
+.metrics--1 > div { display: grid; grid-template-columns: fit-content(45%) minmax(0, 1fr); column-gap: 1.25rem; align-content: start; align-items: baseline; }
+.metrics--1 dd { display: contents; }
+.metrics--1 strong { grid-column: 1; grid-row: 1 / span 2; font: 700 clamp(2rem, 3.6vw, 3rem)/1.04 var(--font-display); }
+.metrics--1 dt { grid-column: 2; grid-row: 1; }
+.metrics--1 .metric-note, .metrics--1 .metric-source { grid-column: 2; margin-top: .15rem; color: var(--muted); }
+.metrics--1 .metric-source { color: var(--link); }
+.source-label { align-self: center; color: var(--muted); font-weight: 700; font-size: .82em; }
+@media screen and (max-width: 40rem) {
+  .metrics--1 > div { grid-template-columns: 1fr; }
+  .metrics--1 strong, .metrics--1 dt, .metrics--1 .metric-note, .metrics--1 .metric-source { grid-column: 1; }
+  .metrics--1 strong { grid-row: 1; }
+  .metrics--1 dt { grid-row: 2; margin-top: .35rem; }
+  .story-links { flex-direction: column; align-items: flex-start; gap: 0; }
+  .source-label { align-self: flex-start; }
+}
 .story-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .workflow-steps { grid-template-columns: repeat(var(--workflow-count), minmax(0, 1fr)); gap: 1rem 2rem; }
 .workflow-node > strong { color: var(--story-accent); }
