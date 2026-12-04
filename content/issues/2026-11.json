@@ -86,7 +86,7 @@
         {
           "value": "About 2,950",
           "label": "Customer servers that ran the malicious update",
-          "note": "Execution window: November 2, 2026 · 02:08–03:20 UTC."
+          "note": "November 2, 2026 · 02:08–03:20 UTC."
         }
       ],
       "links": [
@@ -99,7 +99,12 @@
           "url": "https://github.com/schneidergithub/common-devops-reports/blob/main/docs/editorial/2026-11-source-register.md#security-incident"
         }
       ],
-      "nav_label": "Compromised security update"
+      "nav_label": "Compromised security update",
+      "illustrated_ending": {
+        "sentence_html": "<strong>{value} customer servers</strong> ran the malicious update.",
+        "src": "assets/ending-update-reaching-customer-servers.webp",
+        "alt": "A red update package passes into rows of server racks."
+      }
     },
     {
       "id": "story-2",
@@ -114,9 +119,8 @@
       ],
       "metrics": [
         {
-          "value": "More than 80%",
-          "label": "North American gateways unresponsive at peak",
-          "note": "Peak impact during the November 12–13 disruption."
+          "value": "more than 80%",
+          "label": "North American gateways unresponsive at peak"
         }
       ],
       "diagram": {
@@ -237,7 +241,12 @@
           }
         ]
       },
-      "nav_label": "Microsoft 365 outage"
+      "nav_label": "Microsoft 365 outage",
+      "illustrated_ending": {
+        "sentence_html": "At the peak of the November 12–13 outage, <strong>{value} of North American gateways</strong> were unresponsive.",
+        "src": "assets/ending-north-american-gateway-interruption.webp",
+        "alt": "Disconnected teal routes lead into a gateway over a map of North America."
+      }
     },
     {
       "id": "terminal-bench-science",
@@ -288,7 +297,7 @@
       "metrics_label": "MDD Executive Function development record",
       "metrics": [
         {
-          "value": "About 80 days",
+          "value": "about 80 days",
           "label": "Pull request opening to merge",
           "note": "August 18–November 7, 2026 UTC.",
           "source_url": "https://github.com/harbor-framework/terminal-bench-science/pull/1513",
@@ -326,7 +335,12 @@
           }
         ]
       },
-      "nav_label": "Terminal-Bench-Science"
+      "nav_label": "Terminal-Bench-Science",
+      "illustrated_ending": {
+        "sentence_html": "The pull request merged <strong>{value}</strong> after it opened.",
+        "src": "assets/ending-pull-request-open-to-merge.webp",
+        "alt": "Two blue development paths converge over a folded sequence of revisions."
+      }
     }
   ],
   "briefs": [],

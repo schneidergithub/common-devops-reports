@@ -102,6 +102,10 @@
   .story-film { display: block; margin-top: 3mm; max-width: none; break-inside: avoid; }
   .story-film iframe, .film-play, .digest-context { display: none !important; }
   .story-film figcaption { display: block; }
+  .story-ending { margin-top: 4mm; break-inside: avoid; }
+  .ending-panel { grid-template-columns: minmax(0, 1fr) 36mm; gap: 4mm; padding: 3mm 4mm; print-color-adjust: exact; }
+  .ending-sentence { font: 12pt/1.3 Arial, sans-serif; }
+  .ending-note { margin-top: 1mm; font-size: 9pt; }
   .story-links { margin-top: 3mm; gap: 2mm 6mm; font-size: 9pt; break-before: avoid; break-inside: avoid; }
   .story-links a { min-height: 0; }
   .issue-takeaways { break-inside: avoid; }

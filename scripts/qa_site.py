@@ -38,6 +38,9 @@ def published_pages(root):
 # source must not silently redefine a passing visual contract. New artwork or
 # optimized derivatives require a reviewed update to this explicit contract.
 NOVEMBER_IMAGES = {
+    "ending-update-reaching-customer-servers.webp": "d61ad2fb9c1951fbea1542ce6fc7105f9d54d6db8d5b281058d545abff23f6fe",
+    "ending-north-american-gateway-interruption.webp": "1cee7f4019aa55a0b3b79b62975b640d39e62b5764209d36648ceaedfe96c4a3",
+    "ending-pull-request-open-to-merge.webp": "957f255dec6c8f3dc753fffbd80d18e116fdc389b282b50f95e687f8d86dea52",
     "terminal-bench-discussion-poster.jpg": "97bc9974c8ccf16e8ee5cfbaa0c69959f79a5a0bf65cdfcd283f91527e101142",
     "fake-update-cover.jpg": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122",
     "fake-update-phone.jpg": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500",
@@ -75,6 +78,9 @@ VISUAL_CONTRACT = r"""({data, media}) => {
   };
   const norm=value=>(value||'').replace(/\s+/g,' ').trim();
   const imageContracts=[
+    ['#story-5 .ending-panel img','ending-update-reaching-customer-servers.webp',['ending-update-reaching-customer-servers.webp']],
+    ['#story-2 .ending-panel img','ending-north-american-gateway-interruption.webp',['ending-north-american-gateway-interruption.webp']],
+    ['#terminal-bench-science .ending-panel img','ending-pull-request-open-to-merge.webp',['ending-pull-request-open-to-merge.webp']],
     ['.cover-art img','fake-update-cover.jpg',['fake-update-cover.jpg','fake-update-phone.jpg']],
     ['#story-2 .story-art img','outage-global-color-icons.jpg',['outage-global-color-icons.jpg', 'outage-global-color-icons-640.webp', 'outage-global-color-icons-960.webp', 'outage-global-color-icons-1200.webp']],
     ['#terminal-bench-science .story-art img','terminal-bench-science-book-of-criticisms.jpg',['terminal-bench-science-book-of-criticisms.jpg', 'terminal-bench-science-book-of-criticisms-640.webp', 'terminal-bench-science-book-of-criticisms-960.webp', 'terminal-bench-science-book-of-criticisms-1536.webp']]
@@ -106,10 +112,15 @@ VISUAL_CONTRACT = r"""({data, media}) => {
     if(!story)continue;
     const border=getComputedStyle(story);
     check(border.borderTopColor===color&&parseFloat(border.borderTopWidth)>0,`${key} story boundary color lost`);
-    for(const selector of ['.eyebrow','.figure-title','.metrics strong']){
+    for(const selector of ['.eyebrow','.figure-title']){
       const nodes=Array.from(story.querySelectorAll(selector));
       check(nodes.length>0&&nodes.every(el=>visible(el)&&getComputedStyle(el).color===color),`${key} ${selector} accent lost`);
     }
+    const ending=story.querySelector(':scope > footer.story-ending:last-child');
+    const value=data.stories.find(item=>item.id===story.id).metrics[0].value;
+    check(visible(ending?.querySelector('.ending-sentence strong')) &&
+          ending.textContent.includes(value) && ending.querySelectorAll('.story-links a').length===2,
+          `${key} closing finding or source links missing`);
     const panel=story.querySelector('.process-figure');
     check(visible(panel)&&getComputedStyle(panel).backgroundColor===tint,`${key} workflow tint lost`);
     if(media==='print'&&panel)check(getComputedStyle(panel).printColorAdjust==='exact',`${key} print color preservation lost`);
