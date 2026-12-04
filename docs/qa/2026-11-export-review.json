@@ -1,26 +1,27 @@
 {
   "schema_version": 1,
   "issue": "2026-11",
-  "generated_at_utc": "2026-12-04T01:09:06.386525+00:00",
+  "generated_at_utc": "2026-12-04T01:41:55.544514+00:00",
   "browser_version": "158.0.8127.108",
   "source_sha256": {
-    "assets/newsletter-print.css": "359dfda4a479669e0bb08bc704dafcbdfde1ce887a4b6e1f88ee711839577cc0",
+    "assets/newsletter-print.css": "a0af20f9019c40d39042b3408b6b0aeb847e63c4c937089033d541ce06cbe6fa",
     "assets/newsletter-video.js": "0a2fd1cc40795ebc3df5651a57d9b2c69c59f5217f62cee807aff184fbe58f54",
-    "assets/newsletter.css": "83ab4bebd56420c3bbd1c7c33bb078c99e81ee1126ebd3f5b97c709169a1760d",
-    "content/issues/2026-11.json": "971961b86cd2acb8e63649fb4ad882ba54a639680b9d593c2d71e4d3285d2dae",
+    "assets/newsletter.css": "7fc580a6233a225d2120fd0173e3e43576c3f9fc8104f57cfb7ffb3a7801ca34",
+    "content/issues/2026-11.json": "ae641318061590d1be50f1e67adb9f2658cf2fc97d0bec1d9fc2fdd34c614be3",
     "reports/2026-11/assets/fake-update-cover.jpg": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122",
     "reports/2026-11/assets/fake-update-phone.jpg": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500",
     "reports/2026-11/assets/outage-global-color-icons-1200.webp": "4c09144201b635097b87832d04af9eb768aa49404918558a8f1d12c3ac752578",
     "reports/2026-11/assets/outage-global-color-icons-640.webp": "a04c091038d514c587e7ae32a41eb4af353cf5ab3bc843ee6363afa80e96847b",
     "reports/2026-11/assets/outage-global-color-icons-960.webp": "c2f4e0fb887a6dc3760a4ff09f2b4c539af717ad435e554f14899b78a23f7299",
     "reports/2026-11/assets/outage-global-color-icons.jpg": "5eaca9a62da4ae85702b8aa961d61268d6959b4ce90cef5944862443633f59be",
+    "reports/2026-11/assets/terminal-bench-discussion-poster.jpg": "97bc9974c8ccf16e8ee5cfbaa0c69959f79a5a0bf65cdfcd283f91527e101142",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-1536.webp": "d6480f6f3cb62d96dd7587c51b94e297877d04091a03f580e70de03c7c0e3f62",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp": "a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp": "75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
-    "reports/2026-11/index.html": "0af7d93df3fa133e60770dab33a2ecf7d9aa679b09680a41276874d71731e7bc",
-    "scripts/build_issue.py": "4ab36f290fa8fad75ddb18e73906d68b483d48123b006ac8516031b4fe15f9d6",
-    "scripts/export_issue.py": "ce97152474e0248d9d3147aa29f965ed3f0f9ed7f762daee58b9f2618f28e301",
+    "reports/2026-11/index.html": "b9267df5e0731bbc30f34c74b468afdd4686dddd816b8570e9c3a355e6b57baa",
+    "scripts/build_issue.py": "81966a5a182b1292b30e8133f80b3c6b00020442b02a5b7f66083ce67aab8012",
+    "scripts/export_issue.py": "ae0a013eddff100da053403b2be02d827e70559a257d7f223621caa755cfa283",
     "templates/issue.html": "59205135f423dd929ea0fd4a587f49fe4f110a40eb017daabdcca36cfa0bbf2e",
     "templates/share.html": "7a710884c40b7082b8f887bc7cb2d3c158cd73fa3d8a64c9c283c6573555976e"
   },
@@ -31,11 +32,11 @@
     "local_preview_links": 0,
     "blank_text_pages": []
   },
-  "source_revision": "Sprint 11 candidate based on fe9c6e1. Exact source hashes recorded.",
+  "source_revision": "Story ending and video preview revision based on 831a703. Exact source hashes recorded.",
   "artifacts": {
     "reports/2026-11/common-devops-november-2026-current.pdf": {
-      "bytes": 1288649,
-      "sha256": "2343cdb678e10a6bf47f0db112f5b509724bd7609851f50aaef017d949659f28"
+      "bytes": 1301096,
+      "sha256": "a82f1ec526e754fb7b69742dd4a698cb0e1e76f0029c9baa9774df3accadbf91"
     },
     "reports/2026-11/assets/november-share-v3.png": {
       "bytes": 371165,
@@ -127,11 +128,11 @@
   "visual_review": {
     "status": "accepted",
     "reviewer": "AI-assisted visual and structural review",
-    "reviewed_at_utc": "2026-12-04T01:09:41.844480+00:00",
+    "reviewed_at_utc": "2026-12-04T01:44:24.033576+00:00",
     "notes": [
-      "Reviewed all four rendered pages. Each page matches the Sprint 10 render pixel for pixel. All ten bookmark destinations and all 18 links are identical. Two previously joined words now have their source heading spacing.",
-      "All four 1200×630 promotions and all four 300×158 thumbnails match the previous release pixel for pixel. The model thumbnail retains five full names, providers and dates.",
-      "Checked wide desktop at 1920 and 2560 pixels and native 200% Chrome zoom at 1280 and 1920 pixels."
+      "Inspected all four rendered pages. Each feature ends with the emphasized value, its definition and two labeled sources. All ten bookmark titles, destinations by page and 18 link URLs were preserved.",
+      "All four promotional cards and 300px thumbnails matched the previous release pixel for pixel. The video preview uses the original 1280×720 YouTube thumbnail for Qt2BdoXe4QI, retrieved from https://i.ytimg.com/vi/Qt2BdoXe4QI/maxresdefault.jpg and served locally.",
+      "Inspected the endings and preview at 375, 1920 and 2560 pixels. The native poster remains separate from the PDF watch link."
     ]
   },
   "print_images": [
@@ -152,6 +153,12 @@
       "selected": "terminal-bench-science-book-of-criticisms.jpg",
       "width": 1008,
       "height": 672
+    },
+    {
+      "src": "assets/terminal-bench-discussion-poster.jpg",
+      "selected": "terminal-bench-discussion-poster.jpg",
+      "width": 1280,
+      "height": 720
     }
   ],
   "corrected_bookmarks": [

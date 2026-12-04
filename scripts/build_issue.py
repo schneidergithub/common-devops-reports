@@ -558,11 +558,14 @@ def render_issue(data, output_path=None):
         video = ""
         if story.get("video"):
             v = story["video"]
+            poster = (f'<img class="film-poster" src="{esc(rebase(v["poster"]))}" alt="" '
+                      f'width="1280" height="720" loading="lazy" decoding="async">'
+                      if v.get("poster") else "")
             video = (f'<figure class="story-film"><button type="button" class="film-play" hidden '
                      f'data-embed="{esc(v["src"])}" aria-label="Play video: {esc(v["title"])}">'
-                     f'<span aria-hidden="true">▶</span> Play discussion</button>'
+                     f'{poster}<span class="film-control"><span aria-hidden="true">▶</span> Play discussion</span></button>'
                      f'<figcaption><a href="{esc(v["url"])}">{esc(v["title"])}</a></figcaption></figure>')
-        links = '<div class="story-links">' + "".join(f'<a href="{esc(rebase(link["url"]))}">{esc(link["label"])}</a>' for link in story["links"]) + '</div>' if "links" in story else ""
+        links = '<div class="story-links"><span class="source-label">Sources</span> ' + " ".join(f'<a href="{esc(rebase(link["url"]))}">{esc(link["label"])}</a>' for link in story["links"]) + '</div>' if story.get("links") else ""
         return f'''<section class="story category-{category}" id="{esc(story["id"])}" tabindex="-1" aria-labelledby="{esc(story["heading_id"])}">
 <header class="story-heading"><p class="eyebrow">{esc(story["category"])}</p><h2 id="{esc(story["heading_id"])}">{esc(story["title"])}</h2>{date}<a class="back-to-contents" href="#issue-contents">In this issue</a></header>
 <div class="story-layout{media_class}"><div class="story-copy">{prose}</div>{art}</div>
@@ -624,8 +627,8 @@ def render_issue(data, output_path=None):
         "page_title":esc(data["title"] + " | Common DevOps"), "description":esc(data["description"]),
         "canonical":esc(data["canonical"]), "social_metadata":"\n".join(social),
         "robots_metadata":'<meta name="robots" content="noindex, nofollow">' if draft else "",
-        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=8",
-        "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=7",
+        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=9",
+        "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=8",
         "player_script": (f'<script defer src="{esc(rebase("../../assets/newsletter-video.js"))}"></script>'
                           if any(story.get("video") for story in data["stories"]) else ""),
         "draft_banner":'<aside class="draft-banner">Production rehearsal · Sample content · Not a published issue</aside>' if draft else "",

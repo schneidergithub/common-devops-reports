@@ -257,6 +257,7 @@
       ],
       "video": {
         "src": "https://www.youtube.com/embed/Qt2BdoXe4QI",
+        "poster": "assets/terminal-bench-discussion-poster.jpg",
         "url": "https://www.youtube.com/watch?v=Qt2BdoXe4QI",
         "title": "Common DevOps discusses its acceptance into Terminal-Bench-Science"
       },

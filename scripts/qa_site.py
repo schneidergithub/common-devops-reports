@@ -38,6 +38,7 @@ def published_pages(root):
 # source must not silently redefine a passing visual contract. New artwork or
 # optimized derivatives require a reviewed update to this explicit contract.
 NOVEMBER_IMAGES = {
+    "terminal-bench-discussion-poster.jpg": "97bc9974c8ccf16e8ee5cfbaa0c69959f79a5a0bf65cdfcd283f91527e101142",
     "fake-update-cover.jpg": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122",
     "fake-update-phone.jpg": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500",
     "outage-global-color-icons.jpg": "5eaca9a62da4ae85702b8aa961d61268d6959b4ce90cef5944862443633f59be",
@@ -91,6 +92,9 @@ VISUAL_CONTRACT = r"""({data, media}) => {
     for(let n=img;n;n=n.parentElement)check(getComputedStyle(n).filter==='none',`Image filter requires review: ${selector}`);
     images.push({selector,src,currentSrc:selected,visible:usable,width:rect.width,height:rect.height});
   }
+  const poster = document.querySelector('.story-film .film-play img.film-poster');
+  check(poster?.getAttribute('src') === 'assets/terminal-bench-discussion-poster.jpg',
+        'The research video must retain its locally hosted original thumbnail');
   const palettes=[
     ['security','rgb(132, 53, 44)','rgb(247, 238, 235)'],
     ['reliability','rgb(38, 91, 85)','rgb(234, 242, 238)'],
