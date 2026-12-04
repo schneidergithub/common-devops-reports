@@ -25,3 +25,7 @@ Visual inspection covered all four 300 × 158 thumbnails. All eight regenerated 
 ## Verification
 
 The release includes a responsive check for illustration width, source-column placement and label alignment. The reviewed export ties 24 source files to nine distribution artifacts. Mobile measurements used emulated viewports. Zoom used Chrome’s native desktop setting. These measurements describe rendering and keyboard behavior. Reader preference was assessed only in the preceding simulated specialist review. [Export record](../qa/2026-11-export-review.json)
+
+## Publication
+
+[PR #41](https://github.com/schneidergithub/common-devops-reports/pull/41) merged at `d5d6c5da01dd` after the release checks passed. The [main quality run](https://github.com/schneidergithub/common-devops-reports/actions/runs/47262617518) and [Pages deployment](https://github.com/schneidergithub/common-devops-reports/actions/runs/47262617075) passed. [Live verification](../qa/sprint-13-live.json) matched 32 public files to the release, including both archives, the PDF, the artwork, the original video poster and all eight promotional files. All three endings matched the reviewed measurements across all eleven browser configurations.
