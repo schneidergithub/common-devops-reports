@@ -659,7 +659,7 @@ def render_issue(data, output_path=None):
         "page_title":esc(data["title"] + " | Common DevOps"), "description":esc(data["description"]),
         "canonical":esc(data["canonical"]), "social_metadata":"\n".join(social),
         "robots_metadata":'<meta name="robots" content="noindex, nofollow">' if draft else "",
-        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=11",
+        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=12",
         "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=10",
         "player_script": (f'<script defer src="{esc(rebase("../../assets/newsletter-video.js"))}"></script>'
                           if any(story.get("video") for story in data["stories"]) else ""),
