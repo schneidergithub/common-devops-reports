@@ -2,7 +2,7 @@
 
 Approved December 3, 2026. This continues the completed four-sprint roadmap with seven AI-assisted delivery increments. The stakeholder authorized implementation, review and publication through Sprint 11.
 
-The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b3367) contains the original review, detailed acceptance criteria, and planning estimates. This repository record maps delivery to source and release evidence. Sprints 5–10 delivered 27 items. [Sprint 11](sprint-11.md) tracks the next four. PRs #26–30 cover NQ01–NQ22. [Sprint 10](sprint-10.md) records the release and live verification of NQ23–NQ27.
+The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b3367) contains the original review, detailed acceptance criteria, and planning estimates. This repository record maps delivery to source and release evidence. All 31 items are delivered. [Sprint 11](sprint-11.md) records NQ28–NQ31. PRs #26–30 cover NQ01–NQ22. [Sprint 10](sprint-10.md) records the release and live verification of NQ23–NQ27.
 
 ## Delivery board
 
@@ -36,10 +36,10 @@ The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b33
 | NQ25 | Start the research video on reader activation | 10 | Frontend and UI | Done · [PR #32](https://github.com/schneidergithub/common-devops-reports/pull/32) · live verified |
 | NQ26 | Read the model card at 300 pixels | 10 | Ad creative and visual | Done · [PR #32](https://github.com/schneidergithub/common-devops-reports/pull/32) · live verified |
 | NQ27 | Increase model digest type in the PDF | 10 | Presentation and systems | Done · [PR #32](https://github.com/schneidergithub/common-devops-reports/pull/32) · live verified |
-| NQ28 | Stabilize the opening while the branded font loads | 11 | Design systems and frontend | Candidate verified |
-| NQ29 | Position shared digest links on tall screens | 11 | Interaction and UI | Candidate verified |
-| NQ30 | Restore word spacing in two PDF bookmarks | 11 | Presentation and design engineering | Candidate verified |
-| NQ31 | Check spoken workflow relationships | 11 | UX research and accessibility | Candidate · NVDA baseline confirmed |
+| NQ28 | Stabilize the opening while the branded font loads | 11 | Design systems and frontend | Done · [PR #35](https://github.com/schneidergithub/common-devops-reports/pull/35) · live verified |
+| NQ29 | Position shared digest links on tall screens | 11 | Interaction and UI | Done · [PR #35](https://github.com/schneidergithub/common-devops-reports/pull/35) · live verified |
+| NQ30 | Restore word spacing in two PDF bookmarks | 11 | Presentation and design engineering | Done · [PR #35](https://github.com/schneidergithub/common-devops-reports/pull/35) · live verified |
+| NQ31 | Check spoken workflow relationships | 11 | UX research and accessibility | Done · [PR #35](https://github.com/schneidergithub/common-devops-reports/pull/35) · live verified |
 
 ## Sprint goals and planning estimates
 
