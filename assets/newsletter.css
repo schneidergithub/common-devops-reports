@@ -1,4 +1,11 @@
 /* Common DevOps issue system. Source: docs/design-system.md. */
+/* Keep headline wrapping stable while the condensed display font loads. */
+@font-face {
+  font-family: "Newsletter Condensed Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold");
+  font-weight: 700;
+  size-adjust: 75%;
+}
 :root {
   color-scheme: light;
   --paper: #faf8f5;
@@ -18,7 +25,7 @@
   --editorial-width: 64rem;
   --digest-columns: 5rem minmax(0, 1.15fr) minmax(0, 1.4fr) minmax(0, 1.2fr);
   --font-body: Inter, Arial, sans-serif;
-  --font-display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-display: "Barlow Condensed", "Newsletter Condensed Fallback", "Arial Narrow", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-padding-block-start: 1.5rem; }
@@ -37,7 +44,7 @@ a:focus-visible, summary:focus-visible, [tabindex="-1"]:focus-visible { outline:
 .wordmark { color: var(--paper); text-decoration: none; font: 700 clamp(1.65rem, 3.4vw, 2.45rem)/1 var(--font-display); letter-spacing: .025em; }
 .wordmark span { color: var(--accent); }
 .issue-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35em; color: var(--accent); font-size: 1rem; }
-.issue-month { font: 700 1.25em/1.2 "Barlow Condensed", "Arial Narrow", Arial, sans-serif; }
+.issue-month { font: 700 1.25em/1.2 var(--font-display); }
 .issue-year { color: #d4dae4; }
 .cover { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
 .cover-text { min-width: 0; padding: 2.5rem var(--inset); align-self: center; }
@@ -145,6 +152,9 @@ figcaption { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-t
 .timeline-body p { margin-top: .35rem; font-size: .9375rem; line-height: 1.5; }
 .timeline-source { display: inline-block; margin-top: .35rem; font-size: .8125rem; }
 .model-releases { padding: 1.75rem var(--inset); margin-top: 1.5rem; border-top: 2px solid var(--lab); }
+@media screen {
+  .model-releases:last-child:target { min-block-size: calc(100svh - 1.5rem); }
+}
 .model-releases h2 { color: var(--lab); font-size: 1.75rem; line-height: 1.25; }
 .reference-roundup { margin-top: .5rem; font-size: .9375rem; font-weight: 700; color: var(--muted); }
 .release-list { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.75rem; }
