@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "issue": "2026-11",
-  "generated_at_utc": "2026-12-04T04:10:26.321994+00:00",
+  "generated_at_utc": "2026-12-04T04:33:29.278135+00:00",
   "browser_version": "158.0.8127.108",
   "source_sha256": {
     "assets/newsletter-print.css": "78dfa6a379de03ac7888b707f8408ed994bca073d4d9668ae3ed7896749c2610",
     "assets/newsletter-video.js": "0a2fd1cc40795ebc3df5651a57d9b2c69c59f5217f62cee807aff184fbe58f54",
-    "assets/newsletter.css": "48c065629e77b05499d94d2da360aec55472ca5bacc4b957f4cd8c8e59a33550",
+    "assets/newsletter.css": "4a3d278dd9e0992f252af4f78bbf6a973ebc6c93c2d988aa0be04a4858e26316",
     "content/issues/2026-11.json": "22c756d7cf3dffd356f3a8bf6114528a8737d21d9809fc995236b2b393b7b953",
     "reports/2026-11/assets/ending-north-american-gateway-interruption.webp": "1cee7f4019aa55a0b3b79b62975b640d39e62b5764209d36648ceaedfe96c4a3",
     "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks-screen.webp": "fa8bbafbc4199917ed580235ab55be89983a186a1401464acfe953918df3ec89",
@@ -23,8 +23,8 @@
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp": "a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp": "75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
-    "reports/2026-11/index.html": "7d38ee0a74abc2008dca29051f3736fd8cb17dcec113fd517aed2ed9b73344e6",
-    "scripts/build_issue.py": "384fb4821f16da7384c0383605bf3fdaef277165f7c04e2ecb99d7a50f6d1448",
+    "reports/2026-11/index.html": "1d39e8ea0a60da25fe76c6a72d4432f7bc841d771b960e2eaf09442127ee4e07",
+    "scripts/build_issue.py": "61d282c97cdacacc9fe4e2cc106f7546fb934cd0b2fbff407326b2fb5a37837e",
     "scripts/export_issue.py": "c69fa97a94949b54aa60b21a70f2bc356222cfa61278c4cdd8dbca9e7cb51fc9",
     "templates/issue.html": "20719f80687579b038e919fe1eaeb28469ab7ed5223033e29001db5dc1ff6de9",
     "templates/share.html": "7a710884c40b7082b8f887bc7cb2d3c158cd73fa3d8a64c9c283c6573555976e"
@@ -36,11 +36,11 @@
     "local_preview_links": 0,
     "blank_text_pages": []
   },
-  "source_revision": "Sprint 14 from f26f911. Exact source hashes recorded.",
+  "source_revision": "Sprint 15 from e4ca70a. Exact source hashes recorded.",
   "artifacts": {
     "reports/2026-11/common-devops-november-2026-current.pdf": {
       "bytes": 2913213,
-      "sha256": "c33e0f6fd17e367b8308c9f99d16761d2ca18e3b2b21a79ec42025229270d533"
+      "sha256": "74e8374184535bbcd1953d232eed01202a3945a11769b53281eb9e756a825433"
     },
     "reports/2026-11/assets/november-share-v3.png": {
       "bytes": 371165,
@@ -131,12 +131,12 @@
   },
   "visual_review": {
     "status": "accepted",
-    "reviewer": "AI-assisted editorial and visual review",
-    "reviewed_at_utc": "2026-12-04T04:11:43.836761+00:00",
+    "reviewer": "AI-assisted frontend, UI and UX review",
+    "reviewed_at_utc": "2026-12-04T04:35:16.984778+00:00",
     "notes": [
-      "Removed the two side illustrations and their captions in the issue. The cover, three illustrated endings, and original video poster remain.",
-      "Measured every adjacent story block on mobile, wide desktop and native 200% zoom. The print proof contains four pages, 14 bookmarks and the same URL destinations on each page as the prior release.",
-      "All eight promotional PNGs match the prior bytes, including the map and research artwork on their dedicated sharing cards."
+      "At normal zoom on phones, the spacing between sections is 16 CSS pixels. All three dates and return links align on wide desktop. The longest date wraps cleanly on phones.",
+      "All four PDF pages match the prior release pixel-for-pixel at 144 dpi, including 14 bookmarks and 16 link rectangles.",
+      "All eight regenerated promotional PNGs match their previous bytes. Inspected the four 300 × 158 thumbnails."
     ]
   },
   "print_images": [

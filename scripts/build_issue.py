@@ -564,6 +564,8 @@ def render_issue(data, output_path=None):
     def story_html(story):
         category = re.sub(r"[^a-z-]", "", story.get("category_key", "general"))
         date = f'<p class="story-date">{rich(story["date_html"])}</p>' if story.get("date_html") else ""
+        back = '<a class="back-to-contents" href="#issue-contents">In this issue</a>'
+        metadata = f'<div class="story-meta">{date}{back}</div>' if date else back
         show_sources = "links" not in story
         source = f'<p class="source">{rich(story["sources_html"])}</p>' if show_sources and story.get("sources_html") else ""
         related = f'<p class="related">{rich(story["related_html"])}</p>' if show_sources and story.get("related_html") else ""
@@ -601,7 +603,7 @@ def render_issue(data, output_path=None):
                      f'<div><p class="ending-sentence">{sentence}</p>{note}{citation}</div>'
                      f'{artwork}</div>{links}</footer>')
         return f'''<section class="story category-{category}" id="{esc(story["id"])}" tabindex="-1" aria-labelledby="{esc(story["heading_id"])}">
-<header class="story-heading"><p class="eyebrow">{esc(story["category"])}</p><h2 id="{esc(story["heading_id"])}">{esc(story["title"])}</h2>{date}<a class="back-to-contents" href="#issue-contents">In this issue</a></header>
+<header class="story-heading"><p class="eyebrow">{esc(story["category"])}</p><h2 id="{esc(story["heading_id"])}">{esc(story["title"])}</h2>{metadata}</header>
 <div class="story-layout{media_class}"><div class="story-copy">{prose}</div>{art}</div>
 {chronology}{explanation}{comparison_table}{after}{close}
 </section>'''
@@ -661,7 +663,7 @@ def render_issue(data, output_path=None):
         "page_title":esc(data["title"] + " | Common DevOps"), "description":esc(data["description"]),
         "canonical":esc(data["canonical"]), "social_metadata":"\n".join(social),
         "robots_metadata":'<meta name="robots" content="noindex, nofollow">' if draft else "",
-        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=13",
+        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=14",
         "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=11",
         "player_script": (f'<script defer src="{esc(rebase("../../assets/newsletter-video.js"))}"></script>'
                           if any(story.get("video") for story in data["stories"]) else ""),
