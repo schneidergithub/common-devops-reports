@@ -42,7 +42,7 @@ function normalized(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim
         if (!all.includes("end workflow reading") || [...meta.nodes,...meta.labels].some(s=>!all.includes(normalized(s)))) throw Error("Incomplete reading of "+meta.id);
         if(file.startsWith("reports/")) {
           if(phrases.some(s=>/^(right|down) arrow$/i.test(s.trim()))) throw Error("Standalone arrow: "+meta.id);
-          if(!/heading level 3|heading  level 3/i.test(phrases.join(" "))) throw Error("Evidence heading missing: "+meta.id);
+          if(!all.includes("heading level 3 "+normalized(meta.title))) throw Error("Evidence heading missing: "+meta.id);
         }
         if (meta.id==="story-2-workflow") {
           for (const label of ["Exposes the defect", "Moves requests", "Adds load"]) {
