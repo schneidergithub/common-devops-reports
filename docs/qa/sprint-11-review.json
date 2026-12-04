@@ -1,0 +1,122 @@
+{
+  "tested_at_utc": "2026-12-04T00:56:22.194200+00:00",
+  "browser": "158.0.8127.108",
+  "layout_shift": {
+    "delay_ms": 650,
+    "observations": 35,
+    "passed": true,
+    "maximum_by_width_and_mode": {
+      "375": {
+        "cold": 0.03827,
+        "delayed": 0.03827,
+        "blocked": 0
+      },
+      "768": {
+        "cold": 0.00103,
+        "delayed": 0.00103,
+        "blocked": 0
+      },
+      "900": {
+        "cold": 0.00126,
+        "delayed": 0.00121,
+        "blocked": 0
+      },
+      "1920": {
+        "cold": 0.00331,
+        "delayed": 0.00331,
+        "blocked": 0
+      },
+      "2560": {
+        "cold": 0.00186,
+        "delayed": 0.00186,
+        "blocked": 0
+      }
+    }
+  },
+  "digest_arrivals": [
+    {
+      "width": 375,
+      "height": 812,
+      "arrival": "shared",
+      "heading_top": 83.109375
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "arrival": "contents",
+      "heading_top": 83.109375
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "arrival": "shared",
+      "heading_top": 82.296875
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "arrival": "contents",
+      "heading_top": 82.296875
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "arrival": "shared",
+      "heading_top": 82.296875
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "arrival": "contents",
+      "heading_top": 82.296875
+    }
+  ],
+  "native_zoom": [
+    {
+      "window": 1920,
+      "browserZoom": 2,
+      "cssWidth": 960,
+      "contentWidth": 960,
+      "heading_top": 82.75,
+      "contentsFocus": true
+    },
+    {
+      "window": 1280,
+      "browserZoom": 2,
+      "cssWidth": 640,
+      "contentWidth": 640,
+      "heading_top": 82.90625,
+      "contentsFocus": true
+    }
+  ],
+  "responsive_suite": {
+    "passed": true,
+    "pages": 5,
+    "css_widths": [
+      320,
+      375,
+      640,
+      768,
+      960,
+      1280,
+      1440,
+      1920,
+      2560
+    ]
+  },
+  "reader_journeys": {
+    "count": 10,
+    "passed": true
+  },
+  "exports": {
+    "pages_matching_sprint_10_pixels": 4,
+    "unchanged_outline_destinations": 10,
+    "unchanged_links": 18,
+    "corrected_titles": [
+      "A fake security update ran on nearly 3,000 servers",
+      "Fake update for OPSSHIELD’s cPGuard exposed server credentials"
+    ],
+    "matching_full_size_promotions": 4,
+    "matching_300px_thumbnails": 4
+  }
+}

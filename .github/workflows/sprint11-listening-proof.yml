@@ -1,7 +1,5 @@
 name: Sprint 11 NVDA reading proof
 on:
-  pull_request:
-    branches: [main]
   push:
     branches: [newsletter-s11-screen-reader-proof]
 permissions:

@@ -154,7 +154,7 @@ def scan_stories(page, base, output):
                         "steps": figure.locator(".process-steps li").all_inner_texts(),
                         "caption": figure.locator("figcaption").inner_text(),
                         "sources": story.locator(".story-links a").evaluate_all("links => links.map(a => ({label:a.textContent,href:a.href}))"),
-                        "relationships": figure.locator(".workflow-relationships").text_content(),
+                        "relationships": figure.locator(".workflow-relationships li").all_text_contents(),
                         "figure_bounds": bounds,
                         "screenshot": snapshot(page, output, f"reader-figure-{index + 1}", figure)})
     width = page.evaluate("({viewport:innerWidth, document:document.documentElement.scrollWidth})")
@@ -228,6 +228,36 @@ def video_activation(page, base, output):
     return {"activation": evidence, "scope": "Initiation and layout. External media playback is checked separately."}
 
 
+def digest_landing(page, base, output):
+    """Check shared and contents-link arrivals, including a tall desktop window."""
+    url = f"{base}/{ISSUE}"
+    results = []
+    for width, height in [(375, 812), (1920, 1080), (2560, 1440)]:
+        page.set_viewport_size({"width": width, "height": height})
+        load_page(page, url)
+        ordinary_height = page.evaluate("document.documentElement.scrollHeight")
+        for arrival in ("shared", "contents"):
+            if arrival == "shared":
+                page.goto(url + "#model-releases", wait_until="load")
+            else:
+                page.locator('.issue-contents a[href="#model-releases"]').click()
+            heading = page.locator("#model-releases h2")
+            expect(heading).to_be_in_viewport()
+            top = heading.bounding_box()["y"]
+            assert 0 <= top <= 100, (width, height, arrival, top)
+            back = page.locator("#model-releases .back-to-contents")
+            back.focus()
+            page.keyboard.press("Enter")
+            expect(page.locator("#issue-contents")).to_be_focused()
+            assert page.evaluate("document.documentElement.scrollHeight") == ordinary_height
+            page.go_back()
+            expect(page).to_have_url(url + "#model-releases")
+            expect(heading).to_be_in_viewport()
+            results.append({"width": width, "height": height, "arrival": arrival, "heading_top": top})
+            page.goto(url + "#issue-contents", wait_until="load")
+    return {"landings": results}
+
+
 def model_and_timeline(page, base, output):
     load_page(page, f"{base}/{ISSUE}")
     page.locator('.issue-contents a[href="#model-releases"]').click()
@@ -263,7 +293,9 @@ def model_and_timeline(page, base, output):
     loop = page.locator("#story-2 .workflow--feedback")
     expect(loop.locator(".workflow-return-label")).to_contain_text("Adds load")
     relationships = loop.locator(".workflow-relationships").text_content()
-    assert "→" in relationships and "Adds load" in relationships, relationships
+    assert "Exposes the defect" in relationships and "Moves requests" in relationships, relationships
+    assert "Adds load" not in relationships, relationships
+    expect(page.locator(".workflow--sequence .workflow-relationships")).to_have_count(0)
     return {"model_entries": entries, "event_types": kinds,
             "duration": timeline.locator(".timeline-interval").inner_text(),
             "feedback_relationships": relationships,
@@ -352,6 +384,7 @@ def run(output, draft_page, require_draft=False, browser_executable=None):
              ("scan_stories_at_375", scan_stories), ("keyboard_skip_activation", keyboard_skip),
              ("reader_initiated_print", reader_print), ("model_roundup_and_incident_timeline", model_and_timeline)]
     tasks.append(("video_activation", video_activation))
+    tasks.append(("digest_landing", digest_landing))
     if draft.is_file():
         relative = draft.relative_to(ROOT).as_posix()
         tasks.append(("draft_reader_journey", lambda page, base, dest: draft_journey(page, base, dest, relative)))

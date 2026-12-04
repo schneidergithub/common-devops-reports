@@ -9,6 +9,7 @@ function normalized(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim
 (async () => {
   const draft = "tmp/rehearsal/2026-12/index.html";
   fs.mkdirSync(path.dirname(draft), { recursive: true });
+  execFileSync("python", ["-m", "pip", "install", "--disable-pip-version-check", "tzdata==2025.2"], {stdio:"inherit"});
   execFileSync("python", ["scripts/build_issue.py", "templates/issue-starter.json", "--output", draft]);
   const browser = await chromium.launch({channel:"chrome", headless:false});
   const page = await browser.newPage();
