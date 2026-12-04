@@ -26,4 +26,4 @@ The web candidate was measured at ten widths from 320 to 3440 pixels, including 
 | 2 · NQ45 | Give the video button an accessible name beginning with its visible label, “Play discussion.” It currently starts with “Play video.” | Check the button name and activate playback from the keyboard. Preserve the original poster and video title. | 15–30 minutes |
 | 3 · NQ46 | Try left-aligning the three illustrations beneath their claims on phones. At 375 pixels the claim starts 20 pixels inside the panel and the illustration begins about 68 pixels in. Keep the current 192-pixel width for the small green checks. | Compare all three endings at 320, 375 and 390 pixels. Choose the alignment that groups each finding with its illustration most clearly. | 20–40 minutes |
 
-Effort estimates include focused proofing. NQ42 and NQ43 are implemented in the review branch. NQ44 through NQ46 are proposals. The mobile illustration alignment is an optical preference to test.
+Effort estimates include focused proofing. The stakeholder subsequently approved all five items. The [Sprint 16 delivery record](sprint-16.md) covers implementation and verification.

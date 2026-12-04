@@ -160,7 +160,7 @@ figcaption { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-t
 }
 @media screen and (max-width: 480px) {
   .ending-panel { grid-template-columns: minmax(0, 1fr); }
-  .ending-panel picture, .ending-panel img { width: min(100%, 12rem); justify-self: center; }
+  .ending-panel picture, .ending-panel img { width: min(100%, 12rem); justify-self: start; }
 }
 .workflow-steps { grid-template-columns: repeat(var(--workflow-count), minmax(0, 1fr)); gap: 1rem 2rem; }
 .workflow-node > strong { color: var(--story-accent); }
@@ -412,9 +412,13 @@ figcaption { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-t
   .issue-intro--print-only { display: none; }
 }
 @media screen and (min-width: 64rem) {
-  .timeline-figure--incident .timeline-events { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
-  .timeline-figure--incident .timeline-event { display: block; border: 0; border-top: 1px solid var(--story-accent); padding: .75rem 0 0; }
-  .timeline-figure--incident .timeline-event::before { top: -.3rem; inset-inline-start: 0; }
+  .timeline-figure--incident .timeline-events { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); --milestone-gap: 1.5rem; gap: var(--milestone-gap); }
+  .timeline-figure--incident .timeline-event { display: block; border: 0; padding: .75rem 0 0; }
+  .timeline-figure--incident .timeline-event::before { top: -.3rem; inset-inline-start: 0; z-index: 1; }
+  .timeline-figure--incident .timeline-event:not(:last-child)::after {
+    content: ""; position: absolute; top: 0; inset-inline-start: .25rem;
+    width: calc(100% + var(--milestone-gap)); border-top: 1px solid var(--story-accent);
+  }
 }
 
 /* Align story blocks on one reading edge, with a smaller interval inside the copy. */

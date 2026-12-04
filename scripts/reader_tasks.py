@@ -208,7 +208,7 @@ def video_activation(page, base, output):
     for width, activation in [(375, "pointer"), (1920, "keyboard")]:
         page.set_viewport_size({"width": width, "height": 900})
         load_page(page, f"{base}/{ISSUE}")
-        button = page.get_by_role("button", name=re.compile("^Play video:"))
+        button = page.get_by_role("button", name=re.compile("^Play discussion: .+"))
         button.scroll_into_view_if_needed()
         expect(page.locator(".story-film iframe")).to_have_count(0)
         assert not requests

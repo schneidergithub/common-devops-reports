@@ -128,6 +128,23 @@ VISUAL_CONTRACT = r"""({data, media}) => {
             'November feedback path must return from step three to step one');
     }
     check(visible(document.querySelector('.workflow-return-summary')), 'Missing feedback explanation');
+    if (matchMedia('(min-width:64rem)').matches) {
+      const events = [...document.querySelectorAll('.timeline-figure--incident .timeline-event')];
+      for (const [i, event] of events.entries()) {
+        const rail = getComputedStyle(event, '::after');
+        const next = events[i+1];
+        if (next) {
+          const end = event.getBoundingClientRect().left + parseFloat(rail.left) + parseFloat(rail.width);
+          const marker = getComputedStyle(next, '::before');
+          const markerLeft = next.getBoundingClientRect().left + parseFloat(marker.left);
+          check(end >= markerLeft && end <= markerLeft + parseFloat(marker.width),
+                'Incident timeline rail must reach the next milestone');
+        } else {
+          check(rail.content === 'none' && parseFloat(getComputedStyle(event).borderTopWidth) === 0,
+                'Incident timeline must end at the closure checkmark');
+        }
+      }
+    }
   }
   const palettes=[
     ['security','rgb(132, 53, 44)','rgb(247, 238, 235)'],
@@ -171,6 +188,8 @@ VISUAL_CONTRACT = r"""({data, media}) => {
     const stacked=media==='screen' && matchMedia('(max-width:480px)').matches;
     check(copyRect&&artRect&&(stacked ? artRect.top>=copyRect.bottom-1 : artRect.left>=copyRect.right-1),
           `${key} closing artwork placement changed`);
+    if(stacked)check(copyRect && artRect && Math.abs(artRect.left-copyRect.left)<1,
+                     `${key} stacked art must share the finding’s left edge`);
     const card=ending?.querySelector('.ending-panel')?.getBoundingClientRect();
     const sources=ending?.querySelector('.story-links')?.getBoundingClientRect();
     if(media==='screen' && matchMedia('(min-width:90rem)').matches){

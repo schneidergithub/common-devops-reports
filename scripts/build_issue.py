@@ -590,7 +590,7 @@ def render_issue(data, output_path=None):
                       f'width="1280" height="720" loading="lazy" decoding="async">'
                       if v.get("poster") else "")
             video = (f'<figure class="story-film"><button type="button" class="film-play" hidden '
-                     f'data-embed="{esc(v["src"])}" aria-label="Play video: {esc(v["title"])}">'
+                     f'data-embed="{esc(v["src"])}" aria-label="Play discussion: {esc(v["title"])}">'
                      f'{poster}<span class="film-control"><span aria-hidden="true">▶</span> Play discussion</span></button>'
                      f'<figcaption><a href="{esc(v["url"])}">{esc(v["title"])}</a></figcaption></figure>')
         links = '<div class="story-links"><span class="source-label">Sources</span> ' + " ".join(f'<a href="{esc(rebase(link["url"]))}">{esc(link["label"])}</a>' for link in story["links"]) + '</div>' if story.get("links") else ""
