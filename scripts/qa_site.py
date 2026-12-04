@@ -38,9 +38,10 @@ def published_pages(root):
 # source must not silently redefine a passing visual contract. New artwork or
 # optimized derivatives require a reviewed update to this explicit contract.
 NOVEMBER_IMAGES = {
+    "ending-pull-request-open-to-merge-green-checks-screen.webp": "fa8bbafbc4199917ed580235ab55be89983a186a1401464acfe953918df3ec89",
     "ending-update-reaching-customer-servers.webp": "d61ad2fb9c1951fbea1542ce6fc7105f9d54d6db8d5b281058d545abff23f6fe",
     "ending-north-american-gateway-interruption.webp": "1cee7f4019aa55a0b3b79b62975b640d39e62b5764209d36648ceaedfe96c4a3",
-    "ending-pull-request-open-to-merge.webp": "957f255dec6c8f3dc753fffbd80d18e116fdc389b282b50f95e687f8d86dea52",
+    "ending-pull-request-open-to-merge-green-checks.webp": "e48e0fdee78ccf1c0e16820f243d551a4bda579b8f0fdcf13956e51738a821a4",
     "terminal-bench-discussion-poster.jpg": "97bc9974c8ccf16e8ee5cfbaa0c69959f79a5a0bf65cdfcd283f91527e101142",
     "fake-update-cover.jpg": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122",
     "fake-update-phone.jpg": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500",
@@ -80,7 +81,7 @@ VISUAL_CONTRACT = r"""({data, media}) => {
   const imageContracts=[
     ['#story-5 .ending-panel img','ending-update-reaching-customer-servers.webp',['ending-update-reaching-customer-servers.webp']],
     ['#story-2 .ending-panel img','ending-north-american-gateway-interruption.webp',['ending-north-american-gateway-interruption.webp']],
-    ['#terminal-bench-science .ending-panel img','ending-pull-request-open-to-merge.webp',['ending-pull-request-open-to-merge.webp']],
+    ['#terminal-bench-science .ending-panel img','ending-pull-request-open-to-merge-green-checks.webp',['ending-pull-request-open-to-merge-green-checks.webp','ending-pull-request-open-to-merge-green-checks-screen.webp']],
     ['.cover-art img','fake-update-cover.jpg',['fake-update-cover.jpg','fake-update-phone.jpg']],
     ['#story-2 .story-art img','outage-global-color-icons.jpg',['outage-global-color-icons.jpg', 'outage-global-color-icons-640.webp', 'outage-global-color-icons-960.webp', 'outage-global-color-icons-1200.webp']],
     ['#terminal-bench-science .story-art img','terminal-bench-science-book-of-criticisms.jpg',['terminal-bench-science-book-of-criticisms.jpg', 'terminal-bench-science-book-of-criticisms-640.webp', 'terminal-bench-science-book-of-criticisms-960.webp', 'terminal-bench-science-book-of-criticisms-1536.webp']]
@@ -121,6 +122,11 @@ VISUAL_CONTRACT = r"""({data, media}) => {
     check(visible(ending?.querySelector('.ending-sentence strong')) &&
           ending.textContent.includes(value) && ending.querySelectorAll('.story-links a').length===2,
           `${key} closing finding or source links missing`);
+    const copyRect=ending?.querySelector('.ending-panel > div')?.getBoundingClientRect();
+    const artRect=ending?.querySelector('.ending-panel img')?.getBoundingClientRect();
+    const stacked=media==='screen' && matchMedia('(max-width:480px)').matches;
+    check(copyRect&&artRect&&(stacked ? artRect.top>=copyRect.bottom-1 : artRect.left>=copyRect.right-1),
+          `${key} closing artwork placement changed`);
     const panel=story.querySelector('.process-figure');
     check(visible(panel)&&getComputedStyle(panel).backgroundColor===tint,`${key} workflow tint lost`);
     if(media==='print'&&panel)check(getComputedStyle(panel).printColorAdjust==='exact',`${key} print color preservation lost`);
@@ -144,7 +150,7 @@ VISUAL_CONTRACT = r"""({data, media}) => {
     const el=entries[i];
     if(!el){errors.push(`Missing release: ${record.id}`);continue;}
     check(el.dataset.releaseId===record.id&&visible(el),`Release identity/visibility changed: ${record.id}`);
-    const fields={'.release-identity h3':record.model,'.release-identity p':record.provider,
+    const fields={'.release-identity h3':record.model,
       '.release-change':record.change,'.release-access strong':record.status,'.release-access p':record.access,
       '.release-date span':record.event_type[0].toUpperCase()+record.event_type.slice(1)};
     for(const [selector,text] of Object.entries(fields)){
@@ -152,10 +158,18 @@ VISUAL_CONTRACT = r"""({data, media}) => {
       check(visible(node)&&norm(node.textContent)===norm(text),`Release ${record.id} field differs: ${selector}`);
     }
     const source=el.querySelector('.release-identity a'),date=el.querySelector('time');
+    const provider=el.querySelector('.release-identity p');
+    if (record.source_is_provider===true && record.source_label?.toLowerCase()===record.provider.toLowerCase()+' announcement') {
+      check(!provider,'Repeated provider: '+record.id);
+    } else {
+      check(visible(provider)&&norm(provider.textContent)===norm(record.provider),'Missing provider: '+record.id);
+    }
     check(visible(source)&&source.href===record.source_url&&norm(source.textContent)===norm(record.source_label||'Source'),`Release source differs: ${record.id}`);
     check(visible(date)&&date.getAttribute('datetime')===record.event_date,`Release date differs: ${record.id}`);
     models.push({id:record.id,source:source?.href});
   }
+  const figures=[...document.querySelectorAll('.workflow,.timeline-figure')];
+  check(figures.length===4&&figures.every(f=>f.querySelector('h3.figure-title')?.id===f.getAttribute('aria-labelledby')),'Evidence heading hierarchy changed');
   check(!document.querySelector('.issue-takeaways,.reporting-notes,.research-method,.footer'),'Removed public closing sections returned');
   return {passed:!errors.length,media,errors,images,categories,models,
     typography:{body:body.fontFamily,bodySize:body.fontSize,headline:h1?.fontFamily},

@@ -31,6 +31,18 @@ def event(identifier, at):
 
 
 class ComponentContracts(unittest.TestCase):
+    def test_provider_attribution_and_unknown_access(self):
+        data = issue()
+        data["model_releases"] = releases()
+        row = data["model_releases"]["records"][0]
+        row.update(source_is_provider=True, source_label="Example announcement", status="Mixed access")
+        html = render_issue(data)
+        self.assertNotIn("<p>Example</p>", html)
+        self.assertIn('data-access-state="neutral"', html)
+        for confirmed, label in [(False, "Example announcement"), (True, "Source"), (True, "Third-party report")]:
+            row.update(source_is_provider=confirmed, source_label=label)
+            self.assertIn("<p>Example</p>", render_issue(data))
+
     def test_model_month_and_reference_rules(self):
         data = issue()
         data["model_releases"] = releases()

@@ -1,15 +1,16 @@
 {
   "schema_version": 1,
   "issue": "2026-11",
-  "generated_at_utc": "2026-12-04T02:19:24.662638+00:00",
+  "generated_at_utc": "2026-12-04T03:12:22.261874+00:00",
   "browser_version": "158.0.8127.108",
   "source_sha256": {
-    "assets/newsletter-print.css": "a0eb571ff19f6b2094004b38e5eaba35041f44769b18a59fe361b23b76215a18",
+    "assets/newsletter-print.css": "6481118364ff8792d3e6ff0db13f36a1f564bf142023d84b2670c56d85b7c8c6",
     "assets/newsletter-video.js": "0a2fd1cc40795ebc3df5651a57d9b2c69c59f5217f62cee807aff184fbe58f54",
-    "assets/newsletter.css": "89005e00689235099aaa2c69b2a69f0e3d12b6aeec58e92f9f01e0dd9b4fc554",
-    "content/issues/2026-11.json": "e3b1262273bd279522244fb8e8497c777c6769a85cfbfe021718e502391533dd",
+    "assets/newsletter.css": "a6230bff9eb1bafe2aba8137be1386e538465064f44be190f6e86a62bdb4d211",
+    "content/issues/2026-11.json": "3064751a0d5f78bf8b63359e966ef5778749bcbc32f3c6847220af447f7ed1fc",
     "reports/2026-11/assets/ending-north-american-gateway-interruption.webp": "1cee7f4019aa55a0b3b79b62975b640d39e62b5764209d36648ceaedfe96c4a3",
-    "reports/2026-11/assets/ending-pull-request-open-to-merge.webp": "957f255dec6c8f3dc753fffbd80d18e116fdc389b282b50f95e687f8d86dea52",
+    "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks-screen.webp": "fa8bbafbc4199917ed580235ab55be89983a186a1401464acfe953918df3ec89",
+    "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks.webp": "e48e0fdee78ccf1c0e16820f243d551a4bda579b8f0fdcf13956e51738a821a4",
     "reports/2026-11/assets/ending-update-reaching-customer-servers.webp": "d61ad2fb9c1951fbea1542ce6fc7105f9d54d6db8d5b281058d545abff23f6fe",
     "reports/2026-11/assets/fake-update-cover.jpg": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122",
     "reports/2026-11/assets/fake-update-phone.jpg": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500",
@@ -22,10 +23,10 @@
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp": "a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp": "75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
-    "reports/2026-11/index.html": "10358364de4133595e9982fb26a81a3673d37d32ec6b49f6df7b05c6b95200f6",
-    "scripts/build_issue.py": "bc4f3a6776301f49c4bdde10851398dbe1821067c12e93309f587c8b9b3538a0",
-    "scripts/export_issue.py": "51ad1e9166b85201c13330c8f406c6f7e22b8ea424da212cae359f0f1ee9c7b3",
-    "templates/issue.html": "59205135f423dd929ea0fd4a587f49fe4f110a40eb017daabdcca36cfa0bbf2e",
+    "reports/2026-11/index.html": "5c77f7910448ab877170a67f4aa6df15958f7ed9500023296108840127d3b22b",
+    "scripts/build_issue.py": "de943c28034abed60acfe579c0674e180cc75dc1bd13e98eb303b71b3368a64b",
+    "scripts/export_issue.py": "c69fa97a94949b54aa60b21a70f2bc356222cfa61278c4cdd8dbca9e7cb51fc9",
+    "templates/issue.html": "20719f80687579b038e919fe1eaeb28469ab7ed5223033e29001db5dc1ff6de9",
     "templates/share.html": "7a710884c40b7082b8f887bc7cb2d3c158cd73fa3d8a64c9c283c6573555976e"
   },
   "pdf_structure": {
@@ -35,11 +36,11 @@
     "local_preview_links": 0,
     "blank_text_pages": []
   },
-  "source_revision": "New illustrated story endings based on 1f1e772. Exact source hashes recorded.",
+  "source_revision": "Sprint 12 from 21891ef. Exact source hashes recorded.",
   "artifacts": {
     "reports/2026-11/common-devops-november-2026-current.pdf": {
-      "bytes": 3697212,
-      "sha256": "ccc16f1e753f6c84fb48ad3c89502f2a2850d423d4ac0fbeefb27597945787cc"
+      "bytes": 3698458,
+      "sha256": "7fd01ffbab38852768ba185a5e833058f2bf1332021aee9a6b1a77b3823564d3"
     },
     "reports/2026-11/assets/november-share-v3.png": {
       "bytes": 371165,
@@ -130,12 +131,12 @@
   },
   "visual_review": {
     "status": "accepted",
-    "reviewer": "AI-assisted design and print review",
-    "reviewed_at_utc": "2026-12-04T02:22:39.884324+00:00",
+    "reviewer": "AI-assisted editorial and visual review",
+    "reviewed_at_utc": "2026-12-04T03:13:21.374938+00:00",
     "notes": [
-      "Three original, individually commissioned digital illustrations accompany the closing facts, using the reader-approved charcoal panel. The existing cover, features, video poster and all eight promotional assets were preserved.",
-      "The four inspected PDF pages retain the three new illustrations, original artwork, five model records, all ten bookmark titles and destination pages, and the 18 original link URLs.",
-      "Screen checks cover the mobile stack, 1920- and 2560-pixel desktops and native 200% zoom. Each closing finding and its two links are live text."
+      "Inspected the timeline, digest and closing artwork at mobile and wide desktop sizes and native 200% Chrome zoom.",
+      "Rendered and reviewed all four PDF pages. Four evidence headings supplement the ten previous bookmarks. All 18 link destinations and their page assignments match the prior PDF.",
+      "Reviewed the four 300×158 thumbnails. All eight promotional PNGs, the video poster, and the people-and-robots feature art and screen variants match the prior release byte-for-byte."
     ]
   },
   "print_images": [
@@ -176,8 +177,8 @@
       "height": 720
     },
     {
-      "src": "assets/ending-pull-request-open-to-merge.webp",
-      "selected": "ending-pull-request-open-to-merge.webp",
+      "src": "assets/ending-pull-request-open-to-merge-green-checks.webp",
+      "selected": "ending-pull-request-open-to-merge-green-checks.webp",
       "width": 768,
       "height": 512
     }
@@ -201,9 +202,12 @@
     },
     {
       "story": "terminal-bench-science",
-      "asset": "reports/2026-11/assets/ending-pull-request-open-to-merge.webp",
+      "asset": "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks.webp",
       "generator": "OpenAI built-in image generation",
-      "prompt": "Create one original 3:2 landscape editorial spot illustration, edge-to-edge composition for a small image inset beside a factual sentence on a charcoal newsletter panel. Tactile layered cut-paper and linocut magazine illustration, subtle ink grain, crisp silhouette, warm ivory highlights, deep blue-black ground. Broad interlocking shapes, strong focal point within central 70%, legible printed 45mm wide. No lettering, numerals, labels, logos, or typography. Ultramarine cobalt and warm ivory. A long accordion-fold strip of cream revision sheets extends diagonally through depth; two chunky blue version-control paths, including one diverging side branch, visibly converge into a single outlined merge node in the foreground. Convey time passing from opening a pull request to merging reviewed work. No calendar dates, books, clocks, computers or software screenshots."
+      "prompt": "Create one original 3:2 landscape editorial spot illustration, edge-to-edge composition for a small image inset beside a factual sentence on a charcoal newsletter panel. Tactile layered cut-paper and linocut magazine illustration, subtle ink grain, crisp silhouette, warm ivory highlights, deep blue-black ground. Broad interlocking shapes, strong focal point within central 70%, legible printed 45mm wide. No lettering, numerals, labels, logos, or typography. Ultramarine cobalt and warm ivory. A long accordion-fold strip of cream revision sheets extends diagonally through depth; two chunky blue version-control paths, including one diverging side branch, visibly converge into a single outlined merge node in the foreground. Convey time passing from opening a pull request to merging reviewed work. No calendar dates, books, clocks, computers or software screenshots.",
+      "original_asset": "reports/2026-11/assets/ending-pull-request-open-to-merge.webp",
+      "screen_asset": "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks-screen.webp",
+      "revision": "Generated forest-green check glyphs on cream badge fields and composited only the five badges onto the decoded original. The print master is lossless. The web copy uses WebP quality 86."
     }
   ]
 }

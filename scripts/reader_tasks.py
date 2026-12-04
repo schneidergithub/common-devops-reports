@@ -283,9 +283,9 @@ def model_and_timeline(page, base, output):
     expect(page.locator("#issue-contents")).to_be_focused()
     roundup_image = snapshot(page, output, "reader-model-roundup", roundup)
     timeline = page.locator("#story-2 .timeline-figure")
-    expect(timeline.locator(".timeline-event")).to_have_count(4)
+    expect(timeline.locator(".timeline-event")).to_have_count(3)
     expect(timeline.locator(".timeline-interval")).to_contain_text("23 hr 50 min")
-    kinds = timeline.locator(".timeline-event").evaluate_all("events => events.map(e => e.dataset.eventType)")
+    kinds = timeline.locator("[data-event-type]").evaluate_all("events => events.map(e => e.dataset.eventType)")
     assert kinds == ["impact", "recovery", "closure", "report-publication"], kinds
     publication = timeline.locator('[data-event-type="report-publication"] time')
     expect(publication).to_have_attribute("datetime", "2026-11-20")
