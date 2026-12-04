@@ -63,6 +63,23 @@ class VisualGuardrailMutationTests(unittest.TestCase):
                 self.assertIn("security workflow tint lost", errors)
                 rule.evaluate("el=>el.remove()")
 
+    def test_closure_marker_shape_and_alignment(self):
+        selector = '.timeline-figure--incident [data-event-type="closure"]::before'
+        for width, layout in [(390, "Stacked"), (1920, "Horizontal")]:
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 800})
+                self.assertTrue(self.contract()["passed"])
+                rule = self.page.add_style_tag(content=selector + """ {
+                    background: transparent; border: solid #21633f; border-width: 0 0 2px 2px;
+                    border-radius: 0; transform: rotate(-45deg);
+                }""")
+                self.assertIn("Incident closure must have a solid green circle", self.contract()["errors"])
+                rule.evaluate("el => el.remove()")
+                rule = self.page.add_style_tag(content=selector + " { top: 2rem; }")
+                self.assertIn(f"{layout} incident rail must end at the center of the closure circle",
+                              self.contract()["errors"])
+                rule.evaluate("el => el.remove()")
+
     def test_model_access_and_source_loss_are_rejected(self):
         baseline = self.contract()
         self.assertTrue(baseline["passed"], baseline["errors"])

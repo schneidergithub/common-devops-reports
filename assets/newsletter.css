@@ -184,8 +184,9 @@ figcaption { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-t
 .timeline-interval span { font-size: .9375rem; }
 .timeline-events {
   --rail-width: 2px;
+  --marker-size: .5rem;
   --marker-top: .4rem;
-  --marker-start: -.3125rem;
+  --marker-start: calc((0px - var(--marker-size) - var(--rail-width)) / 2);
   list-style: none;
   margin: 1rem 0 0;
   padding: 0;
@@ -204,8 +205,8 @@ figcaption { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-t
   position: absolute;
   top: var(--marker-top);
   inset-inline-start: var(--marker-start);
-  width: .5rem;
-  height: .5rem;
+  width: var(--marker-size);
+  height: var(--marker-size);
   border-radius: 50%;
   background: var(--story-accent);
 }
@@ -227,35 +228,39 @@ figcaption { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-t
   background: linear-gradient(to right, #286b61 50%, #fff 50%);
 }
 .timeline-figure--incident [data-event-type="closure"]::before {
-  width: .72rem;
-  height: .42rem;
-  border: solid #21633f;
-  border-width: 0 0 2.5px 2.5px;
-  border-radius: 0;
-  background: transparent;
-  transform: rotate(-45deg);
+  background: #21633f;
+  z-index: 1;
+}
+@media print {
+  .timeline-figure--incident [data-event-type="closure"]::before {
+    width: .72rem;
+    height: .42rem;
+    border: solid #21633f;
+    border-width: 0 0 2.5px 2.5px;
+    border-radius: 0;
+    background: transparent;
+    transform: rotate(-45deg);
+  }
 }
 @media (max-width: 35rem) {
   .timeline-event { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
   .timeline-clock { display: inline; margin-left: .5rem; }
 }
 @media screen and (width < 64rem) {
-  .timeline-figure--incident .timeline-event[data-event-type="closure"]:last-child {
-    --marker-start: -.4375rem;
-  }
   .timeline-figure--incident .timeline-event[data-event-type="closure"]:last-child::after {
     content: "";
     position: absolute;
     inset-block-start: 0;
     inset-inline-start: calc(-1 * var(--rail-width));
-    block-size: var(--marker-top);
+    block-size: calc(var(--marker-top) + var(--marker-size) / 2);
     border-inline-start: var(--rail-width) solid var(--story-accent);
   }
 }
 @media screen and (min-width: 64rem) {
   .timeline-figure--incident .timeline-events {
     --milestone-gap: 1.5rem;
-    --marker-top: -.3rem;
+    --rail-width: 1px;
+    --marker-top: calc((var(--rail-width) - var(--marker-size)) / 2);
     --marker-start: 0px;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -271,9 +276,9 @@ figcaption { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-t
     content: "";
     position: absolute;
     top: 0;
-    inset-inline-start: .25rem;
+    inset-inline-start: calc(var(--marker-size) / 2);
     width: calc(100% + var(--milestone-gap));
-    border-top: 1px solid var(--story-accent);
+    border-top: var(--rail-width) solid var(--story-accent);
   }
 }
 
@@ -387,6 +392,7 @@ figcaption { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-t
   :is(.workflow--sequence, .workflow--feedback) .workflow-description { margin-top: .25rem; }
 }
 @media screen and (forced-colors: active) {
+  .timeline-figure--incident [data-event-type="closure"]::before { background: CanvasText; forced-color-adjust: none; }
   :is(.workflow--sequence, .workflow--feedback) .workflow-node { outline: 1px solid CanvasText; }
   .workflow .workflow-node::before { background: CanvasText; color: Canvas; forced-color-adjust: none; }
 }

@@ -127,18 +127,25 @@ VISUAL_CONTRACT = r"""({data, media}) => {
               'Numbered panels must follow reading order and align');
       }
     }
+    const closure = document.querySelector('.timeline-figure--incident [data-event-type="closure"]:last-child');
+    const marker = closure && getComputedStyle(closure, '::before');
+    const diameter = parseFloat(getComputedStyle(document.documentElement).fontSize) / 2;
+    check(marker && marker.content === '""' && marker.display !== 'none' &&
+          marker.backgroundColor === 'rgb(33, 99, 63)' && marker.backgroundImage === 'none' &&
+          marker.borderRadius === '50%' && marker.borderStyle === 'none' && marker.transform === 'none' &&
+          parseFloat(marker.width) === diameter && parseFloat(marker.height) === diameter,
+          'Incident closure must have a solid green circle');
     if (matchMedia('(width < 64rem)').matches) {
-      const closure = document.querySelector('.timeline-figure--incident [data-event-type="closure"]:last-child');
       if (closure) {
         const rail = getComputedStyle(closure, '::after');
-        const marker = getComputedStyle(closure, '::before');
         const border = parseFloat(getComputedStyle(closure).borderInlineStartWidth);
+        const railCenter = parseFloat(rail.insetInlineStart) + border / 2;
+        const markerCenter = parseFloat(marker.insetInlineStart) + diameter / 2;
         check(rail.content !== 'none' && rail.borderInlineStartStyle === 'solid' &&
               parseFloat(rail.borderInlineStartWidth) === border && parseFloat(rail.insetInlineStart) === -border &&
-              parseFloat(rail.top) === 0 && Math.abs(parseFloat(rail.height) - parseFloat(marker.top)) < 1,
-              'Stacked incident timeline must extend its rail to the closure marker');
-      } else {
-        check(false, 'Missing final closure milestone');
+              parseFloat(rail.top) === 0 && Math.abs(railCenter - markerCenter) < 0.5 &&
+              Math.abs(parseFloat(rail.height) - parseFloat(marker.top) - diameter / 2) < 0.5,
+              'Stacked incident rail must end at the center of the closure circle');
       }
     } else {
       const events = [...document.querySelectorAll('.timeline-figure--incident .timeline-event')];
@@ -151,9 +158,15 @@ VISUAL_CONTRACT = r"""({data, media}) => {
           const markerLeft = next.getBoundingClientRect().left + parseFloat(marker.left);
           check(end >= markerLeft && end <= markerLeft + parseFloat(marker.width),
                 'Incident timeline rail must reach the next milestone');
+          if (next === closure) {
+            const railY = event.getBoundingClientRect().top + parseFloat(rail.top) + parseFloat(rail.borderTopWidth) / 2;
+            const markerY = next.getBoundingClientRect().top + parseFloat(marker.top) + diameter / 2;
+            check(rail.borderTopStyle === 'solid' && Math.abs(end - markerLeft - diameter / 2) < 0.5 &&
+                  Math.abs(railY - markerY) < 0.5, 'Horizontal incident rail must end at the center of the closure circle');
+          }
         } else {
           check(rail.content === 'none' && parseFloat(getComputedStyle(event).borderTopWidth) === 0,
-                'Incident timeline must end at the closure checkmark');
+                'Incident timeline must stop at the closure circle');
         }
       }
     }
