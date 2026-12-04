@@ -139,9 +139,15 @@ def scan_stories(page, base, output):
         story = stories.nth(index)
         figure = story.locator(".process-figure")
         expect(story.locator("h2")).to_be_visible()
+        expect(story.locator(".story-links a")).to_have_count(2)
+        if story.get_attribute("id") == "terminal-bench-science":
+            expect(figure).to_have_count(0)
+            method = story.locator(".story-copy p").filter(has_text="calculate the effect sizes")
+            expect(method).to_be_visible()
+            records.append({"story_id": "terminal-bench-science", "method": method.inner_text()})
+            continue
         expect(figure).to_be_visible()
         expect(figure.locator("figcaption")).not_to_be_empty()
-        expect(story.locator(".story-links a")).to_have_count(2)
         assert figure.locator(".process-steps li").count() >= 3
         bounds = figure.evaluate("""element => {
             const r = element.getBoundingClientRect();
@@ -294,14 +300,14 @@ def model_and_timeline(page, base, output):
     loop = page.locator("#story-2 .workflow--feedback")
     summary = loop.locator(".workflow-return-summary")
     expect(summary).to_be_visible()
-    expect(summary).to_contain_text("Back to step 1. Rerouted requests added load to the remaining gateways.")
+    expect(summary).to_have_text("Each time a gateway failed, more traffic went to the gateways still running. That extra load triggered further failures.")
     relationships = loop.locator(".workflow-edge-label").all_text_contents()
     assert relationships == ["Exposes the defect", "Moves requests"]
     expect(loop.locator("figcaption:last-child")).to_have_count(1)
     expect(loop.get_by_role("list")).to_have_count(1)
     tree = loop.aria_snapshot()
     order = ["Less capacity, more traffic", "Exposes the defect", "Gateway failures",
-             "Moves requests", "Traffic reroutes", summary.inner_text().split(". ")[-1],
+             "Moves requests", "Traffic reroutes", summary.inner_text(),
              loop.locator("figcaption").inner_text()]
     positions = [tree.index(phrase) for phrase in order]
     assert positions == sorted(positions) and all(tree.count(label) == 1 for label in relationships), tree

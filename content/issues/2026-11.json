@@ -161,7 +161,7 @@
             "from": "reroute",
             "to": "load",
             "label": "Rerouting adds load",
-            "description": "Rerouted requests added load to the remaining gateways."
+            "description": "Each time a gateway failed, more traffic went to the gateways still running. That extra load triggered further failures."
           }
         ]
       },
@@ -260,7 +260,7 @@
       "date_html": "Task merged · <time datetime=\"2026-11-07T04:47:14Z\">November 7, 2026 UTC</time>",
       "paragraphs": [
         "Could an AI agent reconstruct a published finding about <a href=\"https://www.youtube.com/watch?v=e26_SSPpOP0\">executive function in major depressive disorder</a> by going back to the original studies?",
-        "That’s the task we built for Terminal-Bench-Science, a benchmark for AI agents doing scientific research. Agents retrace part of a 2013 meta-analysis of executive function in people with major depressive disorder.",
+        "That’s the task we built for Terminal-Bench-Science, a benchmark for AI agents doing scientific research. To retrace part of a 2013 meta-analysis, agents find the original studies, apply the inclusion rules, and calculate the effect sizes for eligible comparisons.",
         "<a href=\"https://github.com/harbor-framework/terminal-bench-science/pull/1513\">MDD Executive Function</a>, co-authored by <a href=\"https://github.com/harbor-framework/terminal-bench-science/blob/0c9b52723f35d39505b57e349c403dc9bdc66e46/tasks/life-sciences/neuroscience/mdd-executive-function/task.toml\">Ian Miller and Aaron Schneider</a>, was accepted into the project through this merged pull request."
       ],
       "after_content": [
@@ -272,30 +272,6 @@
         "poster": "assets/terminal-bench-discussion-poster.jpg",
         "url": "https://www.youtube.com/watch?v=Qt2BdoXe4QI",
         "title": "Common DevOps discusses its acceptance into Terminal-Bench-Science"
-      },
-      "diagram": {
-        "title": "Reconstructing the published finding",
-        "steps": [
-          {
-            "label": "Find the original studies",
-            "description": "Retrieve the relevant papers.",
-            "id": "papers"
-          },
-          {
-            "label": "Apply the inclusion rules",
-            "description": "Select the eligible comparisons.",
-            "id": "selection"
-          },
-          {
-            "label": "Calculate the group differences",
-            "description": "Reconstruct the effect sizes.",
-            "id": "effect-sizes"
-          }
-        ],
-        "caption": "The workflow connects original research papers to a reproducible calculation.",
-        "source_url": "https://github.com/harbor-framework/terminal-bench-science/pull/1513",
-        "source_label": "MDD Executive Function contribution",
-        "variant": "sequence"
       },
       "metrics_label": "MDD Executive Function development record",
       "metrics": [

@@ -102,47 +102,31 @@ VISUAL_CONTRACT = r"""({data, media}) => {
   const poster = document.querySelector('.story-film .film-play img.film-poster');
   check(poster?.getAttribute('src') === 'assets/terminal-bench-discussion-poster.jpg',
         'The research video must retain its locally hosted original thumbnail');
+  const steps = [...document.querySelectorAll('.workflow-node')];
+  check(steps.length === 7 && !document.querySelector('.workflow svg, .workflow-loop, .workflow-connector') &&
+        steps.every(node => getComputedStyle(node, '::after').content === 'none'),
+        'Published workflows must use numbered steps without arrows');
+  check(visible(document.querySelector('.workflow-return-summary')), 'Missing feedback explanation');
   if (media === 'screen') {
-    const wide = matchMedia('(width > 56.25rem)').matches;
-    const connectors = [...document.querySelectorAll('.workflow-connector')];
-    check(connectors.length === 7, 'November workflows must retain all seven forward connections');
-    for (const connector of connectors) {
-      if (!wide) {
-        check(!visible(connector), 'Stacked steps must use numbers alone');
-        continue;
-      }
-      const rail = connector.getBoundingClientRect();
-      const target = connector.parentElement.nextElementSibling;
-      const stop = target.getBoundingClientRect();
-      const badge = getComputedStyle(target, '::before');
-      const radius = parseFloat(badge.width) / 2;
-      const gap = stop.left - rail.right;
-      const offset = stop.top + parseFloat(badge.top) + radius - rail.top - rail.height/2;
-      check(visible(connector) && Math.abs(rail.width - 24) < 1 && gap >= 2 && gap <= 6 && Math.abs(offset) < 1,
-            'Workflow arrow must align with the next step');
+    for (const node of steps) {
+      const number = getComputedStyle(node, '::before');
+      check(number.content.includes('counter(step)') && number.display !== 'none' &&
+            getComputedStyle(node).backgroundColor !== 'rgba(0, 0, 0, 0)',
+            'Workflow needs a numbered panel for every step');
     }
-    if (!wide) {
-      for (const node of document.querySelectorAll('.workflow-node')) {
-        const number = getComputedStyle(node, '::before');
-        check(number.content.includes('counter(step)') && number.display !== 'none' &&
-              getComputedStyle(node).backgroundColor !== 'rgba(0, 0, 0, 0)',
-              'Stacked workflow needs a numbered panel for every step');
+    for (const list of document.querySelectorAll('.workflow-steps')) {
+      const nodes = [...list.children];
+      const horizontal = matchMedia('(width > 56.25rem)').matches;
+      const first = nodes[0].querySelector('.workflow-description').getBoundingClientRect();
+      for (const [i, node] of nodes.slice(1).entries()) {
+        const previous = nodes[i].getBoundingClientRect();
+        const current = node.getBoundingClientRect();
+        const copy = node.querySelector('.workflow-description').getBoundingClientRect();
+        check(horizontal ? current.left >= previous.right && Math.abs(copy.top - first.top) < 1
+                         : current.top >= previous.bottom && Math.abs(current.left - previous.left) < 1,
+              'Numbered panels must follow reading order and align');
       }
     }
-    const loop = document.querySelector('.workflow-loop');
-    check(visible(loop) === wide, 'Feedback loop must follow the horizontal layout');
-    if (wide && loop) {
-      const stops = loop.parentElement.querySelectorAll('.workflow-node');
-      const center = stop => {
-        const badge = getComputedStyle(stop, '::before');
-        return stop.getBoundingClientRect().left + parseFloat(badge.left) + parseFloat(badge.width)/2;
-      };
-      const route = loop.getBoundingClientRect();
-      check(Math.abs(route.left + 1 - center(stops[0])) < 1 &&
-            Math.abs(route.right - 1 - center(stops[stops.length - 1])) < 1,
-            'November feedback path must return from step three to step one');
-    }
-    check(visible(document.querySelector('.workflow-return-summary')), 'Missing feedback explanation');
     if (matchMedia('(min-width:64rem)').matches) {
       const events = [...document.querySelectorAll('.timeline-figure--incident .timeline-event')];
       for (const [i, event] of events.entries()) {
@@ -172,7 +156,7 @@ VISUAL_CONTRACT = r"""({data, media}) => {
     if(!story)continue;
     const border=getComputedStyle(story);
     check(border.borderTopColor===color&&parseFloat(border.borderTopWidth)>0,`${key} story boundary color lost`);
-    for(const selector of ['.eyebrow','.figure-title']){
+    for(const selector of (key === 'lab' ? ['.eyebrow'] : ['.eyebrow','.figure-title'])){
       const nodes=Array.from(story.querySelectorAll(selector));
       check(nodes.length>0&&nodes.every(el=>visible(el)&&getComputedStyle(el).color===color),`${key} ${selector} accent lost`);
     }
@@ -207,17 +191,17 @@ VISUAL_CONTRACT = r"""({data, media}) => {
                      `${key} stacked art must share the finding’s left edge`);
     const card=ending?.querySelector('.ending-panel')?.getBoundingClientRect();
     const sources=ending?.querySelector('.story-links')?.getBoundingClientRect();
-    if(media==='screen' && matchMedia('(min-width:90rem)').matches){
-      check(sources && card && sources.left>=card.right && Math.abs(artRect?.width-192)<=1,
-            `${key} wide ending must pair a compact illustration with sources on the right`);
-      const sourceNodes=Array.from(ending?.querySelectorAll('.story-links > *')||[]);
-      check(sourceNodes.length===3 && sourceNodes.every(el=>Math.abs(el.getBoundingClientRect().left-sources.left)<=1),
-            `${key} wide source label and links must share a left edge`);
-    }else{
-      check(sources && card && sources.top>=card.bottom-1,`${key} sources must follow the panel`);
-    }
+    check(sources && card && sources.top >= card.bottom-1 && Math.abs(sources.left-card.left)<1,
+          `${key} sources must sit below the panel on its left edge`);
+    if(media==='screen' && matchMedia('(min-width:90rem)').matches)
+      check(artRect && Math.abs(artRect.width-192)<1, `${key} wide ending artwork must stay compact`);
     const panel=story.querySelector('.process-figure');
-    check(visible(panel)&&getComputedStyle(panel).backgroundColor===tint,`${key} workflow tint lost`);
+    if(key==='lab'){
+      check(!panel && story.querySelector('.story-copy')?.textContent.includes('calculate the effect sizes'),
+            'Lab methods must appear in the narrative');
+    }else{
+      check(visible(panel)&&getComputedStyle(panel).backgroundColor===tint, `${key} workflow tint lost`);
+    }
     if(media==='print'&&panel)check(getComputedStyle(panel).printColorAdjust==='exact',`${key} print color preservation lost`);
     const links=Array.from(story.querySelectorAll('.story-links a'));
     const expected=data.stories.find(item=>item.id===story.id)?.links||[];
@@ -258,7 +242,7 @@ VISUAL_CONTRACT = r"""({data, media}) => {
     models.push({id:record.id,source:source?.href});
   }
   const figures=[...document.querySelectorAll('.workflow,.timeline-figure')];
-  check(figures.length===4&&figures.every(f=>f.querySelector('h3.figure-title')?.id===f.getAttribute('aria-labelledby')),'Evidence heading hierarchy changed');
+  check(figures.length===3&&figures.every(f=>f.querySelector('h3.figure-title')?.id===f.getAttribute('aria-labelledby')),'Evidence heading hierarchy changed');
   check(!document.querySelector('.issue-takeaways,.reporting-notes,.research-method,.footer'),'Removed public closing sections returned');
   return {passed:!errors.length,media,errors,images,categories,models,
     typography:{body:body.fontFamily,bodySize:body.fontSize,headline:h1?.fontFamily},
