@@ -78,13 +78,13 @@ VISUAL_CONTRACT = r"""({data, media}) => {
     return true;
   };
   const norm=value=>(value||'').replace(/\s+/g,' ').trim();
+  check(!document.querySelector('#story-2 .story-art,#terminal-bench-science .story-art,.story-layout.has-art'),
+        'Retired body artwork or an empty art column returned');
   const imageContracts=[
     ['#story-5 .ending-panel img','ending-update-reaching-customer-servers.webp',['ending-update-reaching-customer-servers.webp']],
     ['#story-2 .ending-panel img','ending-north-american-gateway-interruption.webp',['ending-north-american-gateway-interruption.webp']],
     ['#terminal-bench-science .ending-panel img','ending-pull-request-open-to-merge-green-checks.webp',['ending-pull-request-open-to-merge-green-checks.webp','ending-pull-request-open-to-merge-green-checks-screen.webp']],
     ['.cover-art img','fake-update-cover.jpg',['fake-update-cover.jpg','fake-update-phone.jpg']],
-    ['#story-2 .story-art img','outage-global-color-icons.jpg',['outage-global-color-icons.jpg', 'outage-global-color-icons-640.webp', 'outage-global-color-icons-960.webp', 'outage-global-color-icons-1200.webp']],
-    ['#terminal-bench-science .story-art img','terminal-bench-science-book-of-criticisms.jpg',['terminal-bench-science-book-of-criticisms.jpg', 'terminal-bench-science-book-of-criticisms-640.webp', 'terminal-bench-science-book-of-criticisms-960.webp', 'terminal-bench-science-book-of-criticisms-1536.webp']]
   ];
   for(const [selector,original,allowed] of imageContracts){
     const nodes=document.querySelectorAll(selector),img=nodes[0];
@@ -116,6 +116,12 @@ VISUAL_CONTRACT = r"""({data, media}) => {
     for(const selector of ['.eyebrow','.figure-title']){
       const nodes=Array.from(story.querySelectorAll(selector));
       check(nodes.length>0&&nodes.every(el=>visible(el)&&getComputedStyle(el).color===color),`${key} ${selector} accent lost`);
+    }
+    if(media==='screen'){
+      const boxes=Array.from(story.children).filter(visible).map(el=>el.getBoundingClientRect());
+      check(boxes.every((box,i)=>Math.abs(box.left-boxes[0].left)<1 &&
+            (i===0 || Math.abs(box.top-boxes[i-1].bottom-24)<1)),
+            `${key} story blocks must share the reading edge and spacing`);
     }
     const ending=story.querySelector(':scope > footer.story-ending:last-child');
     const value=data.stories.find(item=>item.id===story.id).metrics[0].value;
