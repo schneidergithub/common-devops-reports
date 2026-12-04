@@ -154,7 +154,7 @@ def scan_stories(page, base, output):
                         "steps": figure.locator(".process-steps li").all_inner_texts(),
                         "caption": figure.locator("figcaption").inner_text(),
                         "sources": story.locator(".story-links a").evaluate_all("links => links.map(a => ({label:a.textContent,href:a.href}))"),
-                        "relationships": figure.locator(".workflow-relationships li").all_text_contents(),
+                        "relationships": figure.locator(".workflow-edge-label, .workflow-relationships li").all_text_contents(),
                         "figure_bounds": bounds,
                         "screenshot": snapshot(page, output, f"reader-figure-{index + 1}", figure)})
     width = page.evaluate("({viewport:innerWidth, document:document.documentElement.scrollWidth})")
@@ -295,10 +295,16 @@ def model_and_timeline(page, base, output):
     summary = loop.locator(".workflow-return-summary")
     expect(summary).to_be_visible()
     expect(summary).to_contain_text("Back to step 1. Rerouted requests added load to the remaining gateways.")
-    relationships = loop.locator(".workflow-relationships").text_content()
-    assert "Exposes the defect" in relationships and "Moves requests" in relationships, relationships
-    assert "Adds load" not in relationships, relationships
-    expect(page.locator(".workflow--sequence .workflow-relationships")).to_have_count(0)
+    relationships = loop.locator(".workflow-edge-label").all_text_contents()
+    assert relationships == ["Exposes the defect", "Moves requests"]
+    expect(loop.locator("figcaption:last-child")).to_have_count(1)
+    expect(loop.get_by_role("list")).to_have_count(1)
+    tree = loop.aria_snapshot()
+    order = ["Less capacity, more traffic", "Exposes the defect", "Gateway failures",
+             "Moves requests", "Traffic reroutes", summary.inner_text().split(". ")[-1],
+             loop.locator("figcaption").inner_text()]
+    positions = [tree.index(phrase) for phrase in order]
+    assert positions == sorted(positions) and all(tree.count(label) == 1 for label in relationships), tree
     return {"model_entries": entries, "event_types": kinds,
             "duration": timeline.locator(".timeline-interval").inner_text(),
             "feedback_relationships": relationships,
