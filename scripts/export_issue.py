@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 from functools import partial
 import hashlib
 import html
+import io
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import mimetypes
@@ -116,6 +117,41 @@ def source_files(source, page, data):
             for variant in image.get("web_sources", []):
                 files.add(local_asset(data["issue"], variant["src"]))
     return {label(path): digest(path) for path in sorted(files)}
+
+
+def correct_bookmark_spacing(pdf_bytes, headings):
+    """Recover spaces lost at Chromium line wraps without rebuilding destinations."""
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.generic import NameObject, TextStringObject
+
+    by_letters = {}
+    for heading in headings:
+        title = " ".join(heading.split())
+        by_letters.setdefault("".join(title.split()), set()).add(title)
+
+    writer = PdfWriter(PdfReader(io.BytesIO(pdf_bytes)), incremental=True)
+    outline = writer.root_object.get("/Outlines")
+    changed = []
+
+    def visit(reference):
+        while reference:
+            node = reference.get_object()
+            original = str(node["/Title"])
+            matches = by_letters.get("".join(original.split()), set())
+            if len(matches) == 1 and original not in matches:
+                title = next(iter(matches))
+                node[NameObject("/Title")] = TextStringObject(title)
+                changed.append(title)
+            visit(node.get("/First"))
+            reference = node.get("/Next")
+
+    if outline:
+        visit(outline.get_object().get("/First"))
+    if not changed:
+        return pdf_bytes, changed
+    result = io.BytesIO()
+    writer.write(result)
+    return result.getvalue(), changed
 
 
 def pdf_checks(path):
@@ -240,12 +276,15 @@ def export(source, output, page_path=None, browser_executable=None):
         if any(image["selected"] != Path(image["src"]).name for image in report["print_images"] if image["src"] not in {data.get("cover", {}).get("src")}):
             raise ValueError("Print must use original story artwork, not a screen derivative")
         page.evaluate("document.fonts.ready")
-        page.pdf(
-            path=str(output / "issue.pdf"), print_background=True, prefer_css_page_size=True,
+        headings = page.locator("h1:visible,h2:visible,h3:visible,h4:visible,h5:visible,h6:visible").all_text_contents()
+        pdf_bytes = page.pdf(
+            print_background=True, prefer_css_page_size=True,
             tagged=True, outline=True, display_header_footer=True,
             header_template="<span></span>",
             footer_template=f'<div style="font:8px Arial,sans-serif;color:#4b5563;width:100%;padding:0 15mm;display:flex;justify-content:space-between"><span>Common DevOps | {html.escape(data["month"])} {html.escape(str(data["year"]))}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
         )
+        pdf_bytes, report["corrected_bookmarks"] = correct_bookmark_spacing(pdf_bytes, headings)
+        (output / "issue.pdf").write_bytes(pdf_bytes)
 
         report["promotions"] = {}
         for key, promotion in [("issue", None), *promotions.items()]:

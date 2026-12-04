@@ -95,6 +95,8 @@ Export from the same generated page and JSON:
 python3 scripts/export_issue.py content/issues/2026-11.json --output-dir tmp/exports/2026-11
 ```
 
+Install the dependencies from `requirements-qa.txt` before exporting. The exporter uses pypdf to reconcile Chromium bookmark spacing with unique print headings. It retains the original destinations.
+
 This produces `issue.pdf`, `share.png`, a reusable share preview, and an export report. The export script rejects stale HTML. Inspect every PDF page for clipping, awkward breaks, detached captions, missing images, and useful links; inspect the 1200 × 630 preview at sharing size. The report records provenance and flags that visual review is required. PDF inspection can use `pypdf` or `pdfplumber` for text and links, plus Poppler's `pdftoppm` for rendering; text extraction alone is insufficient.
 
 Preserve these existing historical files exactly:
@@ -114,6 +116,12 @@ python3 scripts/check_exports.py docs/qa/2026-11-export-review.json --output tmp
 A changed source or artifact fails the check. Regenerate and inspect the affected outputs before updating the manifest; do not update hashes to conceal stale artifacts.
 
 Do not run `scripts/build_november_report.py` on the maintained issue. It is the legacy generator for the earlier ten-story edition. October's generator remains specific to October and must not become the starter for new issues.
+
+To measure movement while the opening fonts load, run the optional networked check below. It repeats fresh browser sessions with normal, delayed and blocked font delivery. Pass `--url` to test the published edition.
+
+```sh
+python3 scripts/qa_font_loading.py --browser-executable /path/to/chromium --output tmp/qa/opening-fonts.json
+```
 
 ## 6. Rehearse the complete production path
 

@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "issue": "2026-11",
-  "generated_at_utc": "2026-12-03T23:46:22.750041+00:00",
-  "browser_version": "158.0.8127.89",
+  "generated_at_utc": "2026-12-04T01:09:06.386525+00:00",
+  "browser_version": "158.0.8127.108",
   "source_sha256": {
     "assets/newsletter-print.css": "359dfda4a479669e0bb08bc704dafcbdfde1ce887a4b6e1f88ee711839577cc0",
     "assets/newsletter-video.js": "0a2fd1cc40795ebc3df5651a57d9b2c69c59f5217f62cee807aff184fbe58f54",
-    "assets/newsletter.css": "de6b08c2c6835a96b0438dcc88d98774cf25eea2f11246d8ec113a8bf90a6456",
+    "assets/newsletter.css": "83ab4bebd56420c3bbd1c7c33bb078c99e81ee1126ebd3f5b97c709169a1760d",
     "content/issues/2026-11.json": "971961b86cd2acb8e63649fb4ad882ba54a639680b9d593c2d71e4d3285d2dae",
     "reports/2026-11/assets/fake-update-cover.jpg": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122",
     "reports/2026-11/assets/fake-update-phone.jpg": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500",
@@ -18,9 +18,9 @@
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp": "a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp": "75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
-    "reports/2026-11/index.html": "ec6772db7138c6447e5194b6c0505f5fddbcdf9d04936eeb1f5de0967595f7bf",
-    "scripts/build_issue.py": "6f15bc6d919b8539f5a44390e76c324c247877706250b0e14986f12888a348e4",
-    "scripts/export_issue.py": "01aa6f7a336d5349f846be9ebe17cc9199dabf421a3b02188ed82bf4bb96d648",
+    "reports/2026-11/index.html": "0af7d93df3fa133e60770dab33a2ecf7d9aa679b09680a41276874d71731e7bc",
+    "scripts/build_issue.py": "4ab36f290fa8fad75ddb18e73906d68b483d48123b006ac8516031b4fe15f9d6",
+    "scripts/export_issue.py": "ce97152474e0248d9d3147aa29f965ed3f0f9ed7f762daee58b9f2618f28e301",
     "templates/issue.html": "59205135f423dd929ea0fd4a587f49fe4f110a40eb017daabdcca36cfa0bbf2e",
     "templates/share.html": "7a710884c40b7082b8f887bc7cb2d3c158cd73fa3d8a64c9c283c6573555976e"
   },
@@ -31,11 +31,11 @@
     "local_preview_links": 0,
     "blank_text_pages": []
   },
-  "source_revision": "Sprint 10 candidate based on f54158d. Exact source hashes recorded.",
+  "source_revision": "Sprint 11 candidate based on fe9c6e1. Exact source hashes recorded.",
   "artifacts": {
     "reports/2026-11/common-devops-november-2026-current.pdf": {
-      "bytes": 1288080,
-      "sha256": "6e341b7d388079fa562cae965269e99dcb341f5ff0b8b832498672ddee17c498"
+      "bytes": 1288649,
+      "sha256": "2343cdb678e10a6bf47f0db112f5b509724bd7609851f50aaef017d949659f28"
     },
     "reports/2026-11/assets/november-share-v3.png": {
       "bytes": 371165,
@@ -126,12 +126,12 @@
   },
   "visual_review": {
     "status": "accepted",
-    "reviewer": "AI-assisted editorial and design review",
-    "reviewed_at_utc": "2026-12-03T23:49:41.599455+00:00",
+    "reviewer": "AI-assisted visual and structural review",
+    "reviewed_at_utc": "2026-12-04T01:09:41.844480+00:00",
     "notes": [
-      "Inspected all four rasterized PDF pages. Pages 1–3 match the previous release pixel for pixel. Page 4 retains all five complete model records and five working source annotations with larger type. The PDF has 18 links including the direct watch link.",
-      "Reviewed the 300×158 model PNG at native size and the 1200×630 original. Names are 11.75 pixels at thumbnail scale. Provider and date text is 8 pixels. All five entries fit. The other three sharing cards and thumbnails match the previous release pixel for pixel.",
-      "The November reader journey and visual checks cover mobile and wide layouts. A separate isolated Chrome session confirmed native 200% zoom at 1280 and 1920 and keyboard return from the digest."
+      "Reviewed all four rendered pages. Each page matches the Sprint 10 render pixel for pixel. All ten bookmark destinations and all 18 links are identical. Two previously joined words now have their source heading spacing.",
+      "All four 1200×630 promotions and all four 300×158 thumbnails match the previous release pixel for pixel. The model thumbnail retains five full names, providers and dates.",
+      "Checked wide desktop at 1920 and 2560 pixels and native 200% Chrome zoom at 1280 and 1920 pixels."
     ]
   },
   "print_images": [
@@ -153,5 +153,9 @@
       "width": 1008,
       "height": 672
     }
+  ],
+  "corrected_bookmarks": [
+    "A fake security update ran on nearly 3,000 servers",
+    "Fake update for OPSSHIELD’s cPGuard exposed server credentials"
   ]
 }
