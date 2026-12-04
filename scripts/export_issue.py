@@ -111,7 +111,8 @@ def source_files(source, page, data):
     reference_issue = data.get("model_releases", {}).get("source_issue")
     if reference_issue:
         files.add(ROOT / "content/issues" / f"{reference_issue}.json")
-    images = [data.get("cover")] + [story.get("figure") for story in data["stories"]]
+    images = [data.get("cover")] + [story.get(key) for story in data["stories"]
+                                   for key in ("figure", "illustrated_ending")]
     for image in images:
         if image:
             for key in ("src", "mobile_src"):

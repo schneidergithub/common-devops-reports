@@ -136,6 +136,19 @@ figcaption { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-t
   .source-label { align-self: flex-start; }
 }
 .story-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.story-ending { max-width: 48rem; margin-top: 1.65rem; }
+.ending-panel { display: grid; grid-template-columns: minmax(0, 1fr) 32%; align-items: center; gap: 1rem; padding: 1rem 1.25rem; color: #fff; background: var(--ink); }
+.ending-sentence { font: 500 clamp(1.24rem, 1.14rem + .55vw, 1.54rem)/1.45 var(--font-body); letter-spacing: -.015em; text-wrap: pretty; }
+.ending-sentence strong { font-weight: 700; }
+.ending-note { margin-top: .35rem; color: #d4dae4; font-size: .9rem; }
+.ending-panel img { display: block; width: 100%; height: auto; }
+.ending-panel a { color: #aac3ff; }
+.story-ending .story-links { flex-flow: row wrap; align-items: center; gap: 0 1.05rem; margin-top: .35rem; }
+.story-ending .source-label { align-self: center; }
+@media screen and (max-width: 480px) {
+  .ending-panel { grid-template-columns: minmax(0, 1fr); }
+  .ending-panel img { width: min(100%, 12rem); justify-self: center; }
+}
 .workflow-steps { grid-template-columns: repeat(var(--workflow-count), minmax(0, 1fr)); gap: 1rem 2rem; }
 .workflow-node > strong { color: var(--story-accent); }
 .workflow--sequence .workflow-node:not(:last-child)::after, .workflow--feedback .workflow-node:not(:last-child)::after { content: "→"; position: absolute; inset: -.05rem -1.5rem auto auto; color: var(--story-accent); font-size: 1.25rem; }

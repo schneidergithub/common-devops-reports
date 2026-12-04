@@ -1,13 +1,16 @@
 {
   "schema_version": 1,
   "issue": "2026-11",
-  "generated_at_utc": "2026-12-04T01:45:19.429189+00:00",
+  "generated_at_utc": "2026-12-04T02:19:24.662638+00:00",
   "browser_version": "158.0.8127.108",
   "source_sha256": {
-    "assets/newsletter-print.css": "a0af20f9019c40d39042b3408b6b0aeb847e63c4c937089033d541ce06cbe6fa",
+    "assets/newsletter-print.css": "a0eb571ff19f6b2094004b38e5eaba35041f44769b18a59fe361b23b76215a18",
     "assets/newsletter-video.js": "0a2fd1cc40795ebc3df5651a57d9b2c69c59f5217f62cee807aff184fbe58f54",
-    "assets/newsletter.css": "7fc580a6233a225d2120fd0173e3e43576c3f9fc8104f57cfb7ffb3a7801ca34",
-    "content/issues/2026-11.json": "ae641318061590d1be50f1e67adb9f2658cf2fc97d0bec1d9fc2fdd34c614be3",
+    "assets/newsletter.css": "89005e00689235099aaa2c69b2a69f0e3d12b6aeec58e92f9f01e0dd9b4fc554",
+    "content/issues/2026-11.json": "e3b1262273bd279522244fb8e8497c777c6769a85cfbfe021718e502391533dd",
+    "reports/2026-11/assets/ending-north-american-gateway-interruption.webp": "1cee7f4019aa55a0b3b79b62975b640d39e62b5764209d36648ceaedfe96c4a3",
+    "reports/2026-11/assets/ending-pull-request-open-to-merge.webp": "957f255dec6c8f3dc753fffbd80d18e116fdc389b282b50f95e687f8d86dea52",
+    "reports/2026-11/assets/ending-update-reaching-customer-servers.webp": "d61ad2fb9c1951fbea1542ce6fc7105f9d54d6db8d5b281058d545abff23f6fe",
     "reports/2026-11/assets/fake-update-cover.jpg": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122",
     "reports/2026-11/assets/fake-update-phone.jpg": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500",
     "reports/2026-11/assets/outage-global-color-icons-1200.webp": "4c09144201b635097b87832d04af9eb768aa49404918558a8f1d12c3ac752578",
@@ -19,9 +22,9 @@
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp": "a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp": "75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
-    "reports/2026-11/index.html": "b9267df5e0731bbc30f34c74b468afdd4686dddd816b8570e9c3a355e6b57baa",
-    "scripts/build_issue.py": "81966a5a182b1292b30e8133f80b3c6b00020442b02a5b7f66083ce67aab8012",
-    "scripts/export_issue.py": "ee61bbd6354c2e7927804959f784f933f5251593e3e9d7e93f58acfa4468c25a",
+    "reports/2026-11/index.html": "10358364de4133595e9982fb26a81a3673d37d32ec6b49f6df7b05c6b95200f6",
+    "scripts/build_issue.py": "bc4f3a6776301f49c4bdde10851398dbe1821067c12e93309f587c8b9b3538a0",
+    "scripts/export_issue.py": "51ad1e9166b85201c13330c8f406c6f7e22b8ea424da212cae359f0f1ee9c7b3",
     "templates/issue.html": "59205135f423dd929ea0fd4a587f49fe4f110a40eb017daabdcca36cfa0bbf2e",
     "templates/share.html": "7a710884c40b7082b8f887bc7cb2d3c158cd73fa3d8a64c9c283c6573555976e"
   },
@@ -32,11 +35,11 @@
     "local_preview_links": 0,
     "blank_text_pages": []
   },
-  "source_revision": "Story ending and video preview revision based on 831a703. Exact source hashes recorded.",
+  "source_revision": "New illustrated story endings based on 1f1e772. Exact source hashes recorded.",
   "artifacts": {
     "reports/2026-11/common-devops-november-2026-current.pdf": {
-      "bytes": 1301096,
-      "sha256": "9b05e0ceac2eb0b0806332f6a0a496bfe92261c7162e0f7c7c5ce8c4552bf0ce"
+      "bytes": 3697212,
+      "sha256": "ccc16f1e753f6c84fb48ad3c89502f2a2850d423d4ac0fbeefb27597945787cc"
     },
     "reports/2026-11/assets/november-share-v3.png": {
       "bytes": 371165,
@@ -127,12 +130,12 @@
   },
   "visual_review": {
     "status": "accepted",
-    "reviewer": "AI-assisted visual and structural review",
-    "reviewed_at_utc": "2026-12-04T01:45:23.250302+00:00",
+    "reviewer": "AI-assisted design and print review",
+    "reviewed_at_utc": "2026-12-04T02:22:39.884324+00:00",
     "notes": [
-      "Inspected all four rendered pages. Each feature ends with the emphasized value, its definition and two labeled sources. All ten bookmark titles, destinations by page and 18 link URLs were preserved.",
-      "All four promotional cards and 300px thumbnails matched the previous release pixel for pixel. The video preview uses the original 1280×720 YouTube thumbnail for Qt2BdoXe4QI, retrieved from https://i.ytimg.com/vi/Qt2BdoXe4QI/maxresdefault.jpg and served locally.",
-      "Inspected the endings and preview at 375, 1920 and 2560 pixels. The native poster remains separate from the PDF watch link."
+      "Three original, individually commissioned digital illustrations accompany the closing facts, using the reader-approved charcoal panel. The existing cover, features, video poster and all eight promotional assets were preserved.",
+      "The four inspected PDF pages retain the three new illustrations, original artwork, five model records, all ten bookmark titles and destination pages, and the 18 original link URLs.",
+      "Screen checks cover the mobile stack, 1920- and 2560-pixel desktops and native 200% zoom. Each closing finding and its two links are live text."
     ]
   },
   "print_images": [
@@ -143,10 +146,22 @@
       "height": 1200
     },
     {
+      "src": "assets/ending-update-reaching-customer-servers.webp",
+      "selected": "ending-update-reaching-customer-servers.webp",
+      "width": 768,
+      "height": 512
+    },
+    {
       "src": "assets/outage-global-color-icons.jpg",
       "selected": "outage-global-color-icons.jpg",
       "width": 787,
       "height": 525
+    },
+    {
+      "src": "assets/ending-north-american-gateway-interruption.webp",
+      "selected": "ending-north-american-gateway-interruption.webp",
+      "width": 768,
+      "height": 512
     },
     {
       "src": "assets/terminal-bench-science-book-of-criticisms.jpg",
@@ -159,10 +174,36 @@
       "selected": "terminal-bench-discussion-poster.jpg",
       "width": 1280,
       "height": 720
+    },
+    {
+      "src": "assets/ending-pull-request-open-to-merge.webp",
+      "selected": "ending-pull-request-open-to-merge.webp",
+      "width": 768,
+      "height": 512
     }
   ],
   "corrected_bookmarks": [
     "A fake security update ran on nearly 3,000 servers",
     "Fake update for OPSSHIELD’s cPGuard exposed server credentials"
+  ],
+  "closing_illustrations": [
+    {
+      "story": "story-5",
+      "asset": "reports/2026-11/assets/ending-update-reaching-customer-servers.webp",
+      "generator": "OpenAI built-in image generation",
+      "prompt": "Create one original 3:2 landscape editorial spot illustration, edge-to-edge composition for a small image inset beside a factual sentence on a charcoal newsletter panel. Tactile layered cut-paper and linocut magazine illustration, subtle ink grain, crisp silhouette, warm ivory highlights, deep blue-black ground. Broad interlocking shapes, strong focal point within central 70%, legible printed 45mm wide. No lettering, numerals, labels, logos, or typography. Rust-red and warm ivory. A distinctive flat red software-update parcel feeding into a set of recognizable rackmount server drawers; matching red update marks propagate down staggered rows of server racks into depth. Convey the same malicious update reaching many customer machines. No attacker or locks, no flames or destroyed equipment."
+    },
+    {
+      "story": "story-2",
+      "asset": "reports/2026-11/assets/ending-north-american-gateway-interruption.webp",
+      "generator": "OpenAI built-in image generation",
+      "prompt": "Create one original 3:2 landscape editorial spot illustration, edge-to-edge composition for a small image inset beside a factual sentence on a charcoal newsletter panel. Tactile layered cut-paper and linocut magazine illustration, subtle ink grain, crisp silhouette, warm ivory highlights, deep blue-black ground. Broad interlocking shapes, strong focal point within central 70%, legible printed 45mm wide. No lettering, numerals, labels, logos, or typography. Petrol teal and copper. A recognizable ivory paper-cut outline of North America viewed from overhead, carrying a dimensional gateway switchboard; interrupted teal routing paths end short of dark open terminals, a few paths still connected. The broken paths and gateway are dominant. An editorial metaphor for North American gateways becoming unresponsive. No quantitative gauge, no chart, no labeled places, no global globe."
+    },
+    {
+      "story": "terminal-bench-science",
+      "asset": "reports/2026-11/assets/ending-pull-request-open-to-merge.webp",
+      "generator": "OpenAI built-in image generation",
+      "prompt": "Create one original 3:2 landscape editorial spot illustration, edge-to-edge composition for a small image inset beside a factual sentence on a charcoal newsletter panel. Tactile layered cut-paper and linocut magazine illustration, subtle ink grain, crisp silhouette, warm ivory highlights, deep blue-black ground. Broad interlocking shapes, strong focal point within central 70%, legible printed 45mm wide. No lettering, numerals, labels, logos, or typography. Ultramarine cobalt and warm ivory. A long accordion-fold strip of cream revision sheets extends diagonally through depth; two chunky blue version-control paths, including one diverging side branch, visibly converge into a single outlined merge node in the foreground. Convey time passing from opening a pull request to merging reviewed work. No calendar dates, books, clocks, computers or software screenshots."
+    }
   ]
 }

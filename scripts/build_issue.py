@@ -284,6 +284,13 @@ def validate(data):
         for metric in story.get("metrics", []):
             if not all(metric.get(k) for k in ("value", "label")):
                 raise ValueError("Each metric needs a value and label")
+        if ending := story.get("illustrated_ending"):
+            if len(story.get("metrics", [])) != 1:
+                raise ValueError("An illustrated ending needs one closing statistic")
+            for key in ("sentence_html", "src", "alt"):
+                text_field(ending, key, "Illustrated ending")
+            if ending["sentence_html"].count("{value}") != 1:
+                raise ValueError("The closing sentence must include the metric value once")
         if "links" in story:
             if not isinstance(story["links"], list) or len(story["links"]) != 2:
                 raise ValueError("Story links must contain exactly two entries")
@@ -566,10 +573,21 @@ def render_issue(data, output_path=None):
                      f'{poster}<span class="film-control"><span aria-hidden="true">▶</span> Play discussion</span></button>'
                      f'<figcaption><a href="{esc(v["url"])}">{esc(v["title"])}</a></figcaption></figure>')
         links = '<div class="story-links"><span class="source-label">Sources</span> ' + " ".join(f'<a href="{esc(rebase(link["url"]))}">{esc(link["label"])}</a>' for link in story["links"]) + '</div>' if story.get("links") else ""
+        close = figures + video + links
+        if ending := story.get("illustrated_ending"):
+            metric = story["metrics"][0]
+            sentence = rich(ending["sentence_html"]).replace("{value}", esc(metric["value"]))
+            note = f'<p class="ending-note">{rich(metric["note"])}</p>' if metric.get("note") else ""
+            citation = (f'<a class="metric-source" href="{esc(rebase(metric["source_url"]))}">{esc(metric.get("source_label", "Source"))}</a>'
+                        if show_sources and metric.get("source_url") else "")
+            close = (f'{video}<footer class="story-ending"><div class="ending-panel">'
+                     f'<div><p class="ending-sentence">{sentence}</p>{note}{citation}</div>'
+                     f'<img src="{esc(rebase(ending["src"]))}" alt="{esc(ending["alt"])}" '
+                     f'width="768" height="512" loading="lazy" decoding="async"></div>{links}</footer>')
         return f'''<section class="story category-{category}" id="{esc(story["id"])}" tabindex="-1" aria-labelledby="{esc(story["heading_id"])}">
 <header class="story-heading"><p class="eyebrow">{esc(story["category"])}</p><h2 id="{esc(story["heading_id"])}">{esc(story["title"])}</h2>{date}<a class="back-to-contents" href="#issue-contents">In this issue</a></header>
 <div class="story-layout{media_class}"><div class="story-copy">{prose}</div>{art}</div>
-{chronology}{explanation}{comparison_table}{after}{figures}{video}{links}
+{chronology}{explanation}{comparison_table}{after}{close}
 </section>'''
 
     nav = []
@@ -627,8 +645,8 @@ def render_issue(data, output_path=None):
         "page_title":esc(data["title"] + " | Common DevOps"), "description":esc(data["description"]),
         "canonical":esc(data["canonical"]), "social_metadata":"\n".join(social),
         "robots_metadata":'<meta name="robots" content="noindex, nofollow">' if draft else "",
-        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=9",
-        "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=8",
+        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=10",
+        "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=9",
         "player_script": (f'<script defer src="{esc(rebase("../../assets/newsletter-video.js"))}"></script>'
                           if any(story.get("video") for story in data["stories"]) else ""),
         "draft_banner":'<aside class="draft-banner">Production rehearsal · Sample content · Not a published issue</aside>' if draft else "",
