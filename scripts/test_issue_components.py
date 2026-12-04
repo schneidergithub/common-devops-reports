@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Focused regressions for sourced dates, workflow meaning, and reader controls."""
 from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
+from check_site import Document
 from build_issue import render_issue, resolve_model_releases, validate, validate_timeline, workflow_parts
 
 
@@ -31,6 +35,31 @@ def event(identifier, at):
 
 
 class ComponentContracts(unittest.TestCase):
+    def test_each_stylesheet_changes_its_own_cache_key(self):
+        with TemporaryDirectory() as directory, patch("build_issue.ROOT", Path(directory)):
+            assets = Path(directory) / "assets"
+            assets.mkdir()
+            screen, paper = assets / "newsletter.css", assets / "newsletter-print.css"
+            for sheet in (screen, paper):
+                sheet.write_text("body { color: black; }")
+
+            def urls():
+                document = Document(render_issue(issue()))
+                return [url for url, tag in document.references
+                        if tag == "link" and url.startswith("../../assets/newsletter")]
+
+            first = urls()
+            self.assertEqual(len(first), 2)
+            screen.write_text("body { color: navy; }")
+            second = urls()
+            self.assertNotEqual(first[0], second[0])
+            self.assertEqual(first[1], second[1])
+            paper.write_text("body { color: grey; }")
+            third = urls()
+            self.assertEqual(second[0], third[0])
+            self.assertNotEqual(second[1], third[1])
+            self.assertEqual(third, urls())
+
     def test_provider_attribution_and_unknown_access(self):
         data = issue()
         data["model_releases"] = releases()
