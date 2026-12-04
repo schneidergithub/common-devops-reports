@@ -1,0 +1,680 @@
+{
+  "release": {
+    "revision": "b933f4daa1cab1c8f2a7137d5444984dfa5c4a3e",
+    "checks": {
+      "pages build and deployment": "https://github.com/schneidergithub/common-devops-reports/actions/runs/47285575683",
+      "Newsletter quality": "https://github.com/schneidergithub/common-devops-reports/actions/runs/47285575620"
+    }
+  },
+  "checkedAtUTC": "2026-12-04T06:59:43.034531+00:00",
+  "browser": "158.0.8127.108",
+  "method": "The same live page was resized in sequence. Widths use CSS pixels. Story arrays follow security, reliability and Lab reading order.",
+  "files": [
+    {
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/",
+      "sha256": "4e38a2ab141437b80f1c1233e3b398260cb091c1244810dc070e53921f40e370"
+    },
+    {
+      "url": "https://www.aaronschneider.org/common-devops-reports/assets/newsletter.css?v=362560ecfc7789f4",
+      "sha256": "362560ecfc7789f42bab55433753c584687098a38bb7ad2f7b31e7b41f136d9e"
+    },
+    {
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/ending-update-reaching-customer-servers.webp",
+      "sha256": "d61ad2fb9c1951fbea1542ce6fc7105f9d54d6db8d5b281058d545abff23f6fe"
+    },
+    {
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/ending-north-american-gateway-interruption.webp",
+      "sha256": "1cee7f4019aa55a0b3b79b62975b640d39e62b5764209d36648ceaedfe96c4a3"
+    },
+    {
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks-screen.webp",
+      "sha256": "fa8bbafbc4199917ed580235ab55be89983a186a1401464acfe953918df3ec89"
+    }
+  ],
+  "states": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "workflowWidth": 342,
+      "paragraphWidths": [
+        342,
+        342,
+        342
+      ],
+      "endingWidths": [
+        342,
+        342,
+        342
+      ],
+      "illustrationWidths": [
+        302,
+        302,
+        302
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "workflowWidth": 272,
+      "paragraphWidths": [
+        272,
+        272,
+        272
+      ],
+      "endingWidths": [
+        272,
+        272,
+        272
+      ],
+      "illustrationWidths": [
+        232,
+        232,
+        232
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        375,
+        812
+      ],
+      "workflowWidth": 327,
+      "paragraphWidths": [
+        327,
+        327,
+        327
+      ],
+      "endingWidths": [
+        327,
+        327,
+        327
+      ],
+      "illustrationWidths": [
+        287,
+        287,
+        287
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "workflowWidth": 382,
+      "paragraphWidths": [
+        382,
+        382,
+        382
+      ],
+      "endingWidths": [
+        382,
+        382,
+        382
+      ],
+      "illustrationWidths": [
+        342,
+        342,
+        342
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        480,
+        800
+      ],
+      "workflowWidth": 432,
+      "paragraphWidths": [
+        432,
+        432,
+        432
+      ],
+      "endingWidths": [
+        432,
+        432,
+        432
+      ],
+      "illustrationWidths": [
+        392,
+        392,
+        392
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        481,
+        800
+      ],
+      "workflowWidth": 433,
+      "paragraphWidths": [
+        433,
+        433,
+        433
+      ],
+      "endingWidths": [
+        433,
+        433,
+        433
+      ],
+      "illustrationWidths": [
+        393,
+        393,
+        393
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        560,
+        800
+      ],
+      "workflowWidth": 510.4,
+      "paragraphWidths": [
+        510.4,
+        510.4,
+        510.4
+      ],
+      "endingWidths": [
+        510.4,
+        510.4,
+        510.4
+      ],
+      "illustrationWidths": [
+        470.4,
+        470.4,
+        470.4
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        561,
+        800
+      ],
+      "workflowWidth": 495.3,
+      "paragraphWidths": [
+        495.3,
+        495.3,
+        495.3
+      ],
+      "endingWidths": [
+        495.3,
+        495.3,
+        495.3
+      ],
+      "illustrationWidths": [
+        455.3,
+        455.3,
+        455.3
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        575,
+        800
+      ],
+      "workflowWidth": 508.5,
+      "paragraphWidths": [
+        508.5,
+        508.5,
+        508.5
+      ],
+      "endingWidths": [
+        508.5,
+        508.5,
+        508.5
+      ],
+      "illustrationWidths": [
+        468.5,
+        468.5,
+        468.5
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        576,
+        800
+      ],
+      "workflowWidth": 509.5,
+      "paragraphWidths": [
+        509.5,
+        509.5,
+        509.5
+      ],
+      "endingWidths": [
+        509.5,
+        509.5,
+        509.5
+      ],
+      "illustrationWidths": [
+        469.5,
+        469.5,
+        469.5
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        577,
+        800
+      ],
+      "workflowWidth": 510.4,
+      "paragraphWidths": [
+        510.4,
+        510.4,
+        510.4
+      ],
+      "endingWidths": [
+        510.4,
+        510.4,
+        510.4
+      ],
+      "illustrationWidths": [
+        192,
+        192,
+        192
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        640,
+        360
+      ],
+      "workflowWidth": 569.6,
+      "paragraphWidths": [
+        569.6,
+        569.6,
+        569.6
+      ],
+      "endingWidths": [
+        569.6,
+        569.6,
+        569.6
+      ],
+      "illustrationWidths": [
+        211.8,
+        211.8,
+        211.8
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "workflowWidth": 761.4,
+      "paragraphWidths": [
+        761.4,
+        761.4,
+        761.4
+      ],
+      "endingWidths": [
+        761.4,
+        761.4,
+        761.4
+      ],
+      "illustrationWidths": [
+        288.5,
+        288.5,
+        288.5
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "workflowWidth": 689.9,
+      "paragraphWidths": [
+        689.9,
+        689.9,
+        689.9
+      ],
+      "endingWidths": [
+        689.9,
+        689.9,
+        689.9
+      ],
+      "illustrationWidths": [
+        260,
+        260,
+        260
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        900,
+        600
+      ],
+      "workflowWidth": 814,
+      "paragraphWidths": [
+        814,
+        814,
+        814
+      ],
+      "endingWidths": [
+        814,
+        814,
+        814
+      ],
+      "illustrationWidths": [
+        309.6,
+        309.6,
+        309.6
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        901,
+        600
+      ],
+      "workflowWidth": 815,
+      "paragraphWidths": [
+        815,
+        815,
+        815
+      ],
+      "endingWidths": [
+        815,
+        815,
+        815
+      ],
+      "illustrationWidths": [
+        310,
+        310,
+        310
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        1023,
+        768
+      ],
+      "workflowWidth": 929.6,
+      "paragraphWidths": [
+        929.6,
+        929.6,
+        929.6
+      ],
+      "endingWidths": [
+        929.6,
+        929.6,
+        929.6
+      ],
+      "illustrationWidths": [
+        355.8,
+        355.8,
+        355.8
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "workflowWidth": 930.6,
+      "paragraphWidths": [
+        930.6,
+        930.6,
+        930.6
+      ],
+      "endingWidths": [
+        930.6,
+        930.6,
+        930.6
+      ],
+      "illustrationWidths": [
+        356.2,
+        356.2,
+        356.2
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "workflowWidth": 1024,
+      "paragraphWidths": [
+        1024,
+        1024,
+        1024
+      ],
+      "endingWidths": [
+        1024,
+        1024,
+        1024
+      ],
+      "illustrationWidths": [
+        384,
+        384,
+        384
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        1439,
+        900
+      ],
+      "workflowWidth": 1024,
+      "paragraphWidths": [
+        1024,
+        1024,
+        1024
+      ],
+      "endingWidths": [
+        1024,
+        1024,
+        1024
+      ],
+      "illustrationWidths": [
+        384,
+        384,
+        384
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "workflowWidth": 1024,
+      "paragraphWidths": [
+        1024,
+        1024,
+        1024
+      ],
+      "endingWidths": [
+        1024,
+        1024,
+        1024
+      ],
+      "illustrationWidths": [
+        384,
+        384,
+        384
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "workflowWidth": 1024,
+      "paragraphWidths": [
+        1024,
+        1024,
+        1024
+      ],
+      "endingWidths": [
+        1024,
+        1024,
+        1024
+      ],
+      "illustrationWidths": [
+        384,
+        384,
+        384
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        2560,
+        1440
+      ],
+      "workflowWidth": 1024,
+      "paragraphWidths": [
+        1024,
+        1024,
+        1024
+      ],
+      "endingWidths": [
+        1024,
+        1024,
+        1024
+      ],
+      "illustrationWidths": [
+        384,
+        384,
+        384
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        3440,
+        1440
+      ],
+      "workflowWidth": 1024,
+      "paragraphWidths": [
+        1024,
+        1024,
+        1024
+      ],
+      "endingWidths": [
+        1024,
+        1024,
+        1024
+      ],
+      "illustrationWidths": [
+        384,
+        384,
+        384
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        1920,
+        600
+      ],
+      "workflowWidth": 1024,
+      "paragraphWidths": [
+        1024,
+        1024,
+        1024
+      ],
+      "endingWidths": [
+        1024,
+        1024,
+        1024
+      ],
+      "illustrationWidths": [
+        384,
+        384,
+        384
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        481,
+        420
+      ],
+      "workflowWidth": 433,
+      "paragraphWidths": [
+        433,
+        433,
+        433
+      ],
+      "endingWidths": [
+        433,
+        433,
+        433
+      ],
+      "illustrationWidths": [
+        393,
+        393,
+        393
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        480,
+        420
+      ],
+      "workflowWidth": 432,
+      "paragraphWidths": [
+        432,
+        432,
+        432
+      ],
+      "endingWidths": [
+        432,
+        432,
+        432
+      ],
+      "illustrationWidths": [
+        392,
+        392,
+        392
+      ],
+      "horizontalOverflow": 0
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "workflowWidth": 342,
+      "paragraphWidths": [
+        342,
+        342,
+        342
+      ],
+      "endingWidths": [
+        342,
+        342,
+        342
+      ],
+      "illustrationWidths": [
+        302,
+        302,
+        302
+      ],
+      "horizontalOverflow": 0
+    }
+  ]
+}
