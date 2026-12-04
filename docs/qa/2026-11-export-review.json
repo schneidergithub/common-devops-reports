@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "issue": "2026-11",
-  "generated_at_utc": "2026-12-04T03:12:22.261874+00:00",
+  "generated_at_utc": "2026-12-04T03:50:42.536823+00:00",
   "browser_version": "158.0.8127.108",
   "source_sha256": {
     "assets/newsletter-print.css": "6481118364ff8792d3e6ff0db13f36a1f564bf142023d84b2670c56d85b7c8c6",
     "assets/newsletter-video.js": "0a2fd1cc40795ebc3df5651a57d9b2c69c59f5217f62cee807aff184fbe58f54",
-    "assets/newsletter.css": "a6230bff9eb1bafe2aba8137be1386e538465064f44be190f6e86a62bdb4d211",
+    "assets/newsletter.css": "722b4dcaa008dff15ed588c58864d2a5d06a16b656fabb3536703cca56371746",
     "content/issues/2026-11.json": "3064751a0d5f78bf8b63359e966ef5778749bcbc32f3c6847220af447f7ed1fc",
     "reports/2026-11/assets/ending-north-american-gateway-interruption.webp": "1cee7f4019aa55a0b3b79b62975b640d39e62b5764209d36648ceaedfe96c4a3",
     "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks-screen.webp": "fa8bbafbc4199917ed580235ab55be89983a186a1401464acfe953918df3ec89",
@@ -23,8 +23,8 @@
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp": "a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp": "75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
-    "reports/2026-11/index.html": "5c77f7910448ab877170a67f4aa6df15958f7ed9500023296108840127d3b22b",
-    "scripts/build_issue.py": "de943c28034abed60acfe579c0674e180cc75dc1bd13e98eb303b71b3368a64b",
+    "reports/2026-11/index.html": "186dd243f83a7e9bbaf51b6e8260ca5e4e9d6eb379c8a7c21a129983d64316ab",
+    "scripts/build_issue.py": "c0c92a75a2d68f518705a71a6648decbb22de3cb228d9dcc9bb9e7874d1cbcfa",
     "scripts/export_issue.py": "c69fa97a94949b54aa60b21a70f2bc356222cfa61278c4cdd8dbca9e7cb51fc9",
     "templates/issue.html": "20719f80687579b038e919fe1eaeb28469ab7ed5223033e29001db5dc1ff6de9",
     "templates/share.html": "7a710884c40b7082b8f887bc7cb2d3c158cd73fa3d8a64c9c283c6573555976e"
@@ -36,11 +36,11 @@
     "local_preview_links": 0,
     "blank_text_pages": []
   },
-  "source_revision": "Sprint 12 from 21891ef. Exact source hashes recorded.",
+  "source_revision": "Sprint 13 from c3019f1. Exact source hashes recorded.",
   "artifacts": {
     "reports/2026-11/common-devops-november-2026-current.pdf": {
       "bytes": 3698458,
-      "sha256": "7fd01ffbab38852768ba185a5e833058f2bf1332021aee9a6b1a77b3823564d3"
+      "sha256": "605f17fedc54d560be8ceea96f8a88a44bdde56f97c7248c1dc439899e2a2aac"
     },
     "reports/2026-11/assets/november-share-v3.png": {
       "bytes": 371165,
@@ -132,11 +132,11 @@
   "visual_review": {
     "status": "accepted",
     "reviewer": "AI-assisted editorial and visual review",
-    "reviewed_at_utc": "2026-12-04T03:13:21.374938+00:00",
+    "reviewed_at_utc": "2026-12-04T03:52:22.850765+00:00",
     "notes": [
-      "Inspected the timeline, digest and closing artwork at mobile and wide desktop sizes and native 200% Chrome zoom.",
-      "Rendered and reviewed all four PDF pages. Four evidence headings supplement the ten previous bookmarks. All 18 link destinations and their page assignments match the prior PDF.",
-      "Reviewed the four 300×158 thumbnails. All eight promotional PNGs, the video poster, and the people-and-robots feature art and screen variants match the prior release byte-for-byte."
+      "All three wide-screen endings use a 192-pixel illustration and a right-hand source column. Mobile and narrow zoomed viewports place the links below.",
+      "All four PDF pages matched the prior release pixel-for-pixel at 144 dpi. All 14 bookmarks and all 18 link destinations and rectangles matched.",
+      "All eight regenerated promotional PNGs matched the prior files byte-for-byte. Reviewed all four 300 × 158 thumbnails."
     ]
   },
   "print_images": [

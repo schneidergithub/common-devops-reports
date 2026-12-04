@@ -127,6 +127,17 @@ VISUAL_CONTRACT = r"""({data, media}) => {
     const stacked=media==='screen' && matchMedia('(max-width:480px)').matches;
     check(copyRect&&artRect&&(stacked ? artRect.top>=copyRect.bottom-1 : artRect.left>=copyRect.right-1),
           `${key} closing artwork placement changed`);
+    const card=ending?.querySelector('.ending-panel')?.getBoundingClientRect();
+    const sources=ending?.querySelector('.story-links')?.getBoundingClientRect();
+    if(media==='screen' && matchMedia('(min-width:90rem)').matches){
+      check(sources && card && sources.left>=card.right && Math.abs(artRect?.width-192)<=1,
+            `${key} wide ending must pair a compact illustration with sources on the right`);
+      const sourceNodes=Array.from(ending?.querySelectorAll('.story-links > *')||[]);
+      check(sourceNodes.length===3 && sourceNodes.every(el=>Math.abs(el.getBoundingClientRect().left-sources.left)<=1),
+            `${key} wide source label and links must share a left edge`);
+    }else{
+      check(sources && card && sources.top>=card.bottom-1,`${key} sources must follow the panel`);
+    }
     const panel=story.querySelector('.process-figure');
     check(visible(panel)&&getComputedStyle(panel).backgroundColor===tint,`${key} workflow tint lost`);
     if(media==='print'&&panel)check(getComputedStyle(panel).printColorAdjust==='exact',`${key} print color preservation lost`);

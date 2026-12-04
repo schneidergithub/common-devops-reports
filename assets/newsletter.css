@@ -146,6 +146,18 @@ figcaption { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-t
 .ending-panel a { color: #aac3ff; }
 .story-ending .story-links { flex-flow: row wrap; align-items: center; gap: 0 1.05rem; margin-top: .35rem; }
 .story-ending .source-label { align-self: center; }
+@media screen and (min-width: 90rem) {
+  .story-ending:has(> .story-links) {
+    display: grid;
+    max-width: var(--editorial-width);
+    grid-template-columns: minmax(0, 3fr) minmax(13rem, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .ending-panel { grid-template-columns: minmax(0, 1fr) 12rem; }
+  .story-ending .story-links { flex-flow: column nowrap; align-items: flex-start; gap: 0; margin: 0; padding-top: 1rem; }
+  .story-ending .source-label { align-self: flex-start; }
+}
 @media screen and (max-width: 480px) {
   .ending-panel { grid-template-columns: minmax(0, 1fr); }
   .ending-panel picture, .ending-panel img { width: min(100%, 12rem); justify-self: center; }
