@@ -106,7 +106,7 @@ def source_files(source, page, data):
     if any(story.get("video") for story in data["stories"]):
         files.add(ROOT / "assets/newsletter-video.js")
     for story in data["stories"]:
-        if poster := story.get("video", {}).get("poster"):
+        if poster := (story.get("video") or {}).get("poster"):
             files.add(local_asset(data["issue"], poster))
     reference_issue = data.get("model_releases", {}).get("source_issue")
     if reference_issue:

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "issue": "2026-11",
-  "generated_at_utc": "2026-12-04T01:41:55.544514+00:00",
+  "generated_at_utc": "2026-12-04T01:45:19.429189+00:00",
   "browser_version": "158.0.8127.108",
   "source_sha256": {
     "assets/newsletter-print.css": "a0af20f9019c40d39042b3408b6b0aeb847e63c4c937089033d541ce06cbe6fa",
@@ -21,7 +21,7 @@
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
     "reports/2026-11/index.html": "b9267df5e0731bbc30f34c74b468afdd4686dddd816b8570e9c3a355e6b57baa",
     "scripts/build_issue.py": "81966a5a182b1292b30e8133f80b3c6b00020442b02a5b7f66083ce67aab8012",
-    "scripts/export_issue.py": "ae0a013eddff100da053403b2be02d827e70559a257d7f223621caa755cfa283",
+    "scripts/export_issue.py": "ee61bbd6354c2e7927804959f784f933f5251593e3e9d7e93f58acfa4468c25a",
     "templates/issue.html": "59205135f423dd929ea0fd4a587f49fe4f110a40eb017daabdcca36cfa0bbf2e",
     "templates/share.html": "7a710884c40b7082b8f887bc7cb2d3c158cd73fa3d8a64c9c283c6573555976e"
   },
@@ -36,7 +36,7 @@
   "artifacts": {
     "reports/2026-11/common-devops-november-2026-current.pdf": {
       "bytes": 1301096,
-      "sha256": "a82f1ec526e754fb7b69742dd4a698cb0e1e76f0029c9baa9774df3accadbf91"
+      "sha256": "9b05e0ceac2eb0b0806332f6a0a496bfe92261c7162e0f7c7c5ce8c4552bf0ce"
     },
     "reports/2026-11/assets/november-share-v3.png": {
       "bytes": 371165,
@@ -128,7 +128,7 @@
   "visual_review": {
     "status": "accepted",
     "reviewer": "AI-assisted visual and structural review",
-    "reviewed_at_utc": "2026-12-04T01:44:24.033576+00:00",
+    "reviewed_at_utc": "2026-12-04T01:45:23.250302+00:00",
     "notes": [
       "Inspected all four rendered pages. Each feature ends with the emphasized value, its definition and two labeled sources. All ten bookmark titles, destinations by page and 18 link URLs were preserved.",
       "All four promotional cards and 300px thumbnails matched the previous release pixel for pixel. The video preview uses the original 1280×720 YouTube thumbnail for Qt2BdoXe4QI, retrieved from https://i.ytimg.com/vi/Qt2BdoXe4QI/maxresdefault.jpg and served locally.",
