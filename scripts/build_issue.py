@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import calendar
 from datetime import date, datetime, timezone
+import hashlib
 import html
 from html.parser import HTMLParser
 import json
@@ -60,6 +61,14 @@ def event_time(value):
         return datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError as exc:
         raise ValueError(f"Invalid event timestamp: {value}") from exc
+
+
+def format_elapsed_time(start: datetime, end: datetime) -> str:
+    elapsed = end.astimezone(timezone.utc) - start.astimezone(timezone.utc)
+    hours, remainder = divmod(int(elapsed.total_seconds()), 3600)
+    minutes, seconds = divmod(remainder, 60)
+    parts = ((hours, "hr"), (minutes, "min"), (seconds, "sec"))
+    return " ".join(f"{value} {unit}" for value, unit in parts if value)
 
 
 def source_url(value, draft=False):
@@ -392,6 +401,12 @@ def render_issue(data, output_path=None):
     issue_dir = ROOT / "reports" / data["issue"]
     output = Path(output_path).resolve() if output_path else issue_dir / "index.html"
 
+    def stylesheet_url(filename):
+        path = ROOT / "assets" / filename
+        relative = Path(os.path.relpath(path, output.parent)).as_posix()
+        version = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+        return esc(f"{relative}?v={version}")
+
     def rebase(url):
         parts = urlsplit(url)
         if parts.scheme or parts.netloc or not parts.path or parts.path.startswith("/"):
@@ -485,43 +500,67 @@ def render_issue(data, output_path=None):
         if not item:
             return ""
         events = item["events"]
+        times = {event["id"]: event_time(event["at"]) for event in events}
         display_zone = ZoneInfo(item["timezone"]) if item.get("timezone") else None
         heading_id = f"{scope}-timeline-title" if show_title else "model-releases-title"
         heading = f'<h3 class="figure-title" id="{esc(heading_id)}">{esc(item["title"])}</h3>' if show_title else ""
-        zone = f'<p class="timeline-zone">Times in {esc(item["timezone"])}</p>' if any(isinstance(event_time(event["at"]), datetime) for event in events) else ""
+        zone = ""
+        if any(isinstance(when, datetime) for when in times.values()):
+            zone = f'<p class="timeline-zone">Times in {esc(item["timezone"])}</p>'
+
         interval = ""
-        if item.get("interval"):
-            span = item["interval"]
-            by_id = {event["id"]: event_time(event["at"]) for event in events}
-            seconds = int((by_id[span["end"]].astimezone(timezone.utc) - by_id[span["start"]].astimezone(timezone.utc)).total_seconds())
-            hours, remainder = divmod(seconds, 3600)
-            minutes, seconds = divmod(remainder, 60)
-            duration = " ".join(f"{value} {unit}" for value, unit in ((hours, "hr"), (minutes, "min"), (seconds, "sec")) if value)
+        if span := item.get("interval"):
+            duration = format_elapsed_time(times[span["start"]], times[span["end"]])
             interval = f'<p class="timeline-interval"><strong>{duration}</strong><span>{esc(span["label"])}</span></p>'
-        common_source = events[0]["source_url"] if len({event["source_url"] for event in events}) == 1 else None
-        rendered = []
+
+        sources = {event["source_url"] for event in events}
+        common_source = next(iter(sources)) if len(sources) == 1 else None
         incident = item.get("presentation") == "incident"
-        publication = ""
         if incident:
             extra_class += " timeline-figure--incident"
+
+        rendered = []
+        publication = ""
         for event in events:
-            when = event_time(event["at"])
+            when = times[event["id"]]
+            clock = ""
             if isinstance(when, datetime):
                 when = when.astimezone(display_zone)
+                clock_text = when.strftime("%H:%M:%S" if when.second else "%H:%M")
+                clock = f'<span class="timeline-clock">{clock_text}</span>'
             date_label = f"{calendar.month_abbr[when.month]} {when.day}, {when.year}"
-            clock = f'<span class="timeline-clock">{when:%H:%M}{f":{when.second:02d}" if when.second else ""}</span>' if isinstance(when, datetime) else ""
+            time = f'<time datetime="{esc(event["at"])}">{date_label}{clock}</time>'
             kind = event.get("event_type", "milestone")
+            attributes = f'data-event-id="{esc(event["id"])}" data-event-type="{esc(kind)}"'
+            label = esc(event["label"])
             detail = f'<p>{esc(event["detail"])}</p>' if event.get("detail") else ""
-            source = f'<a class="timeline-source" href="{esc(rebase(event["source_url"]))}">{esc(event.get("source_label", "Source"))}</a>' if show_sources and not common_source else ""
+            source = ""
+            if show_sources and not common_source:
+                href = esc(rebase(event["source_url"]))
+                source = f'<a class="timeline-source" href="{href}">{esc(event.get("source_label", "Source"))}</a>'
+
             if incident and event is events[-1] and kind == "report-publication":
-                publication = f'<div class="timeline-publication" data-event-id="{esc(event["id"])}" data-event-type="{esc(kind)}"><span>{esc(event["label"])} · <time datetime="{esc(event["at"])}">{date_label}{clock}</time></span>{detail}{source}</div>'
+                publication = (
+                    f'<div class="timeline-publication" {attributes}>'
+                    f'<span>{label} · {time}</span>{detail}{source}</div>'
+                )
                 continue
-            rendered.append(f'<li class="timeline-event" data-event-id="{esc(event["id"])}" data-event-type="{esc(kind)}"><time datetime="{esc(event["at"])}">{date_label}{clock}</time><div class="timeline-body"><span class="timeline-event-type">{esc(kind.replace("-", " ").capitalize())}</span><strong>{esc(event["label"])}</strong>{detail}{source}</div></li>')
+
+            kind_label = esc(kind.replace("-", " ").capitalize())
+            rendered.append(
+                f'<li class="timeline-event" {attributes}>{time}<div class="timeline-body">'
+                f'<span class="timeline-event-type">{kind_label}</span>'
+                f'<strong>{label}</strong>{detail}{source}</div></li>'
+            )
         caption = esc(item.get("caption", ""))
         if show_sources and common_source:
             caption += f' <a href="{esc(rebase(common_source))}">{esc(events[0].get("source_label", "Source"))}</a>'
         caption = f'<figcaption>{caption}</figcaption>' if caption else ""
-        return f'<figure class="timeline-figure {esc(extra_class)}" aria-labelledby="{esc(heading_id)}">{heading}{zone}{interval}<ol class="timeline-events">{"".join(rendered)}</ol>{publication}{caption}</figure>'
+        return (
+            f'<figure class="timeline-figure {esc(extra_class)}" aria-labelledby="{esc(heading_id)}">'
+            f'{heading}{zone}{interval}<ol class="timeline-events">{"".join(rendered)}</ol>'
+            f'{publication}{caption}</figure>'
+        )
 
     def model_digest(module):
         if not module:
@@ -665,8 +704,8 @@ def render_issue(data, output_path=None):
         "page_title":esc(data["title"] + " | Common DevOps"), "description":esc(data["description"]),
         "canonical":esc(data["canonical"]), "social_metadata":"\n".join(social),
         "robots_metadata":'<meta name="robots" content="noindex, nofollow">' if draft else "",
-        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=14",
-        "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=11",
+        "stylesheet": stylesheet_url("newsletter.css"),
+        "print_stylesheet": stylesheet_url("newsletter-print.css"),
         "player_script": (f'<script defer src="{esc(rebase("../../assets/newsletter-video.js"))}"></script>'
                           if any(story.get("video") for story in data["stories"]) else ""),
         "draft_banner":'<aside class="draft-banner">Production rehearsal · Sample content · Not a published issue</aside>' if draft else "",

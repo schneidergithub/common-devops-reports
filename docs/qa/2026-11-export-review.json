@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "issue": "2026-11",
-  "generated_at_utc": "2026-12-04T06:28:06.475207+00:00",
+  "generated_at_utc": "2026-12-04T06:42:28.029761+00:00",
   "browser_version": "158.0.8127.108",
   "source_sha256": {
     "assets/newsletter-print.css": "7350730bab64998a50b6b128fb71ea12ef91603eb7177ebda39b78ac5ea92096",
     "assets/newsletter-video.js": "0a2fd1cc40795ebc3df5651a57d9b2c69c59f5217f62cee807aff184fbe58f54",
-    "assets/newsletter.css": "424284090035ffa9ceb620adcd78416a9bf2152ec97359f8f16d2623403dbd83",
+    "assets/newsletter.css": "b11818c2d22dbe038052c6b6c1a1c5f1244caaf533abbcf2edd6bccf047f2595",
     "content/issues/2026-11.json": "a8b9895f774cd97b50754c43a2197d3a3a6142e992f71aa57024ac140fded27a",
     "reports/2026-11/assets/ending-north-american-gateway-interruption.webp": "1cee7f4019aa55a0b3b79b62975b640d39e62b5764209d36648ceaedfe96c4a3",
     "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks-screen.webp": "fa8bbafbc4199917ed580235ab55be89983a186a1401464acfe953918df3ec89",
@@ -23,8 +23,8 @@
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp": "a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp": "75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
-    "reports/2026-11/index.html": "8627599d448180cb659c37e0b91dc851d2a749fa5b018890608798e5bca98be4",
-    "scripts/build_issue.py": "08dadee007d417423ee19e507b7c24458c8f1db11a2ca5f76a8e2ec8229ae1cf",
+    "reports/2026-11/index.html": "cc0d98b74f8e45ec840a45c048f181d40cc4cbe6429c3fb7b36bd59f7ee74346",
+    "scripts/build_issue.py": "9b4152bf3934de5b93a40740d93f76ab464c441dab76f883f7fc448cbda26056",
     "scripts/export_issue.py": "c69fa97a94949b54aa60b21a70f2bc356222cfa61278c4cdd8dbca9e7cb51fc9",
     "templates/issue.html": "20719f80687579b038e919fe1eaeb28469ab7ed5223033e29001db5dc1ff6de9",
     "templates/share.html": "7a710884c40b7082b8f887bc7cb2d3c158cd73fa3d8a64c9c283c6573555976e"
@@ -36,11 +36,11 @@
     "local_preview_links": 0,
     "blank_text_pages": []
   },
-  "source_revision": "Sprint 19 from 2174c8c. Exact source hashes recorded.",
+  "source_revision": "Sprint 19 stylesheet correction from 8a6a644. Exact source hashes recorded.",
   "artifacts": {
     "reports/2026-11/common-devops-november-2026-current.pdf": {
       "bytes": 2902344,
-      "sha256": "f505c7a30075e8dda0d17d89379ef8dc12659eb6e0eca28dd5fdb55ea6e43eff"
+      "sha256": "0b98f1cd43cba3b945f13d19af3c278e1d4b4389dc6092cdcb049da55b1ec859"
     },
     "reports/2026-11/assets/november-share-v3.png": {
       "bytes": 371165,
@@ -132,11 +132,11 @@
   "visual_review": {
     "status": "accepted",
     "reviewer": "AI-assisted frontend, UI and UX review",
-    "reviewed_at_utc": "2026-12-04T06:30:12.267708+00:00",
+    "reviewed_at_utc": "2026-12-04T06:43:16.534489+00:00",
     "notes": [
-      "Compared the painted closure marker in vertical and horizontal layouts and inspected the Microsoft feedback reading order while resizing an open page.",
-      "All four reviewed PDF page images were pixel-identical to Sprint 18 at 144 dpi. The 13 bookmarks and all 16 links and their rectangles matched the previous issue.",
-      "All eight promotional PNGs matched the previous release byte for byte."
+      "A returning reader could see five stale workflow arrows with the previously fixed stylesheet URL. Ordinary link navigation with cached legacy CSS now requests the matching screen and print styles. Verified on phone and wide desktop.",
+      "The refactored timeline matched 30 before-and-after Chrome renders covering the November issue and two rehearsal timelines in screen and print media.",
+      "All four reviewed PDF page images, 13 bookmarks, 16 links and their rectangles matched the first Sprint 19 release. All eight promotional PNGs matched byte for byte."
     ]
   },
   "print_images": [
