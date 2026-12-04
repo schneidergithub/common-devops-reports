@@ -1,0 +1,478 @@
+{
+  "revision": "730e32e166c502c4a2fde5ae17e61adebb60a695",
+  "verified_at_utc": "2026-12-04T05:33:21.691450+00:00",
+  "passed": true,
+  "pages_run": "47274606612",
+  "quality_run": "47274607337",
+  "public_files": {
+    "index.html": "369ba08986dce9b6a50729b019814a50bbc665e46526202c7ac08c38509eeee5",
+    "reports/index.html": "90c89779ae00261ebf2d6e764a960cd64982397e8bdaae5b602ceb9c2ac3a537",
+    "reports/2026-11/index.html": "bce426d21c1bd81c3f206154a3c20cf9a0d910cc9a7c807dc826398eb063486e",
+    "assets/newsletter.css": "f03ad38a88b1fc8b08c6583212c33e04b0a567816d24d2c2f15727c1a08dfabd",
+    "assets/newsletter-print.css": "87af8b091096105229d9c7b2f9688ca8ce206782ba1008e3dba6e136dcc396c6",
+    "assets/newsletter-video.js": "0a2fd1cc40795ebc3df5651a57d9b2c69c59f5217f62cee807aff184fbe58f54",
+    "assets/archive-index.css": "c3a13aed127892dbf6bfb2e798b863ea791d1c4d98ada0a621e0ba799597f0d6",
+    "reports/2026-11/common-devops-november-2026-current.pdf": "74e8374184535bbcd1953d232eed01202a3945a11769b53281eb9e756a825433",
+    "reports/2026-11/assets/november-share-v3.png": "0f1bacf322b17d2bd26b33b738dc71a4da5b770cc5e51122f7efa0ec7bfb9acd",
+    "reports/2026-11/assets/november-share-thumbnail.png": "d3e0bc470012864d6fa5d72d68a1aa88c0233ec786a2c1d98683f85e41cc95c9",
+    "reports/2026-11/assets/november-share-outage.png": "f85f9c4c4c2fc3e1a2db57fe42ad1d15ad6081b0a220acb2ea9225a50fc15092",
+    "reports/2026-11/assets/november-share-outage-thumbnail.png": "83d19aab5ef50bdabcb885f396e7107d938e0dcca1473df97769279b0c73f5fd",
+    "reports/2026-11/assets/november-share-research.png": "dd6d8cd3219d21b41054a5292148e27f9573737b2aab356fc604c9657b344894",
+    "reports/2026-11/assets/november-share-research-thumbnail.png": "cdca7806123f91306599437d2eaa39a5bad6a88d6d4d9491a6a8b332a99eba7a",
+    "reports/2026-11/assets/november-share-models.png": "9b1b3b421833a95b9693afc5a18ef85d171cfbfd6ffefba3cec1deeffb79b10c",
+    "reports/2026-11/assets/november-share-models-thumbnail.png": "d4619d09660cdb7bdcebcc731a83ff688bbc91d9a4d47b07873bfa210943ef72",
+    "assets/icons/workflow-arrow.svg": "fce5da027254429fe8f60915e538e842c537643fdaa663af02f6026f1bce76d7",
+    "reports/2026-11/assets/ending-north-american-gateway-interruption.webp": "1cee7f4019aa55a0b3b79b62975b640d39e62b5764209d36648ceaedfe96c4a3",
+    "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks-screen.webp": "fa8bbafbc4199917ed580235ab55be89983a186a1401464acfe953918df3ec89",
+    "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks.webp": "e48e0fdee78ccf1c0e16820f243d551a4bda579b8f0fdcf13956e51738a821a4",
+    "reports/2026-11/assets/ending-update-reaching-customer-servers.webp": "d61ad2fb9c1951fbea1542ce6fc7105f9d54d6db8d5b281058d545abff23f6fe",
+    "reports/2026-11/assets/fake-update-cover.jpg": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122",
+    "reports/2026-11/assets/fake-update-phone.jpg": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500",
+    "reports/2026-11/assets/outage-global-color-icons-1200.webp": "4c09144201b635097b87832d04af9eb768aa49404918558a8f1d12c3ac752578",
+    "reports/2026-11/assets/outage-global-color-icons-640.webp": "a04c091038d514c587e7ae32a41eb4af353cf5ab3bc843ee6363afa80e96847b",
+    "reports/2026-11/assets/outage-global-color-icons-960.webp": "c2f4e0fb887a6dc3760a4ff09f2b4c539af717ad435e554f14899b78a23f7299",
+    "reports/2026-11/assets/outage-global-color-icons.jpg": "5eaca9a62da4ae85702b8aa961d61268d6959b4ce90cef5944862443633f59be",
+    "reports/2026-11/assets/terminal-bench-discussion-poster.jpg": "97bc9974c8ccf16e8ee5cfbaa0c69959f79a5a0bf65cdfcd283f91527e101142",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-1536.webp": "d6480f6f3cb62d96dd7587c51b94e297877d04091a03f580e70de03c7c0e3f62",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp": "a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp": "75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
+    "reports/2026-11/assets/ending-pull-request-open-to-merge.webp": "957f255dec6c8f3dc753fffbd80d18e116fdc389b282b50f95e687f8d86dea52"
+  },
+  "layout": [
+    {
+      "width": 320,
+      "overflow": 0,
+      "count": 7,
+      "maxError": 0,
+      "loop": false,
+      "returnError": 0,
+      "timeline": {
+        "finalStroke": "none",
+        "closingBorder": "0px",
+        "previousLineEnd": null,
+        "mobileEnd": "rgba(0, 0, 0, 0)"
+      },
+      "art": [
+        {
+          "offset": 0,
+          "width": 192
+        },
+        {
+          "offset": 0,
+          "width": 192
+        },
+        {
+          "offset": 0,
+          "width": 192
+        }
+      ]
+    },
+    {
+      "width": 375,
+      "overflow": 0,
+      "count": 7,
+      "maxError": 0,
+      "loop": false,
+      "returnError": 0,
+      "timeline": {
+        "finalStroke": "none",
+        "closingBorder": "0px",
+        "previousLineEnd": null,
+        "mobileEnd": "rgba(0, 0, 0, 0)"
+      },
+      "art": [
+        {
+          "offset": 0,
+          "width": 192
+        },
+        {
+          "offset": 0,
+          "width": 192
+        },
+        {
+          "offset": 0,
+          "width": 192
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "overflow": 0,
+      "count": 7,
+      "maxError": 0,
+      "loop": false,
+      "returnError": 0,
+      "timeline": {
+        "finalStroke": "none",
+        "closingBorder": "0px",
+        "previousLineEnd": null,
+        "mobileEnd": "rgba(0, 0, 0, 0)"
+      },
+      "art": [
+        {
+          "offset": 0,
+          "width": 192
+        },
+        {
+          "offset": 0,
+          "width": 192
+        },
+        {
+          "offset": 0,
+          "width": 192
+        }
+      ]
+    },
+    {
+      "width": 480,
+      "overflow": 0,
+      "count": 7,
+      "maxError": 0,
+      "loop": false,
+      "returnError": 0,
+      "timeline": {
+        "finalStroke": "none",
+        "closingBorder": "0px",
+        "previousLineEnd": null,
+        "mobileEnd": "rgba(0, 0, 0, 0)"
+      },
+      "art": [
+        {
+          "offset": 0,
+          "width": 192
+        },
+        {
+          "offset": 0,
+          "width": 192
+        },
+        {
+          "offset": 0,
+          "width": 192
+        }
+      ]
+    },
+    {
+      "width": 481,
+      "overflow": 0,
+      "count": 7,
+      "maxError": 0,
+      "loop": false,
+      "returnError": 0,
+      "timeline": {
+        "finalStroke": "none",
+        "closingBorder": "0px",
+        "previousLineEnd": null,
+        "mobileEnd": "rgba(0, 0, 0, 0)"
+      },
+      "art": [
+        {
+          "offset": 267.25,
+          "width": 125.75
+        },
+        {
+          "offset": 267.25,
+          "width": 125.75
+        },
+        {
+          "offset": 267.25,
+          "width": 125.75
+        }
+      ]
+    },
+    {
+      "width": 900,
+      "overflow": 0,
+      "count": 7,
+      "maxError": 0,
+      "loop": false,
+      "returnError": 0,
+      "timeline": {
+        "finalStroke": "none",
+        "closingBorder": "0px",
+        "previousLineEnd": null,
+        "mobileEnd": "rgba(0, 0, 0, 0)"
+      },
+      "art": [
+        {
+          "offset": 495.046875,
+          "width": 232.953125
+        },
+        {
+          "offset": 495.046875,
+          "width": 232.953125
+        },
+        {
+          "offset": 495.046875,
+          "width": 232.953125
+        }
+      ]
+    },
+    {
+      "width": 901,
+      "overflow": 0,
+      "count": 7,
+      "maxError": 0,
+      "loop": true,
+      "returnError": 0,
+      "timeline": {
+        "finalStroke": "none",
+        "closingBorder": "0px",
+        "previousLineEnd": null,
+        "mobileEnd": "rgba(0, 0, 0, 0)"
+      },
+      "art": [
+        {
+          "offset": 495.046875,
+          "width": 232.953125
+        },
+        {
+          "offset": 495.046875,
+          "width": 232.953125
+        },
+        {
+          "offset": 495.046875,
+          "width": 232.953125
+        }
+      ]
+    },
+    {
+      "width": 1023,
+      "overflow": 0,
+      "count": 7,
+      "maxError": 0,
+      "loop": true,
+      "returnError": 0,
+      "timeline": {
+        "finalStroke": "none",
+        "closingBorder": "0px",
+        "previousLineEnd": null,
+        "mobileEnd": "rgba(0, 0, 0, 0)"
+      },
+      "art": [
+        {
+          "offset": 495.046875,
+          "width": 232.953125
+        },
+        {
+          "offset": 495.046875,
+          "width": 232.953125
+        },
+        {
+          "offset": 495.046875,
+          "width": 232.953125
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "overflow": 0,
+      "count": 7,
+      "maxError": 0,
+      "loop": true,
+      "returnError": 0,
+      "timeline": {
+        "finalStroke": "none",
+        "closingBorder": "0px",
+        "previousLineEnd": 4.000499999999988,
+        "mobileEnd": "rgb(25, 29, 36)"
+      },
+      "art": [
+        {
+          "offset": 495.046875,
+          "width": 232.953125
+        },
+        {
+          "offset": 495.046875,
+          "width": 232.953125
+        },
+        {
+          "offset": 495.046875,
+          "width": 232.953125
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "overflow": 0,
+      "count": 7,
+      "maxError": 0,
+      "loop": true,
+      "returnError": 0.015625,
+      "timeline": {
+        "finalStroke": "none",
+        "closingBorder": "0px",
+        "previousLineEnd": 3.9998749999999745,
+        "mobileEnd": "rgb(25, 29, 36)"
+      },
+      "art": [
+        {
+          "offset": 518,
+          "width": 192
+        },
+        {
+          "offset": 518,
+          "width": 192
+        },
+        {
+          "offset": 518,
+          "width": 192
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "overflow": 0,
+      "count": 7,
+      "maxError": 0,
+      "loop": true,
+      "returnError": 0.015625,
+      "timeline": {
+        "finalStroke": "none",
+        "closingBorder": "0px",
+        "previousLineEnd": 3.9998749999999745,
+        "mobileEnd": "rgb(25, 29, 36)"
+      },
+      "art": [
+        {
+          "offset": 518,
+          "width": 192
+        },
+        {
+          "offset": 518,
+          "width": 192
+        },
+        {
+          "offset": 518,
+          "width": 192
+        }
+      ]
+    },
+    {
+      "width": 2560,
+      "overflow": 0,
+      "count": 7,
+      "maxError": 0,
+      "loop": true,
+      "returnError": 0.015625,
+      "timeline": {
+        "finalStroke": "none",
+        "closingBorder": "0px",
+        "previousLineEnd": 3.9998749999999745,
+        "mobileEnd": "rgb(25, 29, 36)"
+      },
+      "art": [
+        {
+          "offset": 518,
+          "width": 192
+        },
+        {
+          "offset": 518,
+          "width": 192
+        },
+        {
+          "offset": 518,
+          "width": 192
+        }
+      ]
+    },
+    {
+      "width": 3440,
+      "overflow": 0,
+      "count": 7,
+      "maxError": 0,
+      "loop": true,
+      "returnError": 0.015625,
+      "timeline": {
+        "finalStroke": "none",
+        "closingBorder": "0px",
+        "previousLineEnd": 3.9998749999999745,
+        "mobileEnd": "rgb(25, 29, 36)"
+      },
+      "art": [
+        {
+          "offset": 518,
+          "width": 192
+        },
+        {
+          "offset": 518,
+          "width": 192
+        },
+        {
+          "offset": 518,
+          "width": 192
+        }
+      ]
+    }
+  ],
+  "video": [
+    {
+      "width": 375,
+      "height": 812,
+      "activation": "pointer",
+      "requestsBefore": 0,
+      "otherExternalHosts": [
+        "static.cloudflareinsights.com"
+      ],
+      "requestsAfter": 36,
+      "activatedURL": "https://www.youtube.com/embed/Qt2BdoXe4QI?autoplay=1",
+      "stableSize": [
+        327,
+        183.9375
+      ],
+      "videoTimeAdvanced": true,
+      "media": {
+        "time": 1.124849,
+        "paused": false,
+        "state": 4
+      },
+      "playerMessage": ""
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "activation": "keyboard",
+      "requestsBefore": 0,
+      "otherExternalHosts": [
+        "static.cloudflareinsights.com"
+      ],
+      "requestsAfter": 32,
+      "activatedURL": "https://www.youtube.com/embed/Qt2BdoXe4QI?autoplay=1",
+      "stableSize": [
+        750,
+        421.875
+      ],
+      "videoTimeAdvanced": true,
+      "media": {
+        "time": 0.333934,
+        "paused": false,
+        "state": 4
+      },
+      "playerMessage": ""
+    }
+  ],
+  "pdf": {
+    "path": "reports/2026-11/common-devops-november-2026-current.pdf",
+    "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/common-devops-november-2026-current.pdf",
+    "bytes": 2913213,
+    "sha256": "74e8374184535bbcd1953d232eed01202a3945a11769b53281eb9e756a825433",
+    "pages": 4,
+    "links": 16,
+    "completeModelRecords": 5,
+    "bookmark_count": 14,
+    "repaired_labels": [
+      "A fake security update ran on nearly 3,000 servers",
+      "Fake update for OPSSHIELD\u2019s cPGuard exposed server credentials"
+    ]
+  },
+  "category_colors": [
+    "rgb(132, 53, 44)",
+    "rgb(38, 91, 85)",
+    "rgb(37, 78, 177)"
+  ],
+  "final_sources": [
+    2,
+    2,
+    2
+  ]
+}
