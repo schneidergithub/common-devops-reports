@@ -441,26 +441,30 @@ def render_issue(data, output_path=None):
         variant, nodes, edges = workflow_parts(item)
         labels = {node["id"]: node["label"] for node in nodes}
         branch_labels = {edge["to"]: edge.get("label", "") for edge in edges if edge["from"] == "decision"}
+        forward_labels = {(edge["from"], edge["to"]): edge["label"] for edge in edges if edge.get("label")}
         rendered = []
         for index, node in enumerate(nodes):
             branch = f'<span class="workflow-branch-label">{esc(branch_labels[node["id"]])}</span>' if node["id"] in branch_labels else ""
             description = f'<span class="workflow-description">{rich(node["description"])}</span>' if node.get("description") else ""
             branching = '<svg class="workflow-branch-arrows" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true"><path d="M500 2 V16 H250 V40 M500 16 H750 V40"/><path d="M244 34 L250 42 L256 34 M744 34 L750 42 L756 34"/></svg>' if variant == "decision" and node["id"] == "decision" else ""
-            connector = '<span class="workflow-connector" aria-hidden="true"></span>' if variant != "decision" and index < len(nodes) - 1 else ""
-            rendered.append(f'<li class="workflow-node" data-step="{esc(node["id"])}">{branch}<strong>{esc(node["label"])}</strong>{description}{branching}{connector}</li>')
-        # Ordered steps already convey the forward sequence. The visible return
-        # sentence names the feedback edge. Keep labels that neither conveys.
-        spoken_edges = edges
-        if variant != "decision":
-            spoken_edges = [edge for edge in edges if edge.get("label")
-                            and (variant != "feedback" or edge["from"] != nodes[-1]["id"])]
-        relationships = []
-        for edge in spoken_edges:
-            label = f' ({edge["label"]})' if edge.get("label") else ""
-            relationships.append(f'<li>{esc(labels[edge["from"]])} → {esc(labels[edge["to"]])}{esc(label)}.</li>')
+            connector = ""
+            relationship = ""
+            if variant != "decision" and index + 1 < len(nodes):
+                connector = '<span class="workflow-connector" aria-hidden="true"></span>'
+                label = forward_labels.get((node["id"], nodes[index + 1]["id"]))
+                if variant == "feedback" and label:
+                    relationship = f'<span class="workflow-edge-label sr-only">{esc(label)}</span>'
+            rendered.append(f'<li class="workflow-node" data-step="{esc(node["id"])}">{branch}<strong>{esc(node["label"])}</strong>{description}{relationship}{branching}{connector}</li>')
         relationship_list = ""
-        if relationships:
-            relationship_list = f'<ul class="workflow-relationships sr-only" id="{esc(scope)}-workflow-relationships">{"".join(relationships)}</ul>'
+        if variant != "feedback":
+            relationships = []
+            for edge in edges:
+                if variant == "sequence" and not edge.get("label"):
+                    continue
+                label = f' ({edge["label"]})' if edge.get("label") else ""
+                relationships.append(f'<li>{esc(labels[edge["from"]])} → {esc(labels[edge["to"]])}{esc(label)}.</li>')
+            if relationships:
+                relationship_list = f'<ul class="workflow-relationships sr-only" id="{esc(scope)}-workflow-relationships">{"".join(relationships)}</ul>'
         return_path, return_label, screen_loop = "", "", ""
         if variant == "feedback":
             edge = next(edge for edge in edges if edge["from"] == nodes[-1]["id"])
@@ -483,7 +487,7 @@ def render_issue(data, output_path=None):
         if show_sources and item.get("source_url"):
             caption += f' <a href="{esc(rebase(item["source_url"]))}">{esc(item.get("source_label", "Source"))}</a>'
         caption = f'<figcaption>{caption}</figcaption>' if caption else ""
-        return f'<figure class="process-figure workflow workflow--{variant}" id="{esc(scope)}-workflow" aria-labelledby="{esc(scope)}-workflow-title"><h3 class="figure-title" id="{esc(scope)}-workflow-title">{esc(item["title"])}</h3><div class="workflow-canvas" style="--workflow-count: {len(nodes)}"><ol class="process-steps workflow-steps">{"".join(rendered)}</ol>{return_path}{screen_loop}</div>{return_label}{legacy_feedback}{caption}{relationship_list}</figure>'
+        return f'<figure class="process-figure workflow workflow--{variant}" id="{esc(scope)}-workflow" aria-labelledby="{esc(scope)}-workflow-title"><h3 class="figure-title" id="{esc(scope)}-workflow-title">{esc(item["title"])}</h3><div class="workflow-canvas" style="--workflow-count: {len(nodes)}"><ol class="process-steps workflow-steps">{"".join(rendered)}</ol>{return_path}{screen_loop}</div>{return_label}{legacy_feedback}{relationship_list}{caption}</figure>'
 
     def timeline(item, scope, show_sources=True, show_title=True, extra_class=""):
         if not item:

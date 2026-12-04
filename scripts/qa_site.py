@@ -107,24 +107,39 @@ VISUAL_CONTRACT = r"""({data, media}) => {
     const connectors = [...document.querySelectorAll('.workflow-connector')];
     check(connectors.length === 7, 'November workflows must retain all seven forward connections');
     for (const connector of connectors) {
+      if (!wide) {
+        check(!visible(connector), 'Stacked steps must use numbers alone');
+        continue;
+      }
       const rail = connector.getBoundingClientRect();
       const target = connector.parentElement.nextElementSibling;
       const stop = target.getBoundingClientRect();
-      const radius = parseFloat(getComputedStyle(target, '::before').width) / 2;
-      const gap = wide ? stop.left - rail.right : stop.top - rail.bottom;
-      const offset = wide ? stop.top + radius - rail.top - rail.height/2
-                          : stop.left + radius - rail.left - rail.width/2;
-      check(visible(connector) && gap >= 2 && gap <= 6 && Math.abs(offset) < 1,
-            'Workflow connector must point at the next numbered stop');
+      const badge = getComputedStyle(target, '::before');
+      const radius = parseFloat(badge.width) / 2;
+      const gap = stop.left - rail.right;
+      const offset = stop.top + parseFloat(badge.top) + radius - rail.top - rail.height/2;
+      check(visible(connector) && Math.abs(rail.width - 24) < 1 && gap >= 2 && gap <= 6 && Math.abs(offset) < 1,
+            'Workflow arrow must align with the next step');
+    }
+    if (!wide) {
+      for (const node of document.querySelectorAll('.workflow-node')) {
+        const number = getComputedStyle(node, '::before');
+        check(number.content.includes('counter(step)') && number.display !== 'none' &&
+              getComputedStyle(node).backgroundColor !== 'rgba(0, 0, 0, 0)',
+              'Stacked workflow needs a numbered panel for every step');
+      }
     }
     const loop = document.querySelector('.workflow-loop');
     check(visible(loop) === wide, 'Feedback loop must follow the horizontal layout');
     if (wide && loop) {
       const stops = loop.parentElement.querySelectorAll('.workflow-node');
-      const center = stop => stop.getBoundingClientRect().left + parseFloat(getComputedStyle(stop, '::before').width)/2;
+      const center = stop => {
+        const badge = getComputedStyle(stop, '::before');
+        return stop.getBoundingClientRect().left + parseFloat(badge.left) + parseFloat(badge.width)/2;
+      };
       const route = loop.getBoundingClientRect();
-      check(Math.abs(route.left - center(stops[0])) < 1 &&
-            Math.abs(route.right - center(stops[stops.length - 1])) < 1,
+      check(Math.abs(route.left + 1 - center(stops[0])) < 1 &&
+            Math.abs(route.right - 1 - center(stops[stops.length - 1])) < 1,
             'November feedback path must return from step three to step one');
     }
     check(visible(document.querySelector('.workflow-return-summary')), 'Missing feedback explanation');
