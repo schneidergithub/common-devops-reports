@@ -1,0 +1,421 @@
+{
+  "baseline": "21891ef",
+  "chrome": "158.0.8127.108",
+  "measurements": [
+    {
+      "window": 375,
+      "zoom": 1,
+      "viewport": 375,
+      "documentWidth": 375,
+      "timeline": 541,
+      "digest": 1690,
+      "leadTop": 1011,
+      "intro": "none",
+      "headingNames": [
+        "How the update channel exposed server credentials",
+        "Incident timeline",
+        "How rerouting amplified the outage",
+        "Reconstructing the published finding"
+      ],
+      "statuses": [
+        [
+          "Limited release",
+          "rgb(135, 74, 11)"
+        ],
+        [
+          "Available",
+          "rgb(33, 99, 63)"
+        ],
+        [
+          "Verification required",
+          "rgb(135, 74, 11)"
+        ],
+        [
+          "API available; app preview",
+          "rgb(71, 85, 105)"
+        ],
+        [
+          "API available; app preview",
+          "rgb(71, 85, 105)"
+        ]
+      ],
+      "rowY": [
+        3877,
+        3968,
+        4109
+      ],
+      "sources": [
+        [
+          "OpenAI announcement for GPT-6 Cyber",
+          44
+        ],
+        [
+          "Anthropic announcement for Claude Fable 5.2",
+          44
+        ],
+        [
+          "Anthropic announcement for Claude Mythos 5.2",
+          44
+        ],
+        [
+          "OpenAI announcement for GPT-6.2 Astra",
+          44
+        ],
+        [
+          "OpenAI announcement for GPT-6.2 Sol",
+          44
+        ]
+      ],
+      "storyLinks": [
+        2,
+        2,
+        2
+      ],
+      "publication": "Post-incident report published · Nov 20, 2026",
+      "interval": "23 hr 50 min\nActive customer disruption",
+      "art": 192
+    },
+    {
+      "window": 1024,
+      "zoom": 1,
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "timeline": 318,
+      "digest": 807,
+      "leadTop": 683,
+      "intro": "none",
+      "headingNames": [
+        "How the update channel exposed server credentials",
+        "Incident timeline",
+        "How rerouting amplified the outage",
+        "Reconstructing the published finding"
+      ],
+      "statuses": [
+        [
+          "Limited release",
+          "rgb(135, 74, 11)"
+        ],
+        [
+          "Available",
+          "rgb(33, 99, 63)"
+        ],
+        [
+          "Verification required",
+          "rgb(135, 74, 11)"
+        ],
+        [
+          "API available; app preview",
+          "rgb(71, 85, 105)"
+        ],
+        [
+          "API available; app preview",
+          "rgb(71, 85, 105)"
+        ]
+      ],
+      "rowY": [
+        2722,
+        2722,
+        2722
+      ],
+      "sources": [
+        [
+          "OpenAI announcement for GPT-6 Cyber",
+          44
+        ],
+        [
+          "Anthropic announcement for Claude Fable 5.2",
+          44
+        ],
+        [
+          "Anthropic announcement for Claude Mythos 5.2",
+          44
+        ],
+        [
+          "OpenAI announcement for GPT-6.2 Astra",
+          44
+        ],
+        [
+          "OpenAI announcement for GPT-6.2 Sol",
+          44
+        ]
+      ],
+      "storyLinks": [
+        2,
+        2,
+        2
+      ],
+      "publication": "Post-incident report published · Nov 20, 2026",
+      "interval": "23 hr 50 min\nActive customer disruption",
+      "art": 233
+    },
+    {
+      "window": 1920,
+      "zoom": 1,
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "timeline": 318,
+      "digest": 786,
+      "leadTop": 742,
+      "intro": "none",
+      "headingNames": [
+        "How the update channel exposed server credentials",
+        "Incident timeline",
+        "How rerouting amplified the outage",
+        "Reconstructing the published finding"
+      ],
+      "statuses": [
+        [
+          "Limited release",
+          "rgb(135, 74, 11)"
+        ],
+        [
+          "Available",
+          "rgb(33, 99, 63)"
+        ],
+        [
+          "Verification required",
+          "rgb(135, 74, 11)"
+        ],
+        [
+          "API available; app preview",
+          "rgb(71, 85, 105)"
+        ],
+        [
+          "API available; app preview",
+          "rgb(71, 85, 105)"
+        ]
+      ],
+      "rowY": [
+        2534,
+        2534,
+        2534
+      ],
+      "sources": [
+        [
+          "OpenAI announcement for GPT-6 Cyber",
+          44
+        ],
+        [
+          "Anthropic announcement for Claude Fable 5.2",
+          44
+        ],
+        [
+          "Anthropic announcement for Claude Mythos 5.2",
+          44
+        ],
+        [
+          "OpenAI announcement for GPT-6.2 Astra",
+          44
+        ],
+        [
+          "OpenAI announcement for GPT-6.2 Sol",
+          44
+        ]
+      ],
+      "storyLinks": [
+        2,
+        2,
+        2
+      ],
+      "publication": "Post-incident report published · Nov 20, 2026",
+      "interval": "23 hr 50 min\nActive customer disruption",
+      "art": 233
+    },
+    {
+      "window": 2560,
+      "zoom": 1,
+      "viewport": 2560,
+      "documentWidth": 2560,
+      "timeline": 318,
+      "digest": 786,
+      "leadTop": 742,
+      "intro": "none",
+      "headingNames": [
+        "How the update channel exposed server credentials",
+        "Incident timeline",
+        "How rerouting amplified the outage",
+        "Reconstructing the published finding"
+      ],
+      "statuses": [
+        [
+          "Limited release",
+          "rgb(135, 74, 11)"
+        ],
+        [
+          "Available",
+          "rgb(33, 99, 63)"
+        ],
+        [
+          "Verification required",
+          "rgb(135, 74, 11)"
+        ],
+        [
+          "API available; app preview",
+          "rgb(71, 85, 105)"
+        ],
+        [
+          "API available; app preview",
+          "rgb(71, 85, 105)"
+        ]
+      ],
+      "rowY": [
+        2534,
+        2534,
+        2534
+      ],
+      "sources": [
+        [
+          "OpenAI announcement for GPT-6 Cyber",
+          44
+        ],
+        [
+          "Anthropic announcement for Claude Fable 5.2",
+          44
+        ],
+        [
+          "Anthropic announcement for Claude Mythos 5.2",
+          44
+        ],
+        [
+          "OpenAI announcement for GPT-6.2 Astra",
+          44
+        ],
+        [
+          "OpenAI announcement for GPT-6.2 Sol",
+          44
+        ]
+      ],
+      "storyLinks": [
+        2,
+        2,
+        2
+      ],
+      "publication": "Post-incident report published · Nov 20, 2026",
+      "interval": "23 hr 50 min\nActive customer disruption",
+      "art": 233
+    },
+    {
+      "window": 1280,
+      "zoom": 2,
+      "viewport": 640,
+      "documentWidth": 640,
+      "timeline": 387,
+      "digest": 1314,
+      "leadTop": 1026,
+      "intro": "none",
+      "headingNames": [
+        "How the update channel exposed server credentials",
+        "Incident timeline",
+        "How rerouting amplified the outage",
+        "Reconstructing the published finding"
+      ],
+      "statuses": [
+        [
+          "Limited release",
+          "rgb(135, 74, 11)"
+        ],
+        [
+          "Available",
+          "rgb(33, 99, 63)"
+        ],
+        [
+          "Verification required",
+          "rgb(135, 74, 11)"
+        ],
+        [
+          "API available; app preview",
+          "rgb(71, 85, 105)"
+        ],
+        [
+          "API available; app preview",
+          "rgb(71, 85, 105)"
+        ]
+      ],
+      "rowY": [
+        3287,
+        3354,
+        3446
+      ],
+      "sources": [
+        [
+          "OpenAI announcement for GPT-6 Cyber",
+          44
+        ],
+        [
+          "Anthropic announcement for Claude Fable 5.2",
+          44
+        ],
+        [
+          "Anthropic announcement for Claude Mythos 5.2",
+          44
+        ],
+        [
+          "OpenAI announcement for GPT-6.2 Astra",
+          44
+        ],
+        [
+          "OpenAI announcement for GPT-6.2 Sol",
+          44
+        ]
+      ],
+      "storyLinks": [
+        2,
+        2,
+        2
+      ],
+      "publication": "Post-incident report published · Nov 20, 2026",
+      "interval": "23 hr 50 min\nActive customer disruption",
+      "art": 169
+    }
+  ],
+  "pdf": {
+    "pages": 4,
+    "bookmarks": 14,
+    "previous_bookmarks_preserved": 10,
+    "links_by_page": [
+      3,
+      2,
+      8,
+      5
+    ]
+  },
+  "unchanged_assets": {
+    "reports/2026-11/assets/november-share-models-thumbnail.png": "d4619d09660cdb7bdcebcc731a83ff688bbc91d9a4d47b07873bfa210943ef72",
+    "reports/2026-11/assets/november-share-models.png": "9b1b3b421833a95b9693afc5a18ef85d171cfbfd6ffefba3cec1deeffb79b10c",
+    "reports/2026-11/assets/november-share-outage-thumbnail.png": "83d19aab5ef50bdabcb885f396e7107d938e0dcca1473df97769279b0c73f5fd",
+    "reports/2026-11/assets/november-share-outage.png": "f85f9c4c4c2fc3e1a2db57fe42ad1d15ad6081b0a220acb2ea9225a50fc15092",
+    "reports/2026-11/assets/november-share-research-thumbnail.png": "cdca7806123f91306599437d2eaa39a5bad6a88d6d4d9491a6a8b332a99eba7a",
+    "reports/2026-11/assets/november-share-research.png": "dd6d8cd3219d21b41054a5292148e27f9573737b2aab356fc604c9657b344894",
+    "reports/2026-11/assets/november-share-thumbnail.png": "d3e0bc470012864d6fa5d72d68a1aa88c0233ec786a2c1d98683f85e41cc95c9",
+    "reports/2026-11/assets/november-share-v3.png": "0f1bacf322b17d2bd26b33b738dc71a4da5b770cc5e51122f7efa0ec7bfb9acd",
+    "reports/2026-11/assets/terminal-bench-discussion-poster.jpg": "97bc9974c8ccf16e8ee5cfbaa0c69959f79a5a0bf65cdfcd283f91527e101142",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-1536.webp": "d6480f6f3cb62d96dd7587c51b94e297877d04091a03f580e70de03c7c0e3f62",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp": "a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp": "75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0"
+  },
+  "closing_art": {
+    "changed_pixel_bounds": [
+      219,
+      47,
+      691,
+      186
+    ],
+    "outside_five_antialiased_masks": "identical in lossless master",
+    "web_bytes": 96202,
+    "prior_web_bytes": 99734
+  },
+  "text_contrast": {
+    "faf8f5": {
+      "21633f": 6.78,
+      "874a0b": 6.57,
+      "475569": 7.15
+    },
+    "ffffff": {
+      "21633f": 7.19,
+      "874a0b": 6.97,
+      "475569": 7.58
+    }
+  },
+  "limitations": "Emulated phone, native Chrome desktop zoom, generated PDF and automated speech. No audience or physical-device study."
+}

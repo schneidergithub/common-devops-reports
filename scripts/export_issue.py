@@ -115,7 +115,7 @@ def source_files(source, page, data):
                                    for key in ("figure", "illustrated_ending")]
     for image in images:
         if image:
-            for key in ("src", "mobile_src"):
+            for key in ("src", "mobile_src", "screen_src"):
                 if image.get(key):
                     files.add(local_asset(data["issue"], image[key]))
             for variant in image.get("web_sources", []):

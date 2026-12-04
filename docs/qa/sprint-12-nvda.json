@@ -1,0 +1,146 @@
+{
+  "run": "https://github.com/schneidergithub/common-devops-reports/actions/runs/47257344125",
+  "method": "Guidepup next-item navigation using NVDA and Chrome on Windows. All four November figures and a draft decision figure were traversed.",
+  "transcripts": [
+    {
+      "id": "story-5-workflow",
+      "title": "How the update channel exposed server credentials",
+      "nodes": [
+        "Billing server compromised",
+        "Update key stolen",
+        "Malicious update published",
+        "Servers ran the update as root"
+      ],
+      "labels": [],
+      "phrases": [
+        "figure, heading, level 3, How the update channel exposed server credentials",
+        "list, with 4 items, 1",
+        "Billing server compromised",
+        "The attacker gained access to the licensing infrastructure.",
+        "2",
+        "Update key stolen",
+        "The key granted access to update storage.",
+        "3",
+        "Malicious update published",
+        "Customer servers received the attacker’s package.",
+        "4",
+        "Servers ran the update as root",
+        "The script collected server credentials.",
+        "out of list, caption, The stolen key turned a trusted update channel into the route to customer servers.",
+        "out of caption, out of figure, button, End workflow reading"
+      ]
+    },
+    {
+      "id": "story-2-timeline-title",
+      "title": "Incident timeline",
+      "nodes": [],
+      "labels": [],
+      "phrases": [
+        "figure, heading, level 3, Incident timeline",
+        "Times in UTC",
+        "23 hr 50 min",
+        "Active customer disruption",
+        "list, with 3 items, Nov 12, 202616:20, Impact",
+        "Customer disruption begins",
+        "Nov 13, 202616:10, Recovery",
+        "Active customer impact ends",
+        "Monitoring and mail-backlog recovery continued.",
+        "Nov 14, 202604:15, Closure",
+        "Incident declared resolved",
+        "Extended monitoring confirmed service stability.",
+        "out of list, Post-incident report published, Nov 20, 2026",
+        "out of figure, button, End workflow reading"
+      ]
+    },
+    {
+      "id": "story-2-workflow",
+      "title": "How rerouting amplified the outage",
+      "nodes": [
+        "Less capacity, more traffic",
+        "Gateway failures",
+        "Traffic reroutes"
+      ],
+      "labels": [],
+      "phrases": [
+        "figure, heading, level 3, How rerouting amplified the outage",
+        "list, with 3 items, 1",
+        "Less capacity, more traffic",
+        "Routine updates removed nearly 14 percent of gateway capacity. Redirected Teams traffic and peak demand",
+        "added load.",
+        "2",
+        "Gateway failures",
+        "The extra load triggered a Windows defect on newer gateway hardware.",
+        "3",
+        "Traffic reroutes",
+        "Requests moved to the remaining gateways.",
+        "out of list, Adds load, : Traffic reroutes right arrow Less capacity, more traffic.",
+        "caption, Microsoft’s load tests used older machines with fewer cores and different traffic conditions.",
+        "out of caption, list, with 2 items, bullet Less capacity, more traffic right arrow Gateway failures (Exposes the defect).",
+        "bullet Gateway failures right arrow Traffic reroutes (Moves requests).",
+        "out of list, out of figure, button, End workflow reading"
+      ]
+    },
+    {
+      "id": "terminal-bench-science-workflow",
+      "title": "Reconstructing the published finding",
+      "nodes": [
+        "Find the original studies",
+        "Apply the inclusion rules",
+        "Calculate the group differences"
+      ],
+      "labels": [],
+      "phrases": [
+        "figure, heading, level 3, Reconstructing the published finding",
+        "list, with 3 items, 1",
+        "Find the original studies",
+        "Retrieve the relevant papers.",
+        "2",
+        "Apply the inclusion rules",
+        "Select the eligible comparisons.",
+        "3",
+        "Calculate the group differences",
+        "Reconstruct the effect sizes.",
+        "out of list, caption, The workflow connects original research papers to a reproducible calculation.",
+        "out of caption, out of figure, button, End workflow reading"
+      ]
+    },
+    {
+      "id": "sample-lab-workflow",
+      "title": "Sample release-evidence validation",
+      "nodes": [
+        "Read the record",
+        "Both fields present?",
+        "Accept the evidence",
+        "Correct the record",
+        "Add to the approved set"
+      ],
+      "labels": [
+        "Yes",
+        "No"
+      ],
+      "phrases": [
+        "figure, heading, level 3, Sample release-evidence validation",
+        "list, with 5 items, Read the record",
+        "Inspect its release evidence.",
+        "Both fields present?",
+        "Configuration identity and completed recovery check.",
+        "YES",
+        "Accept the evidence",
+        "Record the validation result.",
+        "NO",
+        "Correct the record",
+        "Supply the missing evidence.",
+        "Add to the approved set",
+        "Retain the record and its review history.",
+        "out of list, Correct and recheck, : Correct the record right arrow Both fields present .",
+        "caption, same page, link, Sample-content method",
+        "out of caption, list, with 5 items, bullet Read the record right arrow Both fields present .",
+        "bullet Both fields present? right arrow Accept the evidence (Yes).",
+        "bullet Both fields present? right arrow Correct the record (No).",
+        "bullet Accept the evidence right arrow Add to the approved set.",
+        "bullet Correct the record right arrow Both fields present? (Correct and recheck).",
+        "out of list, out of figure, button, End workflow reading"
+      ]
+    }
+  ]
+}

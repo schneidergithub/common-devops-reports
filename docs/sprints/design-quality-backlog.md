@@ -1,8 +1,8 @@
 # Newsletter design quality backlog
 
-Approved December 3, 2026. This continues the completed four-sprint roadmap with seven AI-assisted delivery increments. The stakeholder authorized implementation, review and publication through Sprint 11.
+Approved December 3, 2026. This continues the completed four-sprint roadmap with eight AI-assisted delivery increments. The stakeholder authorized implementation, review and publication through Sprint 12.
 
-The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b3367) contains the original review, detailed acceptance criteria, and planning estimates. This repository record maps delivery to source and release evidence. All 31 items are delivered. [Sprint 11](sprint-11.md) records NQ28–NQ31. PRs #26–30 cover NQ01–NQ22. [Sprint 10](sprint-10.md) records the release and live verification of NQ23–NQ27.
+The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b3367) contains the original review, detailed acceptance criteria, and planning estimates. This repository record maps delivery to source and release evidence. Sprints 5–11 delivered 31 items. [Sprint 12](sprint-12.md) covers NQ32–NQ37. [Sprint 11](sprint-11.md) records NQ28–NQ31. PRs #26–30 cover NQ01–NQ22. [Sprint 10](sprint-10.md) records the release and live verification of NQ23–NQ27.
 
 ## Delivery board
 
@@ -40,6 +40,12 @@ The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b33
 | NQ29 | Position shared digest links on tall screens | 11 | Interaction and UI | Done · [PR #35](https://github.com/schneidergithub/common-devops-reports/pull/35) · live verified |
 | NQ30 | Restore word spacing in two PDF bookmarks | 11 | Presentation and design engineering | Done · [PR #35](https://github.com/schneidergithub/common-devops-reports/pull/35) · live verified |
 | NQ31 | Check spoken workflow relationships | 11 | UX research and accessibility | Done · [PR #35](https://github.com/schneidergithub/common-devops-reports/pull/35) · live verified |
+| NQ32 | Group incident milestones and separate publication | 12 | Information design | Candidate verified |
+| NQ33 | Expose four evidence headings | 12 | Accessibility | Candidate verified |
+| NQ34 | Attribute each model provider once | 12 | Editorial and frontend | Candidate verified |
+| NQ35 | Silence decorative arrows and preserve relationship speech | 12 | Interaction design and accessibility | Candidate verified |
+| NQ36 | Lead from web contents directly into the stories | 12 | Publication design | Candidate verified |
+| NQ37 | Use meaningful colors for checks, incident phases and access | 12 | Illustration and design systems | Candidate verified |
 
 ## Sprint goals and planning estimates
 
