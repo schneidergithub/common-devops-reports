@@ -265,7 +265,7 @@ def validate(data):
         raise ValueError("issue must be YYYY-MM")
     if data.get("status", "draft") not in {"draft", "published"}:
         raise ValueError("status must be draft or published")
-    for key in ("show_takeaways", "show_reporting_notes", "show_footer"):
+    for key in ("show_takeaways", "show_reporting_notes", "show_footer", "show_intro_on_web"):
         if key in data and not isinstance(data[key], bool):
             raise ValueError(f"{key} must be a boolean")
     if not data["canonical"].startswith("https://"):
@@ -475,7 +475,7 @@ def render_issue(data, output_path=None):
         if show_sources and item.get("source_url"):
             caption += f' <a href="{esc(rebase(item["source_url"]))}">{esc(item.get("source_label", "Source"))}</a>'
         caption = f'<figcaption>{caption}</figcaption>' if caption else ""
-        return f'<figure class="process-figure workflow workflow--{variant}" id="{esc(scope)}-workflow" aria-labelledby="{esc(scope)}-workflow-title"><div class="figure-title" id="{esc(scope)}-workflow-title">{esc(item["title"])}</div><div class="workflow-canvas"><ol class="process-steps workflow-steps" style="--workflow-count: {len(nodes)}">{"".join(rendered)}</ol>{return_path}</div>{return_label}{legacy_feedback}{caption}{relationship_list}</figure>'
+        return f'<figure class="process-figure workflow workflow--{variant}" id="{esc(scope)}-workflow" aria-labelledby="{esc(scope)}-workflow-title"><h3 class="figure-title" id="{esc(scope)}-workflow-title">{esc(item["title"])}</h3><div class="workflow-canvas"><ol class="process-steps workflow-steps" style="--workflow-count: {len(nodes)}">{"".join(rendered)}</ol>{return_path}</div>{return_label}{legacy_feedback}{caption}{relationship_list}</figure>'
 
     def timeline(item, scope, show_sources=True, show_title=True, extra_class=""):
         if not item:
@@ -483,7 +483,7 @@ def render_issue(data, output_path=None):
         events = item["events"]
         display_zone = ZoneInfo(item["timezone"]) if item.get("timezone") else None
         heading_id = f"{scope}-timeline-title" if show_title else "model-releases-title"
-        heading = f'<div class="figure-title" id="{esc(heading_id)}">{esc(item["title"])}</div>' if show_title else ""
+        heading = f'<h3 class="figure-title" id="{esc(heading_id)}">{esc(item["title"])}</h3>' if show_title else ""
         zone = f'<p class="timeline-zone">Times in {esc(item["timezone"])}</p>' if any(isinstance(event_time(event["at"]), datetime) for event in events) else ""
         interval = ""
         if item.get("interval"):
@@ -496,6 +496,10 @@ def render_issue(data, output_path=None):
             interval = f'<p class="timeline-interval"><strong>{duration}</strong><span>{esc(span["label"])}</span></p>'
         common_source = events[0]["source_url"] if len({event["source_url"] for event in events}) == 1 else None
         rendered = []
+        incident = item.get("presentation") == "incident"
+        publication = ""
+        if incident:
+            extra_class += " timeline-figure--incident"
         for event in events:
             when = event_time(event["at"])
             if isinstance(when, datetime):
@@ -505,12 +509,15 @@ def render_issue(data, output_path=None):
             kind = event.get("event_type", "milestone")
             detail = f'<p>{esc(event["detail"])}</p>' if event.get("detail") else ""
             source = f'<a class="timeline-source" href="{esc(rebase(event["source_url"]))}">{esc(event.get("source_label", "Source"))}</a>' if show_sources and not common_source else ""
+            if incident and event is events[-1] and kind == "report-publication":
+                publication = f'<div class="timeline-publication" data-event-id="{esc(event["id"])}" data-event-type="{esc(kind)}"><span>{esc(event["label"])} · <time datetime="{esc(event["at"])}">{date_label}{clock}</time></span>{detail}{source}</div>'
+                continue
             rendered.append(f'<li class="timeline-event" data-event-id="{esc(event["id"])}" data-event-type="{esc(kind)}"><time datetime="{esc(event["at"])}">{date_label}{clock}</time><div class="timeline-body"><span class="timeline-event-type">{esc(kind.replace("-", " ").capitalize())}</span><strong>{esc(event["label"])}</strong>{detail}{source}</div></li>')
         caption = esc(item.get("caption", ""))
         if show_sources and common_source:
             caption += f' <a href="{esc(rebase(common_source))}">{esc(events[0].get("source_label", "Source"))}</a>'
         caption = f'<figcaption>{caption}</figcaption>' if caption else ""
-        return f'<figure class="timeline-figure {esc(extra_class)}" aria-labelledby="{esc(heading_id)}">{heading}{zone}{interval}<ol class="timeline-events">{"".join(rendered)}</ol>{caption}</figure>'
+        return f'<figure class="timeline-figure {esc(extra_class)}" aria-labelledby="{esc(heading_id)}">{heading}{zone}{interval}<ol class="timeline-events">{"".join(rendered)}</ol>{publication}{caption}</figure>'
 
     def model_digest(module):
         if not module:
@@ -525,7 +532,11 @@ def render_issue(data, output_path=None):
             rows = []
             for row in records:
                 when = calendar_date(row["event_date"], "event_date")
-                rows.append(f'<li class="release-entry" data-release-id="{esc(row["id"])}"><div class="release-date"><time datetime="{esc(row["event_date"])}">{calendar.month_abbr[when.month]} {when.day}</time><span>{esc(row["event_type"].capitalize())}</span></div><div class="release-identity"><h3>{esc(row["model"])}</h3><p>{esc(row["provider"])}</p><a href="{esc(rebase(row["source_url"]))}" aria-label="{esc(row.get("source_label", "Source"))} for {esc(row["model"])}">{esc(row.get("source_label", "Source"))}</a></div><p class="release-change">{esc(row["change"])}</p><div class="release-access"><strong>{esc(row["status"])}</strong><p>{esc(row["access"])}</p></div></li>')
+                provider = f'<p>{esc(row["provider"])}</p>'
+                if row.get("source_is_provider") is True and row.get("source_label", "").casefold() == f'{row["provider"]} announcement'.casefold():
+                    provider = ""
+                state = {"Available": "available", "Limited release": "restricted", "Verification required": "restricted"}.get(row["status"], "neutral")
+                rows.append(f'<li class="release-entry" data-release-id="{esc(row["id"])}"><div class="release-date"><time datetime="{esc(row["event_date"])}">{calendar.month_abbr[when.month]} {when.day}</time><span>{esc(row["event_type"].capitalize())}</span></div><div class="release-identity"><h3>{esc(row["model"])}</h3>{provider}<a href="{esc(rebase(row["source_url"]))}" aria-label="{esc(row.get("source_label", "Source"))} for {esc(row["model"])}">{esc(row.get("source_label", "Source"))}</a></div><p class="release-change">{esc(row["change"])}</p><div class="release-access" data-access-state="{state}"><strong>{esc(row["status"])}</strong><p>{esc(row["access"])}</p></div></li>')
             content = '<div class="release-headings" aria-hidden="true"><span>Event date</span><span>Model / provider</span><span>Practical change</span><span>Status / access</span></div><ol class="release-list">' + "".join(rows) + '</ol>'
         context = f'<p class="digest-context">{esc(data["month"])} {esc(data["year"])}</p>'
         back = '<a class="back-to-contents" href="#issue-contents">In this issue</a>'
@@ -580,10 +591,13 @@ def render_issue(data, output_path=None):
             note = f'<p class="ending-note">{rich(metric["note"])}</p>' if metric.get("note") else ""
             citation = (f'<a class="metric-source" href="{esc(rebase(metric["source_url"]))}">{esc(metric.get("source_label", "Source"))}</a>'
                         if show_sources and metric.get("source_url") else "")
+            artwork = (f'<img src="{esc(rebase(ending["src"]))}" alt="{esc(ending["alt"])}" '
+                       'width="768" height="512" loading="lazy" decoding="async">')
+            if screen_src := ending.get("screen_src"):
+                artwork = f'<picture><source media="screen" srcset="{esc(rebase(screen_src))}">{artwork}</picture>'
             close = (f'{video}<footer class="story-ending"><div class="ending-panel">'
                      f'<div><p class="ending-sentence">{sentence}</p>{note}{citation}</div>'
-                     f'<img src="{esc(rebase(ending["src"]))}" alt="{esc(ending["alt"])}" '
-                     f'width="768" height="512" loading="lazy" decoding="async"></div>{links}</footer>')
+                     f'{artwork}</div>{links}</footer>')
         return f'''<section class="story category-{category}" id="{esc(story["id"])}" tabindex="-1" aria-labelledby="{esc(story["heading_id"])}">
 <header class="story-heading"><p class="eyebrow">{esc(story["category"])}</p><h2 id="{esc(story["heading_id"])}">{esc(story["title"])}</h2>{date}<a class="back-to-contents" href="#issue-contents">In this issue</a></header>
 <div class="story-layout{media_class}"><div class="story-copy">{prose}</div>{art}</div>
@@ -645,14 +659,14 @@ def render_issue(data, output_path=None):
         "page_title":esc(data["title"] + " | Common DevOps"), "description":esc(data["description"]),
         "canonical":esc(data["canonical"]), "social_metadata":"\n".join(social),
         "robots_metadata":'<meta name="robots" content="noindex, nofollow">' if draft else "",
-        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=10",
-        "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=9",
+        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=11",
+        "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=10",
         "player_script": (f'<script defer src="{esc(rebase("../../assets/newsletter-video.js"))}"></script>'
                           if any(story.get("video") for story in data["stories"]) else ""),
         "draft_banner":'<aside class="draft-banner">Production rehearsal · Sample content · Not a published issue</aside>' if draft else "",
         "archive_url":esc(rebase("../../")), "issue":esc(data["issue"]), "month":esc(data["month"]), "year":esc(data["year"]),
         "title_html":rich(data.get("title_html", esc(data["title"]))), "deck":esc(data["deck"]), "cover":picture(data.get("cover"), cover=True),
-        "navigation":"\n".join(nav), "contents":contents, "intro":paragraphs(data["intro"]), "stories":"\n".join(story_html(s) for s in data["stories"]),
+        "navigation":"\n".join(nav), "contents":contents, "intro_class":"" if data.get("show_intro_on_web", True) else " issue-intro--print-only", "intro":paragraphs(data["intro"]), "stories":"\n".join(story_html(s) for s in data["stories"]),
         "model_releases":model_digest(model_releases), "briefs":briefs, "takeaways":takeaways, "reporting_notes":notes_section,
         "footer":f'<footer class="shell footer"><strong>Common DevOps</strong><a href="{esc(rebase("../../"))}">Newsletter archive</a><a href="#top">Back to top ↑</a></footer>' if data.get("show_footer", True) else "",
     }
