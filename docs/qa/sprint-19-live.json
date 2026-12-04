@@ -1,5 +1,5 @@
 {
-  "checkedAtUTC": "2026-12-04T06:33:08.116079+00:00",
+  "checkedAtUTC": "2026-12-04T06:45:57.146987+00:00",
   "browser": "158.0.8127.108",
   "method": "Same loaded document resized in sequence; CSS pixel viewports at 1x device scale. Clear rows measured between the painted rail and green closure tick. Browser accessibility tree inspected at each size.",
   "states": [
@@ -159,11 +159,12 @@
       "beforeClearPixelRows": 9
     }
   ],
-  "revision": "8a6a64448502916290f03e81fbe6e7828e5143d2",
+  "revision": "9bc5974e1331a4318e061a12a0545c7bf508517c",
   "checks": {
-    "pages build and deployment": "https://github.com/schneidergithub/common-devops-reports/actions/runs/47282077973",
-    "Newsletter quality": "https://github.com/schneidergithub/common-devops-reports/actions/runs/47282079150"
+    "pages build and deployment": "https://github.com/schneidergithub/common-devops-reports/actions/runs/47283814451",
+    "Newsletter quality": "https://github.com/schneidergithub/common-devops-reports/actions/runs/47283815610"
   },
+  "firstRelease": "8a6a64448502916290f03e81fbe6e7828e5143d2",
   "files": [
     {
       "path": "index.html",
@@ -175,7 +176,7 @@
     },
     {
       "path": "reports/2026-11/index.html",
-      "sha256": "8627599d448180cb659c37e0b91dc851d2a749fa5b018890608798e5bca98be4"
+      "sha256": "cc0d98b74f8e45ec840a45c048f181d40cc4cbe6429c3fb7b36bd59f7ee74346"
     },
     {
       "path": "assets/archive-index.css",
@@ -191,7 +192,7 @@
     },
     {
       "path": "assets/newsletter.css",
-      "sha256": "424284090035ffa9ceb620adcd78416a9bf2152ec97359f8f16d2623403dbd83"
+      "sha256": "b11818c2d22dbe038052c6b6c1a1c5f1244caaf533abbcf2edd6bccf047f2595"
     },
     {
       "path": "reports/2026-11/assets/ending-north-american-gateway-interruption.webp",
@@ -255,7 +256,7 @@
     },
     {
       "path": "reports/2026-11/common-devops-november-2026-current.pdf",
-      "sha256": "f505c7a30075e8dda0d17d89379ef8dc12659eb6e0eca28dd5fdb55ea6e43eff"
+      "sha256": "0b98f1cd43cba3b945f13d19af3c278e1d4b4389dc6092cdcb049da55b1ec859"
     },
     {
       "path": "reports/2026-11/assets/november-share-v3.png",
@@ -290,5 +291,59 @@
       "sha256": "d4619d09660cdb7bdcebcc731a83ff688bbc91d9a4d47b07873bfa210943ef72"
     }
   ],
-  "feedbackAccessibilityTree": "- figure \"How rerouting amplified the outage\":\n  - heading \"How rerouting amplified the outage\" [level=3]\n  - list:\n    - listitem:\n      - strong: Less capacity, more traffic\n      - text: Routine updates removed nearly 14% of gateway capacity. Redirected Teams traffic and peak demand added load.\n    - listitem:\n      - strong: Gateway failures\n      - text: The extra load triggered a Windows defect on newer gateway hardware.\n    - listitem:\n      - strong: Traffic reroutes\n      - text: Requests moved to the remaining gateways.\n  - paragraph: Each time a gateway failed, more traffic went to the gateways still running. That extra load triggered further failures.\n  - text: Microsoft’s load tests used older machines with fewer cores and different traffic conditions."
+  "feedbackAccessibilityTree": "- figure \"How rerouting amplified the outage\":\n  - heading \"How rerouting amplified the outage\" [level=3]\n  - list:\n    - listitem:\n      - strong: Less capacity, more traffic\n      - text: Routine updates removed nearly 14% of gateway capacity. Redirected Teams traffic and peak demand added load.\n    - listitem:\n      - strong: Gateway failures\n      - text: The extra load triggered a Windows defect on newer gateway hardware.\n    - listitem:\n      - strong: Traffic reroutes\n      - text: Requests moved to the remaining gateways.\n  - paragraph: Each time a gateway failed, more traffic went to the gateways still running. That extra load triggered further failures.\n  - text: Microsoft’s load tests used older machines with fewer cores and different traffic conditions.",
+  "localWarmCacheReproduction": {
+    "1920": {
+      "oldArrows": 5,
+      "newArrows": 0,
+      "oldStyle": "newsletter.css?v=14",
+      "newStyle": "newsletter.css?v=b11818c2d22dbe03",
+      "requestsOnRepeatVisit": [
+        "/return",
+        "/reports/2026-11/"
+      ]
+    },
+    "390": {
+      "oldArrows": 5,
+      "newArrows": 0,
+      "oldStyle": "newsletter.css?v=14",
+      "newStyle": "newsletter.css?v=b11818c2d22dbe03",
+      "requestsOnRepeatVisit": [
+        "/return",
+        "/reports/2026-11/"
+      ]
+    }
+  },
+  "liveStyles": [
+    {
+      "width": 390,
+      "height": 844,
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/?!",
+      "stylesheetURLs": [
+        "https://www.aaronschneider.org/common-devops-reports/assets/newsletter.css?v=b11818c2d22dbe03",
+        "https://www.aaronschneider.org/common-devops-reports/assets/newsletter-print.css?v=7350730bab64998a"
+      ],
+      "visits": 2,
+      "workflowArrows": 0,
+      "closure": {
+        "border": "0px",
+        "rail": "\"\""
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/?!",
+      "stylesheetURLs": [
+        "https://www.aaronschneider.org/common-devops-reports/assets/newsletter.css?v=b11818c2d22dbe03",
+        "https://www.aaronschneider.org/common-devops-reports/assets/newsletter-print.css?v=7350730bab64998a"
+      ],
+      "visits": 2,
+      "workflowArrows": 0,
+      "closure": {
+        "border": "0px",
+        "rail": "none"
+      }
+    }
+  ]
 }

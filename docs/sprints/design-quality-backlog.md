@@ -61,7 +61,7 @@ The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b33
 | NQ50 | Use numbered steps and explain the Microsoft feedback in prose | 18 | UX and frontend | Done · [PR #51](https://github.com/schneidergithub/common-devops-reports/pull/51) · live verified |
 | NQ51 | Place the two sources below each illustrated ending | 18 | Editorial and visual design | Done · [PR #51](https://github.com/schneidergithub/common-devops-reports/pull/51) · live verified |
 | NQ52 | Condense the Lab method to one sentence | 18 | Editorial | Done · [PR #51](https://github.com/schneidergithub/common-devops-reports/pull/51) · live verified |
-| NQ53 | Align the mobile incident timeline with its closure checkmark | 19 | CSS and visual design | Done · [PR #53](https://github.com/schneidergithub/common-devops-reports/pull/53) · live verified |
+| NQ53 | Align the mobile incident timeline with its closure checkmark | 19 | CSS and visual design | Done · [PR #53](https://github.com/schneidergithub/common-devops-reports/pull/53) and [returning-reader fix](https://github.com/schneidergithub/common-devops-reports/pull/55) · live verified |
 | NQ54 | Remove two repeated relationship labels from the Microsoft reading order | 19 | UX and accessibility | Done · [PR #53](https://github.com/schneidergithub/common-devops-reports/pull/53) · live verified |
 
 ## Sprint goals and planning estimates
