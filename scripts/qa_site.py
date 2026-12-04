@@ -118,6 +118,17 @@ VISUAL_CONTRACT = r"""({data, media}) => {
       check(nodes.length>0&&nodes.every(el=>visible(el)&&getComputedStyle(el).color===color),`${key} ${selector} accent lost`);
     }
     if(media==='screen'){
+      const following=story.nextElementSibling || document.querySelector('#model-releases');
+      const end=story.querySelector('.story-ending')?.getBoundingClientRect();
+      const gap=following?.getBoundingClientRect().top-end?.bottom;
+      check(Math.abs(gap-(matchMedia('(max-width:35rem)').matches ? 40 : 56))<1,
+            `${key} transition to next section changed`);
+      const date=story.querySelector('.story-date')?.getBoundingClientRect();
+      const back=story.querySelector('.back-to-contents')?.getBoundingClientRect();
+      check(back?.height>=44, `${key} return target too small`);
+      if(matchMedia('(min-width:900px)').matches)
+        check(date && back && Math.abs((date.top+date.bottom)-(back.top+back.bottom))<2,
+              `${key} date and return link must align on wide screens`);
       const boxes=Array.from(story.children).filter(visible).map(el=>el.getBoundingClientRect());
       check(boxes.every((box,i)=>Math.abs(box.left-boxes[0].left)<1 &&
             (i===0 || Math.abs(box.top-boxes[i-1].bottom-24)<1)),
