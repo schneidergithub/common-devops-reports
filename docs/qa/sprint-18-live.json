@@ -1,0 +1,425 @@
+{
+  "checkedAtUtc": "2026-12-04T06:12:14.495495+00:00",
+  "url": "https://www.aaronschneider.org/common-devops-reports",
+  "widths": [
+    {
+      "width": 320,
+      "height": 800,
+      "endingSources": [
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        }
+      ],
+      "numberedSteps": 7,
+      "accessibleFeedbackOrder": true,
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "endingSources": [
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        }
+      ],
+      "numberedSteps": 7,
+      "accessibleFeedbackOrder": true,
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "endingSources": [
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        }
+      ],
+      "numberedSteps": 7,
+      "accessibleFeedbackOrder": true,
+      "overflow": 0
+    },
+    {
+      "width": 480,
+      "height": 900,
+      "endingSources": [
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        }
+      ],
+      "numberedSteps": 7,
+      "accessibleFeedbackOrder": true,
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "endingSources": [
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        }
+      ],
+      "numberedSteps": 7,
+      "accessibleFeedbackOrder": true,
+      "overflow": 0
+    },
+    {
+      "width": 900,
+      "height": 900,
+      "endingSources": [
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        }
+      ],
+      "numberedSteps": 7,
+      "accessibleFeedbackOrder": true,
+      "overflow": 0
+    },
+    {
+      "width": 901,
+      "height": 900,
+      "endingSources": [
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        }
+      ],
+      "numberedSteps": 7,
+      "accessibleFeedbackOrder": true,
+      "overflow": 0
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "endingSources": [
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        }
+      ],
+      "numberedSteps": 7,
+      "accessibleFeedbackOrder": true,
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "endingSources": [
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        }
+      ],
+      "numberedSteps": 7,
+      "accessibleFeedbackOrder": true,
+      "overflow": 0
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "endingSources": [
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        }
+      ],
+      "numberedSteps": 7,
+      "accessibleFeedbackOrder": true,
+      "overflow": 0
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "endingSources": [
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        }
+      ],
+      "numberedSteps": 7,
+      "accessibleFeedbackOrder": true,
+      "overflow": 0
+    },
+    {
+      "width": 3440,
+      "height": 1440,
+      "endingSources": [
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        },
+        {
+          "leftOffset": 0,
+          "gap": 5.59375,
+          "links": 2
+        }
+      ],
+      "numberedSteps": 7,
+      "accessibleFeedbackOrder": true,
+      "overflow": 0
+    }
+  ],
+  "revision": "9de5c55fb2ab399cbe69a458cd0956dd3d7df24b",
+  "checks": {
+    "pages build and deployment": "https://github.com/schneidergithub/common-devops-reports/actions/runs/47279215936",
+    "Newsletter quality": "https://github.com/schneidergithub/common-devops-reports/actions/runs/47279217793"
+  },
+  "files": [
+    {
+      "path": "index.html",
+      "sha256": "369ba08986dce9b6a50729b019814a50bbc665e46526202c7ac08c38509eeee5"
+    },
+    {
+      "path": "reports/index.html",
+      "sha256": "90c89779ae00261ebf2d6e764a960cd64982397e8bdaae5b602ceb9c2ac3a537"
+    },
+    {
+      "path": "reports/2026-11/index.html",
+      "sha256": "badc46b7a1be1a9cb51046cfa4b7d72107b0b6b24ec9773f9eb277ce89d9ac2e"
+    },
+    {
+      "path": "assets/archive-index.css",
+      "sha256": "c3a13aed127892dbf6bfb2e798b863ea791d1c4d98ada0a621e0ba799597f0d6"
+    },
+    {
+      "path": "assets/newsletter-print.css",
+      "sha256": "7350730bab64998a50b6b128fb71ea12ef91603eb7177ebda39b78ac5ea92096"
+    },
+    {
+      "path": "assets/newsletter-video.js",
+      "sha256": "0a2fd1cc40795ebc3df5651a57d9b2c69c59f5217f62cee807aff184fbe58f54"
+    },
+    {
+      "path": "assets/newsletter.css",
+      "sha256": "dc9ed95dace903fec118ffde3cc9b1fa559520c7c8dc7e6cf6aa51767aebaf5b"
+    },
+    {
+      "path": "reports/2026-11/assets/ending-north-american-gateway-interruption.webp",
+      "sha256": "1cee7f4019aa55a0b3b79b62975b640d39e62b5764209d36648ceaedfe96c4a3"
+    },
+    {
+      "path": "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks-screen.webp",
+      "sha256": "fa8bbafbc4199917ed580235ab55be89983a186a1401464acfe953918df3ec89"
+    },
+    {
+      "path": "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks.webp",
+      "sha256": "e48e0fdee78ccf1c0e16820f243d551a4bda579b8f0fdcf13956e51738a821a4"
+    },
+    {
+      "path": "reports/2026-11/assets/ending-update-reaching-customer-servers.webp",
+      "sha256": "d61ad2fb9c1951fbea1542ce6fc7105f9d54d6db8d5b281058d545abff23f6fe"
+    },
+    {
+      "path": "reports/2026-11/assets/fake-update-cover.jpg",
+      "sha256": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122"
+    },
+    {
+      "path": "reports/2026-11/assets/fake-update-phone.jpg",
+      "sha256": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500"
+    },
+    {
+      "path": "reports/2026-11/assets/outage-global-color-icons-1200.webp",
+      "sha256": "4c09144201b635097b87832d04af9eb768aa49404918558a8f1d12c3ac752578"
+    },
+    {
+      "path": "reports/2026-11/assets/outage-global-color-icons-640.webp",
+      "sha256": "a04c091038d514c587e7ae32a41eb4af353cf5ab3bc843ee6363afa80e96847b"
+    },
+    {
+      "path": "reports/2026-11/assets/outage-global-color-icons-960.webp",
+      "sha256": "c2f4e0fb887a6dc3760a4ff09f2b4c539af717ad435e554f14899b78a23f7299"
+    },
+    {
+      "path": "reports/2026-11/assets/outage-global-color-icons.jpg",
+      "sha256": "5eaca9a62da4ae85702b8aa961d61268d6959b4ce90cef5944862443633f59be"
+    },
+    {
+      "path": "reports/2026-11/assets/terminal-bench-discussion-poster.jpg",
+      "sha256": "97bc9974c8ccf16e8ee5cfbaa0c69959f79a5a0bf65cdfcd283f91527e101142"
+    },
+    {
+      "path": "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-1536.webp",
+      "sha256": "d6480f6f3cb62d96dd7587c51b94e297877d04091a03f580e70de03c7c0e3f62"
+    },
+    {
+      "path": "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp",
+      "sha256": "a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f"
+    },
+    {
+      "path": "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp",
+      "sha256": "75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d"
+    },
+    {
+      "path": "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg",
+      "sha256": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0"
+    },
+    {
+      "path": "reports/2026-11/common-devops-november-2026-current.pdf",
+      "sha256": "fefe2b3d7d28819f26f11a5956dbfa1f16ed2053a7e8c0cefe34d33356d882fa"
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-v3.png",
+      "sha256": "0f1bacf322b17d2bd26b33b738dc71a4da5b770cc5e51122f7efa0ec7bfb9acd"
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-thumbnail.png",
+      "sha256": "d3e0bc470012864d6fa5d72d68a1aa88c0233ec786a2c1d98683f85e41cc95c9"
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-outage.png",
+      "sha256": "f85f9c4c4c2fc3e1a2db57fe42ad1d15ad6081b0a220acb2ea9225a50fc15092"
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-outage-thumbnail.png",
+      "sha256": "83d19aab5ef50bdabcb885f396e7107d938e0dcca1473df97769279b0c73f5fd"
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-research.png",
+      "sha256": "dd6d8cd3219d21b41054a5292148e27f9573737b2aab356fc604c9657b344894"
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-research-thumbnail.png",
+      "sha256": "cdca7806123f91306599437d2eaa39a5bad6a88d6d4d9491a6a8b332a99eba7a"
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-models.png",
+      "sha256": "9b1b3b421833a95b9693afc5a18ef85d171cfbfd6ffefba3cec1deeffb79b10c"
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-models-thumbnail.png",
+      "sha256": "d4619d09660cdb7bdcebcc731a83ff688bbc91d9a4d47b07873bfa210943ef72"
+    }
+  ]
+}
