@@ -1,0 +1,245 @@
+{
+  "revision": "1e8c94fd7a88dd357d97ab00f8e8efbcc3061032",
+  "verified_at_utc": "2026-12-04T05:53:28.919094+00:00",
+  "pages_run": "47277075817",
+  "main_quality_run": "47277077320",
+  "public_files_sha256": {
+    "index.html": "369ba08986dce9b6a50729b019814a50bbc665e46526202c7ac08c38509eeee5",
+    "reports/index.html": "90c89779ae00261ebf2d6e764a960cd64982397e8bdaae5b602ceb9c2ac3a537",
+    "reports/2026-11/index.html": "423a973858228e726d4185e8a87c6a2a203d191054da725b840c3000599b1581",
+    "assets/newsletter.css": "3ee341a99f9dc42e284922c936c3cf797795c8efbf71b38718df2b392eb86b6e",
+    "assets/newsletter-print.css": "87af8b091096105229d9c7b2f9688ca8ce206782ba1008e3dba6e136dcc396c6",
+    "assets/newsletter-video.js": "0a2fd1cc40795ebc3df5651a57d9b2c69c59f5217f62cee807aff184fbe58f54",
+    "assets/archive-index.css": "c3a13aed127892dbf6bfb2e798b863ea791d1c4d98ada0a621e0ba799597f0d6",
+    "reports/2026-11/common-devops-november-2026-current.pdf": "cdffc5479654e327fff4b8513a98ddad4afd1663e9a99ee5f62d2e5d50457afc",
+    "reports/2026-11/assets/november-share-v3.png": "0f1bacf322b17d2bd26b33b738dc71a4da5b770cc5e51122f7efa0ec7bfb9acd",
+    "reports/2026-11/assets/november-share-thumbnail.png": "d3e0bc470012864d6fa5d72d68a1aa88c0233ec786a2c1d98683f85e41cc95c9",
+    "reports/2026-11/assets/november-share-outage.png": "f85f9c4c4c2fc3e1a2db57fe42ad1d15ad6081b0a220acb2ea9225a50fc15092",
+    "reports/2026-11/assets/november-share-outage-thumbnail.png": "83d19aab5ef50bdabcb885f396e7107d938e0dcca1473df97769279b0c73f5fd",
+    "reports/2026-11/assets/november-share-research.png": "dd6d8cd3219d21b41054a5292148e27f9573737b2aab356fc604c9657b344894",
+    "reports/2026-11/assets/november-share-research-thumbnail.png": "cdca7806123f91306599437d2eaa39a5bad6a88d6d4d9491a6a8b332a99eba7a",
+    "reports/2026-11/assets/november-share-models.png": "9b1b3b421833a95b9693afc5a18ef85d171cfbfd6ffefba3cec1deeffb79b10c",
+    "reports/2026-11/assets/november-share-models-thumbnail.png": "d4619d09660cdb7bdcebcc731a83ff688bbc91d9a4d47b07873bfa210943ef72",
+    "assets/icons/workflow-arrow.svg": "fce5da027254429fe8f60915e538e842c537643fdaa663af02f6026f1bce76d7",
+    "reports/2026-11/assets/ending-north-american-gateway-interruption.webp": "1cee7f4019aa55a0b3b79b62975b640d39e62b5764209d36648ceaedfe96c4a3",
+    "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks-screen.webp": "fa8bbafbc4199917ed580235ab55be89983a186a1401464acfe953918df3ec89",
+    "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks.webp": "e48e0fdee78ccf1c0e16820f243d551a4bda579b8f0fdcf13956e51738a821a4",
+    "reports/2026-11/assets/ending-update-reaching-customer-servers.webp": "d61ad2fb9c1951fbea1542ce6fc7105f9d54d6db8d5b281058d545abff23f6fe",
+    "reports/2026-11/assets/fake-update-cover.jpg": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122",
+    "reports/2026-11/assets/fake-update-phone.jpg": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500",
+    "reports/2026-11/assets/outage-global-color-icons-1200.webp": "4c09144201b635097b87832d04af9eb768aa49404918558a8f1d12c3ac752578",
+    "reports/2026-11/assets/outage-global-color-icons-640.webp": "a04c091038d514c587e7ae32a41eb4af353cf5ab3bc843ee6363afa80e96847b",
+    "reports/2026-11/assets/outage-global-color-icons-960.webp": "c2f4e0fb887a6dc3760a4ff09f2b4c539af717ad435e554f14899b78a23f7299",
+    "reports/2026-11/assets/outage-global-color-icons.jpg": "5eaca9a62da4ae85702b8aa961d61268d6959b4ce90cef5944862443633f59be",
+    "reports/2026-11/assets/terminal-bench-discussion-poster.jpg": "97bc9974c8ccf16e8ee5cfbaa0c69959f79a5a0bf65cdfcd283f91527e101142",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-1536.webp": "d6480f6f3cb62d96dd7587c51b94e297877d04091a03f580e70de03c7c0e3f62",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp": "a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp": "75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
+    "reports/2026-11/assets/ending-pull-request-open-to-merge.webp": "957f255dec6c8f3dc753fffbd80d18e116fdc389b282b50f95e687f8d86dea52"
+  },
+  "layouts": [
+    {
+      "width": 320,
+      "overflow": 0,
+      "arrowCount": 7,
+      "maxDescriptionDrift": null,
+      "returnLabel": null,
+      "returnDrift": null,
+      "originDot": null,
+      "visibleArrows": 0,
+      "numberedPanels": 10,
+      "panelGap": 12,
+      "readingOrderVerified": true
+    },
+    {
+      "width": 375,
+      "overflow": 0,
+      "arrowCount": 7,
+      "maxDescriptionDrift": null,
+      "returnLabel": null,
+      "returnDrift": null,
+      "originDot": null,
+      "visibleArrows": 0,
+      "numberedPanels": 10,
+      "panelGap": 12,
+      "readingOrderVerified": true
+    },
+    {
+      "width": 390,
+      "overflow": 0,
+      "arrowCount": 7,
+      "maxDescriptionDrift": null,
+      "returnLabel": null,
+      "returnDrift": null,
+      "originDot": null,
+      "visibleArrows": 0,
+      "numberedPanels": 10,
+      "panelGap": 12,
+      "readingOrderVerified": true
+    },
+    {
+      "width": 480,
+      "overflow": 0,
+      "arrowCount": 7,
+      "maxDescriptionDrift": null,
+      "returnLabel": null,
+      "returnDrift": null,
+      "originDot": null,
+      "visibleArrows": 0,
+      "numberedPanels": 10,
+      "panelGap": 12,
+      "readingOrderVerified": true
+    },
+    {
+      "width": 768,
+      "overflow": 0,
+      "arrowCount": 7,
+      "maxDescriptionDrift": null,
+      "returnLabel": null,
+      "returnDrift": null,
+      "originDot": null,
+      "visibleArrows": 0,
+      "numberedPanels": 10,
+      "panelGap": 12,
+      "readingOrderVerified": true
+    },
+    {
+      "width": 900,
+      "overflow": 0,
+      "arrowCount": 7,
+      "maxDescriptionDrift": null,
+      "returnLabel": null,
+      "returnDrift": null,
+      "originDot": null,
+      "visibleArrows": 0,
+      "numberedPanels": 10,
+      "panelGap": 12,
+      "readingOrderVerified": true
+    },
+    {
+      "width": 901,
+      "overflow": 0,
+      "arrowCount": 7,
+      "lengths": [
+        24
+      ],
+      "maxAxisError": 0,
+      "gaps": [
+        4
+      ],
+      "maxDescriptionDrift": 0,
+      "returnLabel": "Rerouting adds load",
+      "returnDrift": 0,
+      "originDot": "6px",
+      "visibleArrows": 7,
+      "readingOrderVerified": true
+    },
+    {
+      "width": 1024,
+      "overflow": 0,
+      "arrowCount": 7,
+      "lengths": [
+        24
+      ],
+      "maxAxisError": 0,
+      "gaps": [
+        4
+      ],
+      "maxDescriptionDrift": 0,
+      "returnLabel": "Rerouting adds load",
+      "returnDrift": 0,
+      "originDot": "6px",
+      "visibleArrows": 7,
+      "readingOrderVerified": true
+    },
+    {
+      "width": 1440,
+      "overflow": 0,
+      "arrowCount": 7,
+      "lengths": [
+        24
+      ],
+      "maxAxisError": 0,
+      "gaps": [
+        4
+      ],
+      "maxDescriptionDrift": 0,
+      "returnLabel": "Rerouting adds load",
+      "returnDrift": 0.015625,
+      "originDot": "6px",
+      "visibleArrows": 7,
+      "readingOrderVerified": true
+    },
+    {
+      "width": 1920,
+      "overflow": 0,
+      "arrowCount": 7,
+      "lengths": [
+        24
+      ],
+      "maxAxisError": 0,
+      "gaps": [
+        4
+      ],
+      "maxDescriptionDrift": 0,
+      "returnLabel": "Rerouting adds load",
+      "returnDrift": 0.015625,
+      "originDot": "6px",
+      "visibleArrows": 7,
+      "readingOrderVerified": true
+    },
+    {
+      "width": 2560,
+      "overflow": 0,
+      "arrowCount": 7,
+      "lengths": [
+        24
+      ],
+      "maxAxisError": 0,
+      "gaps": [
+        4
+      ],
+      "maxDescriptionDrift": 0,
+      "returnLabel": "Rerouting adds load",
+      "returnDrift": 0.015625,
+      "originDot": "6px",
+      "visibleArrows": 7,
+      "readingOrderVerified": true
+    },
+    {
+      "width": 3440,
+      "overflow": 0,
+      "arrowCount": 7,
+      "lengths": [
+        24
+      ],
+      "maxAxisError": 0,
+      "gaps": [
+        4
+      ],
+      "maxDescriptionDrift": 0,
+      "returnLabel": "Rerouting adds load",
+      "returnDrift": 0.015625,
+      "originDot": "6px",
+      "visibleArrows": 7,
+      "readingOrderVerified": true
+    }
+  ],
+  "feedback_accessibility_tree": "- figure \"How rerouting amplified the outage\":\n  - heading \"How rerouting amplified the outage\" [level=3]\n  - list:\n    - listitem:\n      - strong: Less capacity, more traffic\n      - text: Routine updates removed nearly 14% of gateway capacity. Redirected Teams traffic and peak demand added load. Exposes the defect\n    - listitem:\n      - strong: Gateway failures\n      - text: The extra load triggered a Windows defect on newer gateway hardware. Moves requests\n    - listitem:\n      - strong: Traffic reroutes\n      - text: Requests moved to the remaining gateways.\n  - paragraph:\n    - strong: Back to step 1.\n    - text: Rerouted requests added load to the remaining gateways.\n  - text: Microsoft’s load tests used older machines with fewer cores and different traffic conditions.\n",
+  "pdf": {
+    "path": "reports/2026-11/common-devops-november-2026-current.pdf",
+    "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/common-devops-november-2026-current.pdf",
+    "bytes": 2915088,
+    "sha256": "cdffc5479654e327fff4b8513a98ddad4afd1663e9a99ee5f62d2e5d50457afc",
+    "pages": 4,
+    "links": 16,
+    "completeModelRecords": 5,
+    "bookmark_count": 14,
+    "repaired_labels": [
+      "A fake security update ran on nearly 3,000 servers",
+      "Fake update for OPSSHIELD’s cPGuard exposed server credentials"
+    ]
+  },
+  "passed": true
+}

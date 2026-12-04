@@ -15,3 +15,9 @@ Narrow screens show the ordered steps as numbered panels with a 12-pixel gap. St
 The candidate passed the 29-test suite, responsive checks and reader journeys. Targeted checks covered 12 normal-zoom widths from 320 through 3440 pixels. Phone measurements used browser emulation. Reading order was checked in the browser accessibility tree; synthesized speech was not sampled.
 
 All four regenerated PDF pages were rendered at 144 dpi. The visible change was confined to the revised return label on page two. All 14 bookmarks, 16 link destinations and link rectangles matched the prior PDF. All eight promotional PNGs matched Sprint 16 byte for byte. [Export record](../qa/2026-11-export-review.json)
+
+## Publication
+
+[PR #49](https://github.com/schneidergithub/common-devops-reports/pull/49) merged at `1e8c94fd7a88`. The [main quality run](https://github.com/schneidergithub/common-devops-reports/actions/runs/47277077320) and [Pages deployment](https://github.com/schneidergithub/common-devops-reports/actions/runs/47277075817) passed. The public site served all 33 checked files from the release, including the revised PDF, poster, illustrations and thumbnails.
+
+Live checks confirmed ten numbered panels with no visible forward arrows on stacked layouts through 900 pixels. All seven desktop arrows measured 24 pixels across the horizontal layouts from 901 through 3440 pixels. At every checked width, the browser’s accessibility tree exposed each relationship once within the corresponding step, followed by the return explanation and final caption. [Live measurements and accessibility tree](../qa/sprint-17-live.json)
