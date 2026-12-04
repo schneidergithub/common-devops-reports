@@ -247,7 +247,8 @@
         "sentence_html": "At the peak of the November 12–13 outage, <strong>{value} of North American gateways</strong> were unresponsive.",
         "src": "assets/ending-north-american-gateway-interruption.webp",
         "alt": "Disconnected teal routes lead into a gateway over a map of North America."
-      }
+      },
+      "show_figure": false
     },
     {
       "id": "terminal-bench-science",
@@ -342,7 +343,8 @@
         "src": "assets/ending-pull-request-open-to-merge-green-checks.webp",
         "alt": "Green review checks mark folded revision sheets above two blue development paths converging at merge.",
         "screen_src": "assets/ending-pull-request-open-to-merge-green-checks-screen.webp"
-      }
+      },
+      "show_figure": false
     }
   ],
   "briefs": [],

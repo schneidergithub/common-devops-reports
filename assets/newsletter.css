@@ -309,3 +309,22 @@ figcaption { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-t
   .timeline-figure--incident .timeline-event { display: block; border: 0; border-top: 1px solid var(--story-accent); padding: .75rem 0 0; }
   .timeline-figure--incident .timeline-event::before { top: -.3rem; inset-inline-start: 0; }
 }
+
+/* Align story blocks on one reading edge, with a smaller interval inside the copy. */
+@media screen {
+  .story { --story-block-gap: 1.5rem; padding-block: var(--story-block-gap); }
+  .story-heading { margin-bottom: 0; }
+  .story > * + * { margin-block-start: var(--story-block-gap); }
+  .story-film { max-width: 48rem; }
+  .release-list, .release-headings { max-width: var(--editorial-width); }
+  .stories { margin-bottom: 0; }
+  .stories + .model-releases { margin-top: 2rem; }
+}
+@media screen and (max-width: 35rem) {
+  .story-ending .story-links { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; }
+  .story-ending .source-label { grid-column: 1; grid-row: 1; }
+  .story-ending .story-links a { grid-column: 2; justify-self: start; }
+}
+@media screen and (min-width: 90rem) {
+  .story-film { max-width: calc((var(--editorial-width) - 1.5rem) * .75); }
+}

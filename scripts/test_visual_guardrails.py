@@ -47,10 +47,10 @@ class VisualGuardrailMutationTests(unittest.TestCase):
         self.page.locator(".cover-art").evaluate("el=>el.style.display='none'")
         self.assertIn("Approved image hidden, missing or too small: .cover-art img", self.contract()["errors"])
         self.page.locator(".cover-art").evaluate("el=>el.style.removeProperty('display')")
-        self.page.locator("#story-2 .story-art img").evaluate("el=>el.src='assets/fake-update-cover.jpg'")
-        self.assertIn("Approved image replaced: #story-2 .story-art img", self.contract()["errors"])
-        self.page.locator("#terminal-bench-science .story-art").evaluate("el=>el.style.opacity='0'")
-        self.assertIn("Approved image hidden, missing or too small: #terminal-bench-science .story-art img", self.contract()["errors"])
+        self.page.locator("#story-2 .ending-panel img").evaluate("el=>el.src='assets/fake-update-cover.jpg'")
+        self.assertIn("Approved image replaced: #story-2 .ending-panel img", self.contract()["errors"])
+        self.page.locator("#terminal-bench-science .ending-panel").evaluate("el=>el.style.opacity='0'")
+        self.assertIn("Approved image hidden, missing or too small: #terminal-bench-science .ending-panel img", self.contract()["errors"])
 
     def test_removed_accents_and_tints_are_rejected_on_screen_and_print(self):
         for media in ("screen", "print"):

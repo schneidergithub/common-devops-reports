@@ -284,6 +284,8 @@ def validate(data):
         for metric in story.get("metrics", []):
             if not all(metric.get(k) for k in ("value", "label")):
                 raise ValueError("Each metric needs a value and label")
+        if "show_figure" in story and not isinstance(story["show_figure"], bool):
+            raise ValueError("show_figure must be a boolean")
         if ending := story.get("illustrated_ending"):
             if len(story.get("metrics", [])) != 1:
                 raise ValueError("An illustrated ending needs one closing statistic")
@@ -565,7 +567,7 @@ def render_issue(data, output_path=None):
         show_sources = "links" not in story
         source = f'<p class="source">{rich(story["sources_html"])}</p>' if show_sources and story.get("sources_html") else ""
         related = f'<p class="related">{rich(story["related_html"])}</p>' if show_sources and story.get("related_html") else ""
-        art = picture(story.get("figure"))
+        art = picture(story.get("figure")) if story.get("show_figure", True) else ""
         media_class = " has-art" if art else ""
         prose = paragraphs(story["paragraphs"]) + source + related
         chronology = timeline(story.get("timeline"), story["id"], show_sources)
@@ -659,8 +661,8 @@ def render_issue(data, output_path=None):
         "page_title":esc(data["title"] + " | Common DevOps"), "description":esc(data["description"]),
         "canonical":esc(data["canonical"]), "social_metadata":"\n".join(social),
         "robots_metadata":'<meta name="robots" content="noindex, nofollow">' if draft else "",
-        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=12",
-        "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=10",
+        "stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter.css", output.parent)).as_posix()) + "?v=13",
+        "print_stylesheet":esc(Path(os.path.relpath(ROOT / "assets/newsletter-print.css", output.parent)).as_posix()) + "?v=11",
         "player_script": (f'<script defer src="{esc(rebase("../../assets/newsletter-video.js"))}"></script>'
                           if any(story.get("video") for story in data["stories"]) else ""),
         "draft_banner":'<aside class="draft-banner">Production rehearsal · Sample content · Not a published issue</aside>' if draft else "",

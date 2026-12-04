@@ -184,12 +184,13 @@ def reader_print(page, base, output):
     set_review_media(page, "print")
     expect(page.locator(".issue-takeaways, .reporting-notes, .research-method, .footer")).to_have_count(0)
     expect(page.locator(".story-links a")).to_have_count(6)
-    expect(page.locator(".story-art img")).to_have_count(2)
+    expect(page.locator(".story-art, .story-layout.has-art")).to_have_count(0)
+    expect(page.locator(".ending-panel img")).to_have_count(3)
     expect(page.locator("#model-releases .release-entry")).to_have_count(5)
-    images = page.locator(".story-art img").evaluate_all("images => images.map(i => ({src:i.getAttribute('src'),loaded:i.complete && i.naturalWidth>0}))")
+    images = page.locator(".ending-panel img").evaluate_all("images => images.map(i => ({src:i.getAttribute('src'),loaded:i.complete && i.naturalWidth>0}))")
     assert all(image["loaded"] for image in images), images
     result = {"public_notes_absent": True, "feature_source_links": 6,
-              "restored_illustrations": images,
+              "closing_illustrations": images,
               "screenshot": snapshot(page, output, "reader-print-features", page.locator("#story-2 .story-layout"))}
     set_review_media(page, "screen")
     return result

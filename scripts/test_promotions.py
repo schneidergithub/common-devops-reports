@@ -31,6 +31,10 @@ class PromotionTests(unittest.TestCase):
     def test_responsive_art_is_screen_only_and_provenance_complete(self):
         page = ROOT / 'reports/2026-11/index.html'
         rendered = render_issue(self.data, page)
+        self.assertNotIn('class="story-art"', rendered)
+        for story in self.data['stories']:
+            story.pop('show_figure', None)
+        rendered = render_issue(self.data, page)
         self.assertEqual(rendered.count('<source media="screen" type="image/webp"'), 2)
         sources = source_files(self.path, page, self.data)
         for story in self.data['stories']:
