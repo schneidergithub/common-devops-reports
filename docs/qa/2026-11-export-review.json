@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "issue": "2026-11",
-  "generated_at_utc": "2026-12-04T06:06:57.092166+00:00",
+  "generated_at_utc": "2026-12-04T06:28:06.475207+00:00",
   "browser_version": "158.0.8127.108",
   "source_sha256": {
     "assets/newsletter-print.css": "7350730bab64998a50b6b128fb71ea12ef91603eb7177ebda39b78ac5ea92096",
     "assets/newsletter-video.js": "0a2fd1cc40795ebc3df5651a57d9b2c69c59f5217f62cee807aff184fbe58f54",
-    "assets/newsletter.css": "dc9ed95dace903fec118ffde3cc9b1fa559520c7c8dc7e6cf6aa51767aebaf5b",
-    "content/issues/2026-11.json": "56b677ea5a96683037f2efd7b3d6cac17d7541c41d577f4de525d30891a4526f",
+    "assets/newsletter.css": "424284090035ffa9ceb620adcd78416a9bf2152ec97359f8f16d2623403dbd83",
+    "content/issues/2026-11.json": "a8b9895f774cd97b50754c43a2197d3a3a6142e992f71aa57024ac140fded27a",
     "reports/2026-11/assets/ending-north-american-gateway-interruption.webp": "1cee7f4019aa55a0b3b79b62975b640d39e62b5764209d36648ceaedfe96c4a3",
     "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks-screen.webp": "fa8bbafbc4199917ed580235ab55be89983a186a1401464acfe953918df3ec89",
     "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks.webp": "e48e0fdee78ccf1c0e16820f243d551a4bda579b8f0fdcf13956e51738a821a4",
@@ -23,7 +23,7 @@
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp": "a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp": "75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
-    "reports/2026-11/index.html": "badc46b7a1be1a9cb51046cfa4b7d72107b0b6b24ec9773f9eb277ce89d9ac2e",
+    "reports/2026-11/index.html": "8627599d448180cb659c37e0b91dc851d2a749fa5b018890608798e5bca98be4",
     "scripts/build_issue.py": "08dadee007d417423ee19e507b7c24458c8f1db11a2ca5f76a8e2ec8229ae1cf",
     "scripts/export_issue.py": "c69fa97a94949b54aa60b21a70f2bc356222cfa61278c4cdd8dbca9e7cb51fc9",
     "templates/issue.html": "20719f80687579b038e919fe1eaeb28469ab7ed5223033e29001db5dc1ff6de9",
@@ -36,11 +36,11 @@
     "local_preview_links": 0,
     "blank_text_pages": []
   },
-  "source_revision": "Sprint 18 from 9d0758e. Exact source hashes recorded.",
+  "source_revision": "Sprint 19 from 2174c8c. Exact source hashes recorded.",
   "artifacts": {
     "reports/2026-11/common-devops-november-2026-current.pdf": {
       "bytes": 2902344,
-      "sha256": "fefe2b3d7d28819f26f11a5956dbfa1f16ed2053a7e8c0cefe34d33356d882fa"
+      "sha256": "f505c7a30075e8dda0d17d89379ef8dc12659eb6e0eca28dd5fdb55ea6e43eff"
     },
     "reports/2026-11/assets/november-share-v3.png": {
       "bytes": 371165,
@@ -132,11 +132,11 @@
   "visual_review": {
     "status": "accepted",
     "reviewer": "AI-assisted frontend, UI and UX review",
-    "reviewed_at_utc": "2026-12-04T06:07:50.645791+00:00",
+    "reviewed_at_utc": "2026-12-04T06:30:12.267708+00:00",
     "notes": [
-      "Inspected phone and wide desktop views of the numbered workflows, the illustrated endings with their sources below, and the Lab methods paragraph.",
-      "Rendered all four PDF pages at 144 dpi. The 16 link destinations and 13 remaining bookmarks match the prior PDF. The removed Lab diagram accounts for the retired bookmark.",
-      "All eight promotional PNGs matched the prior release byte for byte. Reviewed the four thumbnails at 300 × 158 pixels."
+      "Compared the painted closure marker in vertical and horizontal layouts and inspected the Microsoft feedback reading order while resizing an open page.",
+      "All four reviewed PDF page images were pixel-identical to Sprint 18 at 144 dpi. The 13 bookmarks and all 16 links and their rectangles matched the previous issue.",
+      "All eight promotional PNGs matched the previous release byte for byte."
     ]
   },
   "print_images": [

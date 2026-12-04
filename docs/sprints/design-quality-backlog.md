@@ -1,8 +1,8 @@
 # Newsletter design quality backlog
 
-Approved December 3, 2026. This continues the completed four-sprint roadmap with fourteen AI-assisted delivery increments. The stakeholder authorized implementation, review and publication through Sprint 18.
+Approved December 3, 2026. This continues the completed four-sprint roadmap with fifteen AI-assisted delivery increments. The stakeholder authorized implementation, review and publication through Sprint 19.
 
-The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b3367) contains the original review, detailed acceptance criteria, and planning estimates. This repository record maps delivery to source and release evidence. All 52 items are live. [Sprint 18](sprint-18.md) records NQ50–NQ52 and their production checks. [Sprint 17](sprint-17.md) records the release and live verification for NQ47–NQ49. [Sprint 16](sprint-16.md) records the release and live verification for NQ42–NQ46. [Sprint 15](sprint-15.md) records the release and live verification for NQ40–NQ41. [Sprint 14](sprint-14.md) records the release and live verification for NQ39. [Sprint 13](sprint-13.md) records the release and live verification for NQ38. [Sprint 12](sprint-12.md) records the release and live verification for NQ32–NQ37. [Sprint 11](sprint-11.md) records NQ28–NQ31. PRs #26–30 cover NQ01–NQ22. [Sprint 10](sprint-10.md) records the release and live verification of NQ23–NQ27.
+The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b3367) contains the original review, detailed acceptance criteria, and planning estimates. This repository record maps delivery to source and release evidence. The first 52 items are live. [Sprint 19](sprint-19.md) covers the next two approved fixes. [Sprint 18](sprint-18.md) records NQ50–NQ52 and their production checks. [Sprint 17](sprint-17.md) records the release and live verification for NQ47–NQ49. [Sprint 16](sprint-16.md) records the release and live verification for NQ42–NQ46. [Sprint 15](sprint-15.md) records the release and live verification for NQ40–NQ41. [Sprint 14](sprint-14.md) records the release and live verification for NQ39. [Sprint 13](sprint-13.md) records the release and live verification for NQ38. [Sprint 12](sprint-12.md) records the release and live verification for NQ32–NQ37. [Sprint 11](sprint-11.md) records NQ28–NQ31. PRs #26–30 cover NQ01–NQ22. [Sprint 10](sprint-10.md) records the release and live verification of NQ23–NQ27.
 
 ## Delivery board
 
@@ -61,6 +61,8 @@ The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b33
 | NQ50 | Use numbered steps and explain the Microsoft feedback in prose | 18 | UX and frontend | Done · [PR #51](https://github.com/schneidergithub/common-devops-reports/pull/51) · live verified |
 | NQ51 | Place the two sources below each illustrated ending | 18 | Editorial and visual design | Done · [PR #51](https://github.com/schneidergithub/common-devops-reports/pull/51) · live verified |
 | NQ52 | Condense the Lab method to one sentence | 18 | Editorial | Done · [PR #51](https://github.com/schneidergithub/common-devops-reports/pull/51) · live verified |
+| NQ53 | Align the mobile incident timeline with its closure checkmark | 19 | CSS and visual design | In release review |
+| NQ54 | Remove two repeated relationship labels from the Microsoft reading order | 19 | UX and accessibility | In release review |
 
 ## Sprint goals and planning estimates
 

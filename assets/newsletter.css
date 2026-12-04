@@ -339,6 +339,23 @@ figcaption { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-t
 @media screen {
   .issue-intro--print-only { display: none; }
 }
+@media screen and (width < 64rem) {
+  .timeline-figure--incident .timeline-event:last-child[data-event-type="closure"] {
+    --closure-marker-top: .4rem;
+  }
+  .timeline-figure--incident .timeline-event:last-child[data-event-type="closure"]::before {
+    top: var(--closure-marker-top);
+    inset-inline-start: -.4375rem;
+  }
+  .timeline-figure--incident .timeline-event:last-child[data-event-type="closure"]::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: -2px;
+    block-size: var(--closure-marker-top);
+    border-inline-start: 2px solid var(--story-accent);
+  }
+}
 @media screen and (min-width: 64rem) {
   .timeline-figure--incident .timeline-events { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); --milestone-gap: 1.5rem; gap: var(--milestone-gap); }
   .timeline-figure--incident .timeline-event { display: block; border: 0; padding: .75rem 0 0; }

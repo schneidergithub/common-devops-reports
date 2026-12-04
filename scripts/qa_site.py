@@ -127,7 +127,20 @@ VISUAL_CONTRACT = r"""({data, media}) => {
               'Numbered panels must follow reading order and align');
       }
     }
-    if (matchMedia('(min-width:64rem)').matches) {
+    if (matchMedia('(width < 64rem)').matches) {
+      const closure = document.querySelector('.timeline-figure--incident [data-event-type="closure"]:last-child');
+      if (closure) {
+        const rail = getComputedStyle(closure, '::after');
+        const marker = getComputedStyle(closure, '::before');
+        const border = parseFloat(getComputedStyle(closure).borderInlineStartWidth);
+        check(rail.content !== 'none' && rail.borderInlineStartStyle === 'solid' &&
+              parseFloat(rail.borderInlineStartWidth) === border && parseFloat(rail.insetInlineStart) === -border &&
+              parseFloat(rail.top) === 0 && Math.abs(parseFloat(rail.height) - parseFloat(marker.top)) < 1,
+              'Stacked incident timeline must extend its rail to the closure marker');
+      } else {
+        check(false, 'Missing final closure milestone');
+      }
+    } else {
       const events = [...document.querySelectorAll('.timeline-figure--incident .timeline-event')];
       for (const [i, event] of events.entries()) {
         const rail = getComputedStyle(event, '::after');
@@ -400,6 +413,19 @@ def set_review_media(page, media):
     }""")
 
 
+def resize_issue(page, data, sizes):
+    """Exercise media changes in one loaded issue, including the return to phone size."""
+    observations = []
+    for width, height in sizes:
+        page.set_viewport_size({"width": width, "height": height})
+        set_review_media(page, "screen")
+        contract = page.evaluate(VISUAL_CONTRACT, {"data": data, "media": "screen"})
+        overflow = page.evaluate("document.documentElement.scrollWidth - innerWidth")
+        observations.append({"width": width, "height": height, "overflow": overflow,
+                             "errors": contract["errors"], "passed": contract["passed"] and overflow == 0})
+    return observations
+
+
 def keyboard_check(page, url):
     load_page(page, url)
     samples = []
@@ -496,7 +522,9 @@ def run(root, pages, output, browser_executable=None):
                         record["story_navigation"] = story_navigation_check(page, data)
                         set_review_media(page, "print")
                         record["protected_print_styles"] = page.evaluate(VISUAL_CONTRACT, {"data": data, "media": "print"})
-                        page.emulate_media(media="screen")
+                        record["resizing"] = resize_issue(page, data, [
+                            (390, 844), (844, 390), (768, 1024), (1023, 768), (1024, 768),
+                            (1920, 1080), (3440, 1440), (1024, 600), (1023, 600), (390, 844)])
                 context.close()
 
             # Freeze computed text sizes before doubling; this exercises the
@@ -523,6 +551,7 @@ def run(root, pages, output, browser_executable=None):
                 record["passed"] = (record["passed"] and record["approved_source_assets"]["passed"]
                                     and all(item["passed"] for item in record["protected_visuals"])
                                     and record["protected_print_styles"]["passed"]
+                                    and all(frame["passed"] for frame in record["resizing"])
                                     and record["story_navigation"]["passed"])
             result["pages"].append(record)
             result["passed"] = result["passed"] and record["passed"]
