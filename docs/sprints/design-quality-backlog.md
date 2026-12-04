@@ -1,8 +1,8 @@
 # Newsletter design quality backlog
 
-Approved December 3, 2026. This continues the completed four-sprint roadmap with eleven AI-assisted delivery increments. The stakeholder authorized implementation, review and publication through Sprint 15.
+Approved December 3, 2026. This continues the completed four-sprint roadmap with twelve AI-assisted delivery increments. The stakeholder authorized implementation, review and publication through Sprint 16.
 
-The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b3367) contains the original review, detailed acceptance criteria, and planning estimates. This repository record maps delivery to source and release evidence. All 41 items are delivered. [Sprint 15](sprint-15.md) records the release and live verification for NQ40–NQ41. [Sprint 14](sprint-14.md) records the release and live verification for NQ39. [Sprint 13](sprint-13.md) records the release and live verification for NQ38. [Sprint 12](sprint-12.md) records the release and live verification for NQ32–NQ37. [Sprint 11](sprint-11.md) records NQ28–NQ31. PRs #26–30 cover NQ01–NQ22. [Sprint 10](sprint-10.md) records the release and live verification of NQ23–NQ27.
+The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b3367) contains the original review, detailed acceptance criteria, and planning estimates. This repository record maps delivery to source and release evidence. All 46 items are delivered. [Sprint 16](sprint-16.md) records the release and live verification for NQ42–NQ46. [Sprint 15](sprint-15.md) records the release and live verification for NQ40–NQ41. [Sprint 14](sprint-14.md) records the release and live verification for NQ39. [Sprint 13](sprint-13.md) records the release and live verification for NQ38. [Sprint 12](sprint-12.md) records the release and live verification for NQ32–NQ37. [Sprint 11](sprint-11.md) records NQ28–NQ31. PRs #26–30 cover NQ01–NQ22. [Sprint 10](sprint-10.md) records the release and live verification of NQ23–NQ27.
 
 ## Delivery board
 
@@ -50,6 +50,11 @@ The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b33
 | NQ39 | Remove two in-story image placements and normalize story spacing | 14 | Editorial, visual design and frontend | Done · [PR #43](https://github.com/schneidergithub/common-devops-reports/pull/43) · live verified |
 | NQ40 | Tighten mobile transitions between stories and before the digest | 15 | Mobile interaction and editorial | Done · [PR #45](https://github.com/schneidergithub/common-devops-reports/pull/45) · live verified |
 | NQ41 | Group the date and contents return when they fit | 15 | Frontend, UI and accessibility | Done · [PR #45](https://github.com/schneidergithub/common-devops-reports/pull/45) · live verified |
+| NQ42 | Connect numbered workflow stops across desktop and down phones | 16 | Frontend and visual design | Done · [PR #47](https://github.com/schneidergithub/common-devops-reports/pull/47) · live verified |
+| NQ43 | Explain and label the Microsoft feedback return | 16 | UX and editorial | Done · [PR #47](https://github.com/schneidergithub/common-devops-reports/pull/47) · live verified |
+| NQ44 | End the incident timeline at closure | 16 | Information design | Done · [PR #47](https://github.com/schneidergithub/common-devops-reports/pull/47) · live verified |
+| NQ45 | Match the discussion button’s visible and accessible labels | 16 | Accessibility and frontend | Done · [PR #47](https://github.com/schneidergithub/common-devops-reports/pull/47) · live verified |
+| NQ46 | Align mobile closing artwork with its claim | 16 | Visual design and UX | Done · [PR #47](https://github.com/schneidergithub/common-devops-reports/pull/47) · live verified |
 
 ## Sprint goals and planning estimates
 
