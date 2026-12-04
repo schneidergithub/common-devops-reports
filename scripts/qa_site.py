@@ -163,6 +163,7 @@ VISUAL_CONTRACT = r"""({data, media}) => {
     ['reliability','rgb(38, 91, 85)','rgb(234, 242, 238)'],
     ['lab','rgb(37, 78, 177)','rgb(237, 241, 248)']
   ];
+  const workflowBounds = document.querySelector('#story-5-workflow')?.getBoundingClientRect();
   for(const [key,color,tint] of palettes){
     const story=document.querySelector(`.story.category-${key}`);
     check(visible(story),`Missing visible ${key} story`);
@@ -197,7 +198,7 @@ VISUAL_CONTRACT = r"""({data, media}) => {
           `${key} closing finding or source links missing`);
     const copyRect=ending?.querySelector('.ending-panel > div')?.getBoundingClientRect();
     const artRect=ending?.querySelector('.ending-panel img')?.getBoundingClientRect();
-    const stacked=media==='screen' && matchMedia('(max-width:480px)').matches;
+    const stacked=media==='screen' && matchMedia('(max-width:36rem)').matches;
     check(copyRect&&artRect&&(stacked ? artRect.top>=copyRect.bottom-1 : artRect.left>=copyRect.right-1),
           `${key} closing artwork placement changed`);
     if(stacked)check(copyRect && artRect && Math.abs(artRect.left-copyRect.left)<1,
@@ -206,8 +207,20 @@ VISUAL_CONTRACT = r"""({data, media}) => {
     const sources=ending?.querySelector('.story-links')?.getBoundingClientRect();
     check(sources && card && sources.top >= card.bottom-1 && Math.abs(sources.left-card.left)<1,
           `${key} sources must sit below the panel on its left edge`);
-    if(media==='screen' && matchMedia('(min-width:90rem)').matches)
-      check(artRect && Math.abs(artRect.width-192)<1, `${key} wide ending artwork must stay compact`);
+    if (media === 'screen') {
+      const paragraphs = [...story.querySelectorAll('.story-copy p, .story-followup p')];
+      const bounds = [card, ...paragraphs.map(p => p.getBoundingClientRect())];
+      check(workflowBounds && bounds.every(rect => rect &&
+            Math.abs(rect.left - workflowBounds.left) < 1 && Math.abs(rect.right - workflowBounds.right) < 1),
+            `${key} story paragraphs and ending must align with the security workflow`);
+      if (stacked) {
+        check(artRect && copyRect && Math.abs(artRect.right - copyRect.right) < 1,
+              `${key} stacked illustration must span the finding's width`);
+      } else {
+        check(artRect && card && artRect.width >= card.width / 3,
+              `${key} side-by-side illustration must occupy at least a third of the panel`);
+      }
+    }
     const panel=story.querySelector('.process-figure');
     if(key==='lab'){
       check(!panel && story.querySelector('.story-copy')?.textContent.includes('calculate the effect sizes'),
@@ -523,7 +536,7 @@ def run(root, pages, output, browser_executable=None):
                         set_review_media(page, "print")
                         record["protected_print_styles"] = page.evaluate(VISUAL_CONTRACT, {"data": data, "media": "print"})
                         record["resizing"] = resize_issue(page, data, [
-                            (390, 844), (844, 390), (768, 1024), (1023, 768), (1024, 768),
+                            (390, 844), (576, 800), (577, 800), (844, 390), (768, 1024), (1023, 768), (1024, 768),
                             (1920, 1080), (3440, 1440), (1024, 600), (1023, 600), (390, 844)])
                 context.close()
 
