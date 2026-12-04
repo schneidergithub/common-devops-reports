@@ -18,7 +18,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import expect, sync_playwright
 
 from build_archive import listings
-from qa_site import ROOT, load_page, local_server
+from qa_site import ROOT, load_page, local_server, set_review_media
 
 
 ISSUE = "reports/2026-11/index.html"
@@ -181,7 +181,7 @@ def keyboard_skip(page, base, output):
 
 def reader_print(page, base, output):
     load_page(page, f"{base}/{ISSUE}")
-    page.emulate_media(media="print")
+    set_review_media(page, "print")
     expect(page.locator(".issue-takeaways, .reporting-notes, .research-method, .footer")).to_have_count(0)
     expect(page.locator(".story-links a")).to_have_count(6)
     expect(page.locator(".story-art img")).to_have_count(2)
@@ -191,7 +191,7 @@ def reader_print(page, base, output):
     result = {"public_notes_absent": True, "feature_source_links": 6,
               "restored_illustrations": images,
               "screenshot": snapshot(page, output, "reader-print-features", page.locator("#story-2 .story-layout"))}
-    page.emulate_media(media="screen")
+    set_review_media(page, "screen")
     return result
 
 
