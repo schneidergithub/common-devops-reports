@@ -1,0 +1,112 @@
+{
+  "release": "cc92db248417c2d757d0db6106844471ba6b354d",
+  "verified_at_utc": "2026-12-04T04:14:59.732484+00:00",
+  "status": "passed",
+  "public_files_sha256": {
+    "index.html": "369ba08986dce9b6a50729b019814a50bbc665e46526202c7ac08c38509eeee5",
+    "reports/index.html": "90c89779ae00261ebf2d6e764a960cd64982397e8bdaae5b602ceb9c2ac3a537",
+    "reports/2026-11/index.html": "7d38ee0a74abc2008dca29051f3736fd8cb17dcec113fd517aed2ed9b73344e6",
+    "assets/newsletter.css": "48c065629e77b05499d94d2da360aec55472ca5bacc4b957f4cd8c8e59a33550",
+    "assets/newsletter-print.css": "78dfa6a379de03ac7888b707f8408ed994bca073d4d9668ae3ed7896749c2610",
+    "assets/newsletter-video.js": "0a2fd1cc40795ebc3df5651a57d9b2c69c59f5217f62cee807aff184fbe58f54",
+    "assets/archive-index.css": "c3a13aed127892dbf6bfb2e798b863ea791d1c4d98ada0a621e0ba799597f0d6",
+    "reports/2026-11/common-devops-november-2026-current.pdf": "c33e0f6fd17e367b8308c9f99d16761d2ca18e3b2b21a79ec42025229270d533",
+    "reports/2026-11/assets/november-share-v3.png": "0f1bacf322b17d2bd26b33b738dc71a4da5b770cc5e51122f7efa0ec7bfb9acd",
+    "reports/2026-11/assets/november-share-thumbnail.png": "d3e0bc470012864d6fa5d72d68a1aa88c0233ec786a2c1d98683f85e41cc95c9",
+    "reports/2026-11/assets/november-share-outage.png": "f85f9c4c4c2fc3e1a2db57fe42ad1d15ad6081b0a220acb2ea9225a50fc15092",
+    "reports/2026-11/assets/november-share-outage-thumbnail.png": "83d19aab5ef50bdabcb885f396e7107d938e0dcca1473df97769279b0c73f5fd",
+    "reports/2026-11/assets/november-share-research.png": "dd6d8cd3219d21b41054a5292148e27f9573737b2aab356fc604c9657b344894",
+    "reports/2026-11/assets/november-share-research-thumbnail.png": "cdca7806123f91306599437d2eaa39a5bad6a88d6d4d9491a6a8b332a99eba7a",
+    "reports/2026-11/assets/november-share-models.png": "9b1b3b421833a95b9693afc5a18ef85d171cfbfd6ffefba3cec1deeffb79b10c",
+    "reports/2026-11/assets/november-share-models-thumbnail.png": "d4619d09660cdb7bdcebcc731a83ff688bbc91d9a4d47b07873bfa210943ef72",
+    "reports/2026-11/assets/ending-north-american-gateway-interruption.webp": "1cee7f4019aa55a0b3b79b62975b640d39e62b5764209d36648ceaedfe96c4a3",
+    "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks-screen.webp": "fa8bbafbc4199917ed580235ab55be89983a186a1401464acfe953918df3ec89",
+    "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks.webp": "e48e0fdee78ccf1c0e16820f243d551a4bda579b8f0fdcf13956e51738a821a4",
+    "reports/2026-11/assets/ending-update-reaching-customer-servers.webp": "d61ad2fb9c1951fbea1542ce6fc7105f9d54d6db8d5b281058d545abff23f6fe",
+    "reports/2026-11/assets/fake-update-cover.jpg": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122",
+    "reports/2026-11/assets/fake-update-phone.jpg": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500",
+    "reports/2026-11/assets/outage-global-color-icons-1200.webp": "4c09144201b635097b87832d04af9eb768aa49404918558a8f1d12c3ac752578",
+    "reports/2026-11/assets/outage-global-color-icons-640.webp": "a04c091038d514c587e7ae32a41eb4af353cf5ab3bc843ee6363afa80e96847b",
+    "reports/2026-11/assets/outage-global-color-icons-960.webp": "c2f4e0fb887a6dc3760a4ff09f2b4c539af717ad435e554f14899b78a23f7299",
+    "reports/2026-11/assets/outage-global-color-icons.jpg": "5eaca9a62da4ae85702b8aa961d61268d6959b4ce90cef5944862443633f59be",
+    "reports/2026-11/assets/terminal-bench-discussion-poster.jpg": "97bc9974c8ccf16e8ee5cfbaa0c69959f79a5a0bf65cdfcd283f91527e101142",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-1536.webp": "d6480f6f3cb62d96dd7587c51b94e297877d04091a03f580e70de03c7c0e3f62",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp": "a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp": "75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
+    "reports/2026-11/assets/ending-pull-request-open-to-merge.webp": "957f255dec6c8f3dc753fffbd80d18e116fdc389b282b50f95e687f8d86dea52"
+  },
+  "pdf": {
+    "pages": 4,
+    "link_rectangles": 16,
+    "bookmarks": 14
+  },
+  "viewports": [
+    [
+      320,
+      1,
+      320
+    ],
+    [
+      375,
+      1,
+      375
+    ],
+    [
+      1439,
+      1,
+      1439
+    ],
+    [
+      1440,
+      1,
+      1440
+    ],
+    [
+      1441,
+      1,
+      1441
+    ],
+    [
+      1920,
+      1,
+      1920
+    ],
+    [
+      2560,
+      1,
+      2560
+    ],
+    [
+      3440,
+      1,
+      3440
+    ],
+    [
+      3840,
+      1,
+      3840
+    ],
+    [
+      3440,
+      2,
+      1720
+    ],
+    [
+      1280,
+      2,
+      640
+    ]
+  ],
+  "all_three_stories_in_every_viewport": {
+    "adjacent_major_blocks_css_px": 24,
+    "adjacent_body_paragraphs_css_px": 16,
+    "left_edge_difference_css_px": 0,
+    "body_illustrations": 0,
+    "source_links_per_story": 2,
+    "min_source_target_css_px": 44,
+    "single_column_opening": true
+  },
+  "model_list_matches_evidence_edges": true,
+  "video_matches_closing_card_edges": true
+}

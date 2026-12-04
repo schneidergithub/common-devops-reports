@@ -19,3 +19,7 @@ Checked 1439, 1440, 1441, 1920, 2560, 3440 and 3840 pixels and native 200% zoom 
 Reviewed all four PDF pages. Print uses 4 mm between major story blocks, and closing panels align with the evidence above. The PDF retains its 14 bookmarks and the same set of link destinations on each page. Two previously wrapped Lab links now fit on single lines, reducing clickable rectangles from 18 to 16. All eight regenerated promotional PNGs matched the prior files byte-for-byte, including all four 300 × 158 thumbnails. The PDF is 2,913,213 bytes, down from 3,698,458.
 
 The browser proofs used controlled Chrome sessions, with emulated mobile viewports. They establish layout and keyboard behavior. [Export provenance](../qa/2026-11-export-review.json)
+
+## Publication
+
+[PR #43](https://github.com/schneidergithub/common-devops-reports/pull/43) merged at `cc92db248417` after the release checks passed. The [main quality run](https://github.com/schneidergithub/common-devops-reports/actions/runs/47265066517) and [Pages deployment](https://github.com/schneidergithub/common-devops-reports/actions/runs/47265065803) passed. [Live verification](../qa/sprint-14-live.json) matched 32 public files and repeated all eleven browser configurations. The two opening images and their layout columns were absent; the six feature source links and all three illustrated endings were present.

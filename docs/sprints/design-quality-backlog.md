@@ -2,7 +2,7 @@
 
 Approved December 3, 2026. This continues the completed four-sprint roadmap with ten AI-assisted delivery increments. The stakeholder authorized implementation, review and publication through Sprint 14.
 
-The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b3367) contains the original review, detailed acceptance criteria, and planning estimates. This repository record maps delivery to source and release evidence. Sprints 5–13 delivered 38 items. [Sprint 14](sprint-14.md) covers NQ39. [Sprint 13](sprint-13.md) records the release and live verification for NQ38. [Sprint 12](sprint-12.md) records the release and live verification for NQ32–NQ37. [Sprint 11](sprint-11.md) records NQ28–NQ31. PRs #26–30 cover NQ01–NQ22. [Sprint 10](sprint-10.md) records the release and live verification of NQ23–NQ27.
+The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b3367) contains the original review, detailed acceptance criteria, and planning estimates. This repository record maps delivery to source and release evidence. All 39 items are delivered. [Sprint 14](sprint-14.md) records the release and live verification for NQ39. [Sprint 13](sprint-13.md) records the release and live verification for NQ38. [Sprint 12](sprint-12.md) records the release and live verification for NQ32–NQ37. [Sprint 11](sprint-11.md) records NQ28–NQ31. PRs #26–30 cover NQ01–NQ22. [Sprint 10](sprint-10.md) records the release and live verification of NQ23–NQ27.
 
 ## Delivery board
 
@@ -47,7 +47,7 @@ The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b33
 | NQ36 | Lead from web contents directly into the stories | 12 | Publication design | Done · [PR #39](https://github.com/schneidergithub/common-devops-reports/pull/39) · live verified |
 | NQ37 | Use meaningful colors for checks, incident phases and access | 12 | Illustration and design systems | Done · [PR #39](https://github.com/schneidergithub/common-devops-reports/pull/39) · live verified |
 | NQ38 | Pair compact wide-desktop story endings with their two sources | 13 | Visual design, editorial and frontend | Done · [PR #41](https://github.com/schneidergithub/common-devops-reports/pull/41) · live verified |
-| NQ39 | Remove two in-story image placements and normalize story spacing | 14 | Editorial, visual design and frontend | Candidate verified |
+| NQ39 | Remove two in-story image placements and normalize story spacing | 14 | Editorial, visual design and frontend | Done · [PR #43](https://github.com/schneidergithub/common-devops-reports/pull/43) · live verified |
 
 ## Sprint goals and planning estimates
 
