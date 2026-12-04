@@ -149,13 +149,11 @@
         "connections": [
           {
             "from": "load",
-            "to": "failure",
-            "label": "Exposes the defect"
+            "to": "failure"
           },
           {
             "from": "failure",
-            "to": "reroute",
-            "label": "Moves requests"
+            "to": "reroute"
           },
           {
             "from": "reroute",

@@ -301,19 +301,17 @@ def model_and_timeline(page, base, output):
     summary = loop.locator(".workflow-return-summary")
     expect(summary).to_be_visible()
     expect(summary).to_have_text("Each time a gateway failed, more traffic went to the gateways still running. That extra load triggered further failures.")
-    relationships = loop.locator(".workflow-edge-label").all_text_contents()
-    assert relationships == ["Exposes the defect", "Moves requests"]
     expect(loop.locator("figcaption:last-child")).to_have_count(1)
     expect(loop.get_by_role("list")).to_have_count(1)
     tree = loop.aria_snapshot()
-    order = ["Less capacity, more traffic", "Exposes the defect", "Gateway failures",
-             "Moves requests", "Traffic reroutes", summary.inner_text(),
+    assert "Exposes the defect" not in tree and "Moves requests" not in tree, tree
+    order = ["Less capacity, more traffic", "Gateway failures", "Traffic reroutes", summary.inner_text(),
              loop.locator("figcaption").inner_text()]
     positions = [tree.index(phrase) for phrase in order]
-    assert positions == sorted(positions) and all(tree.count(label) == 1 for label in relationships), tree
+    assert positions == sorted(positions) and all(tree.count(phrase) == 1 for phrase in order), tree
     return {"model_entries": entries, "event_types": kinds,
             "duration": timeline.locator(".timeline-interval").inner_text(),
-            "feedback_relationships": relationships,
+            "feedback_reading_order": order,
             "screenshots": [roundup_image, snapshot(page, output, "reader-incident-timeline", timeline),
                             snapshot(page, output, "reader-feedback", loop)]}
 
