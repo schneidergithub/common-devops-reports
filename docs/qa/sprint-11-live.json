@@ -1,0 +1,472 @@
+{
+  "verified_at_utc": "2026-12-04T01:29:21.582556+00:00",
+  "revision": "cd7655fdbcdfb3a4ce5afdec5ed3cc331d411b3f",
+  "files_matching_revision": [
+    {
+      "path": "index.html",
+      "url": "https://www.aaronschneider.org/common-devops-reports/",
+      "bytes": 3261,
+      "sha256": "369ba08986dce9b6a50729b019814a50bbc665e46526202c7ac08c38509eeee5"
+    },
+    {
+      "path": "reports/index.html",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/",
+      "bytes": 3206,
+      "sha256": "90c89779ae00261ebf2d6e764a960cd64982397e8bdaae5b602ceb9c2ac3a537"
+    },
+    {
+      "path": "reports/2026-11/index.html",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/",
+      "bytes": 20515,
+      "sha256": "0af7d93df3fa133e60770dab33a2ecf7d9aa679b09680a41276874d71731e7bc"
+    },
+    {
+      "path": "assets/newsletter.css",
+      "url": "https://www.aaronschneider.org/common-devops-reports/assets/newsletter.css",
+      "bytes": 19013,
+      "sha256": "83ab4bebd56420c3bbd1c7c33bb078c99e81ee1126ebd3f5b97c709169a1760d"
+    },
+    {
+      "path": "assets/newsletter-print.css",
+      "url": "https://www.aaronschneider.org/common-devops-reports/assets/newsletter-print.css",
+      "bytes": 9382,
+      "sha256": "359dfda4a479669e0bb08bc704dafcbdfde1ce887a4b6e1f88ee711839577cc0"
+    },
+    {
+      "path": "assets/newsletter-video.js",
+      "url": "https://www.aaronschneider.org/common-devops-reports/assets/newsletter-video.js",
+      "bytes": 699,
+      "sha256": "0a2fd1cc40795ebc3df5651a57d9b2c69c59f5217f62cee807aff184fbe58f54"
+    },
+    {
+      "path": "assets/archive-index.css",
+      "url": "https://www.aaronschneider.org/common-devops-reports/assets/archive-index.css",
+      "bytes": 3481,
+      "sha256": "c3a13aed127892dbf6bfb2e798b863ea791d1c4d98ada0a621e0ba799597f0d6"
+    },
+    {
+      "path": "reports/2026-11/common-devops-november-2026-current.pdf",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/common-devops-november-2026-current.pdf",
+      "bytes": 1288649,
+      "sha256": "2343cdb678e10a6bf47f0db112f5b509724bd7609851f50aaef017d949659f28",
+      "pages": 4,
+      "links": 18,
+      "completeModelRecords": 5,
+      "bookmark_count": 10,
+      "repaired_labels": [
+        "A fake security update ran on nearly 3,000 servers",
+        "Fake update for OPSSHIELD\u2019s cPGuard exposed server credentials"
+      ]
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-v3.png",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/november-share-v3.png",
+      "bytes": 371165,
+      "sha256": "0f1bacf322b17d2bd26b33b738dc71a4da5b770cc5e51122f7efa0ec7bfb9acd"
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-thumbnail.png",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/november-share-thumbnail.png",
+      "bytes": 41881,
+      "sha256": "d3e0bc470012864d6fa5d72d68a1aa88c0233ec786a2c1d98683f85e41cc95c9"
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-outage.png",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/november-share-outage.png",
+      "bytes": 222508,
+      "sha256": "f85f9c4c4c2fc3e1a2db57fe42ad1d15ad6081b0a220acb2ea9225a50fc15092"
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-outage-thumbnail.png",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/november-share-outage-thumbnail.png",
+      "bytes": 32411,
+      "sha256": "83d19aab5ef50bdabcb885f396e7107d938e0dcca1473df97769279b0c73f5fd"
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-research.png",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/november-share-research.png",
+      "bytes": 315179,
+      "sha256": "dd6d8cd3219d21b41054a5292148e27f9573737b2aab356fc604c9657b344894"
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-research-thumbnail.png",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/november-share-research-thumbnail.png",
+      "bytes": 35501,
+      "sha256": "cdca7806123f91306599437d2eaa39a5bad6a88d6d4d9491a6a8b332a99eba7a"
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-models.png",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/november-share-models.png",
+      "bytes": 96734,
+      "sha256": "9b1b3b421833a95b9693afc5a18ef85d171cfbfd6ffefba3cec1deeffb79b10c"
+    },
+    {
+      "path": "reports/2026-11/assets/november-share-models-thumbnail.png",
+      "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/assets/november-share-models-thumbnail.png",
+      "bytes": 33012,
+      "sha256": "d4619d09660cdb7bdcebcc731a83ff688bbc91d9a4d47b07873bfa210943ef72",
+      "pixels": [
+        300,
+        158
+      ]
+    }
+  ],
+  "archives": [
+    {
+      "path": "/",
+      "months": [
+        "2026-11",
+        "2026-10",
+        "2026-09"
+      ]
+    },
+    {
+      "path": "reports/",
+      "months": [
+        "2026-11",
+        "2026-10",
+        "2026-09"
+      ]
+    }
+  ],
+  "320px_digest_keyboard_return": true,
+  "illustrations": [
+    "assets/fake-update-cover.jpg",
+    "assets/outage-global-color-icons.jpg",
+    "assets/terminal-bench-science-book-of-criticisms.jpg"
+  ],
+  "category_colors": [
+    "rgb(132, 53, 44)",
+    "rgb(38, 91, 85)",
+    "rgb(37, 78, 177)"
+  ],
+  "final_feature_sources": [
+    2,
+    2,
+    2
+  ],
+  "browser_observations": {
+    "browser": "158.0.8127.108",
+    "url": "https://www.aaronschneider.org/common-devops-reports/reports/2026-11/",
+    "responsive": [
+      {
+        "cssWidth": 1440,
+        "contentWidth": 1440,
+        "column": 1216,
+        "digest": "November 2026",
+        "models": [
+          {
+            "name": "OpenAI announcement for GPT-6 Cyber",
+            "height": 44
+          },
+          {
+            "name": "Anthropic announcement for Claude Fable 5.2",
+            "height": 44
+          },
+          {
+            "name": "Anthropic announcement for Claude Mythos 5.2",
+            "height": 44
+          },
+          {
+            "name": "OpenAI announcement for GPT-6.2 Astra",
+            "height": 44
+          },
+          {
+            "name": "OpenAI announcement for GPT-6.2 Sol",
+            "height": 44
+          }
+        ],
+        "heading_top": 82.296875,
+        "anchor_samples": [
+          82.296875,
+          82.296875,
+          82.296875,
+          82.296875,
+          82.296875,
+          82.296875
+        ],
+        "window": 1440,
+        "browserZoom": 1,
+        "contentsFocus": true
+      },
+      {
+        "cssWidth": 1920,
+        "contentWidth": 1920,
+        "column": 1216,
+        "digest": "November 2026",
+        "models": [
+          {
+            "name": "OpenAI announcement for GPT-6 Cyber",
+            "height": 44
+          },
+          {
+            "name": "Anthropic announcement for Claude Fable 5.2",
+            "height": 44
+          },
+          {
+            "name": "Anthropic announcement for Claude Mythos 5.2",
+            "height": 44
+          },
+          {
+            "name": "OpenAI announcement for GPT-6.2 Astra",
+            "height": 44
+          },
+          {
+            "name": "OpenAI announcement for GPT-6.2 Sol",
+            "height": 44
+          }
+        ],
+        "heading_top": 82.296875,
+        "anchor_samples": [
+          82.296875,
+          82.296875,
+          82.296875,
+          82.296875,
+          82.296875,
+          82.296875
+        ],
+        "window": 1920,
+        "browserZoom": 1,
+        "contentsFocus": true
+      },
+      {
+        "cssWidth": 2560,
+        "contentWidth": 2560,
+        "column": 1216,
+        "digest": "November 2026",
+        "models": [
+          {
+            "name": "OpenAI announcement for GPT-6 Cyber",
+            "height": 44
+          },
+          {
+            "name": "Anthropic announcement for Claude Fable 5.2",
+            "height": 44
+          },
+          {
+            "name": "Anthropic announcement for Claude Mythos 5.2",
+            "height": 44
+          },
+          {
+            "name": "OpenAI announcement for GPT-6.2 Astra",
+            "height": 44
+          },
+          {
+            "name": "OpenAI announcement for GPT-6.2 Sol",
+            "height": 44
+          }
+        ],
+        "heading_top": 82.296875,
+        "anchor_samples": [
+          82.296875,
+          82.296875,
+          82.296875,
+          82.296875,
+          82.296875,
+          82.296875
+        ],
+        "window": 2560,
+        "browserZoom": 1,
+        "contentsFocus": true
+      },
+      {
+        "cssWidth": 960,
+        "contentWidth": 960,
+        "column": 928,
+        "digest": "November 2026",
+        "models": [
+          {
+            "name": "OpenAI announcement for GPT-6 Cyber",
+            "height": 44
+          },
+          {
+            "name": "Anthropic announcement for Claude Fable 5.2",
+            "height": 44
+          },
+          {
+            "name": "Anthropic announcement for Claude Mythos 5.2",
+            "height": 44
+          },
+          {
+            "name": "OpenAI announcement for GPT-6.2 Astra",
+            "height": 44
+          },
+          {
+            "name": "OpenAI announcement for GPT-6.2 Sol",
+            "height": 44
+          }
+        ],
+        "heading_top": 82.75,
+        "anchor_samples": [
+          82.84375,
+          82.84375,
+          82.546875,
+          82.75,
+          82.75,
+          82.75
+        ],
+        "window": 1920,
+        "browserZoom": 2,
+        "contentsFocus": true
+      },
+      {
+        "cssWidth": 640,
+        "contentWidth": 640,
+        "column": 608,
+        "digest": "November 2026",
+        "models": [
+          {
+            "name": "OpenAI announcement for GPT-6 Cyber",
+            "height": 44
+          },
+          {
+            "name": "Anthropic announcement for Claude Fable 5.2",
+            "height": 44
+          },
+          {
+            "name": "Anthropic announcement for Claude Mythos 5.2",
+            "height": 44
+          },
+          {
+            "name": "OpenAI announcement for GPT-6.2 Astra",
+            "height": 44
+          },
+          {
+            "name": "OpenAI announcement for GPT-6.2 Sol",
+            "height": 44
+          }
+        ],
+        "heading_top": 82.90625,
+        "anchor_samples": [
+          82.90625,
+          82.90625,
+          82.90625,
+          82.90625,
+          82.90625,
+          82.90625
+        ],
+        "window": 1280,
+        "browserZoom": 2,
+        "contentsFocus": true
+      }
+    ],
+    "video": [
+      {
+        "width": 375,
+        "height": 812,
+        "activation": "pointer",
+        "requestsBefore": 0,
+        "otherExternalHosts": [
+          "static.cloudflareinsights.com"
+        ],
+        "requestsAfter": 37,
+        "activatedURL": "https://www.youtube.com/embed/Qt2BdoXe4QI?autoplay=1",
+        "stableSize": [
+          327,
+          183.9375
+        ],
+        "videoTimeAdvanced": true,
+        "media": {
+          "time": 0.570937,
+          "paused": false,
+          "state": 4
+        },
+        "playerMessage": ""
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "activation": "keyboard",
+        "requestsBefore": 0,
+        "otherExternalHosts": [
+          "static.cloudflareinsights.com"
+        ],
+        "requestsAfter": 36,
+        "activatedURL": "https://www.youtube.com/embed/Qt2BdoXe4QI?autoplay=1",
+        "stableSize": [
+          736,
+          414
+        ],
+        "videoTimeAdvanced": true,
+        "media": {
+          "time": 0.903661,
+          "paused": false,
+          "state": 4
+        },
+        "playerMessage": ""
+      }
+    ],
+    "noScriptWatchURL": "https://www.youtube.com/watch?v=Qt2BdoXe4QI"
+  },
+  "passed": true,
+  "digest_landings": [
+    {
+      "width": 375,
+      "height": 812,
+      "arrival": "shared",
+      "heading_top": 83.109375
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "arrival": "contents",
+      "heading_top": 83.109375
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "arrival": "shared",
+      "heading_top": 82.296875
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "arrival": "contents",
+      "heading_top": 82.296875
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "arrival": "shared",
+      "heading_top": 82.296875
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "arrival": "contents",
+      "heading_top": 82.296875
+    }
+  ],
+  "live_font_runs": {
+    "count": 35,
+    "maximum_opening_cls": 0.0382672451709578,
+    "font_delay_ms": 650,
+    "max_by_width_and_mode": {
+      "375": {
+        "cold": 0.03827,
+        "delayed": 0.03827,
+        "blocked": 0
+      },
+      "768": {
+        "cold": 0.00115,
+        "delayed": 0.00103,
+        "blocked": 0
+      },
+      "900": {
+        "cold": 0.00126,
+        "delayed": 0.00126,
+        "blocked": 0
+      },
+      "1920": {
+        "cold": 0.0033,
+        "delayed": 0.00331,
+        "blocked": 0
+      },
+      "2560": {
+        "cold": 0.00301,
+        "delayed": 0.00186,
+        "blocked": 0
+      }
+    }
+  }
+}

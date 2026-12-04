@@ -118,5 +118,173 @@
     ],
     "matching_full_size_promotions": 4,
     "matching_300px_thumbnails": 4
+  },
+  "zoom_rechecks": {
+    "native_zoom_2_at_1280": [
+      {
+        "run": 0,
+        "cssWidth": 640,
+        "delayed_ms_per_font": 0,
+        "load": 82.91,
+        "ready": 82.91,
+        "settled": 82.91,
+        "fromContents": 82.91
+      },
+      {
+        "run": 1,
+        "cssWidth": 640,
+        "delayed_ms_per_font": 150,
+        "load": 82.91,
+        "ready": 82.91,
+        "settled": 82.91,
+        "fromContents": 82.91
+      },
+      {
+        "run": 2,
+        "cssWidth": 640,
+        "delayed_ms_per_font": 650,
+        "load": 82.91,
+        "ready": 82.91,
+        "settled": 82.91,
+        "fromContents": 82.91
+      },
+      {
+        "run": 3,
+        "cssWidth": 640,
+        "delayed_ms_per_font": 0,
+        "load": 82.91,
+        "ready": 82.91,
+        "settled": 82.91,
+        "fromContents": 82.91
+      },
+      {
+        "run": 4,
+        "cssWidth": 640,
+        "delayed_ms_per_font": 150,
+        "load": 82.91,
+        "ready": 82.91,
+        "settled": 82.91,
+        "fromContents": 82.91
+      },
+      {
+        "run": 5,
+        "cssWidth": 640,
+        "delayed_ms_per_font": 650,
+        "load": 82.91,
+        "ready": 82.91,
+        "settled": 82.91,
+        "fromContents": 82.91
+      },
+      {
+        "run": 6,
+        "cssWidth": 640,
+        "delayed_ms_per_font": 0,
+        "load": 82.91,
+        "ready": 82.91,
+        "settled": 82.91,
+        "fromContents": 82.91
+      },
+      {
+        "run": 7,
+        "cssWidth": 640,
+        "delayed_ms_per_font": 150,
+        "load": 82.91,
+        "ready": 82.91,
+        "settled": 82.91,
+        "fromContents": 82.91
+      },
+      {
+        "run": 8,
+        "cssWidth": 640,
+        "delayed_ms_per_font": 650,
+        "load": 82.91,
+        "ready": 82.91,
+        "settled": 82.91,
+        "fromContents": 82.91
+      }
+    ],
+    "settled_window_transitions": [
+      {
+        "window": 1920,
+        "browserZoom": 1,
+        "heading_top": 82.296875
+      },
+      {
+        "window": 2560,
+        "browserZoom": 1,
+        "heading_top": 82.296875
+      },
+      {
+        "window": 1920,
+        "browserZoom": 2,
+        "heading_top": 82.75
+      },
+      {
+        "window": 1280,
+        "browserZoom": 2,
+        "heading_top": 82.90625
+      },
+      {
+        "window": 1920,
+        "browserZoom": 1,
+        "heading_top": 82.296875
+      },
+      {
+        "window": 2560,
+        "browserZoom": 1,
+        "heading_top": 82.296875
+      },
+      {
+        "window": 1920,
+        "browserZoom": 2,
+        "heading_top": 82.75
+      },
+      {
+        "window": 1280,
+        "browserZoom": 2,
+        "heading_top": 82.90625
+      },
+      {
+        "window": 1920,
+        "browserZoom": 1,
+        "heading_top": 82.296875
+      },
+      {
+        "window": 2560,
+        "browserZoom": 1,
+        "heading_top": 82.296875
+      },
+      {
+        "window": 1920,
+        "browserZoom": 2,
+        "heading_top": 82.75
+      },
+      {
+        "window": 1280,
+        "browserZoom": 2,
+        "heading_top": 82.90625
+      },
+      {
+        "window": 1920,
+        "browserZoom": 1,
+        "heading_top": 82.296875
+      },
+      {
+        "window": 2560,
+        "browserZoom": 1,
+        "heading_top": 82.296875
+      },
+      {
+        "window": 1920,
+        "browserZoom": 2,
+        "heading_top": 82.75
+      },
+      {
+        "window": 1280,
+        "browserZoom": 2,
+        "heading_top": 82.90625
+      }
+    ],
+    "limitation": "A stress sequence that navigated while the browser window was still resizing occasionally left the heading below the fold. All nine direct entries at fixed 200% zoom, all sixteen transitions with the viewport settled before navigation, and the separate live checks passed."
   }
 }

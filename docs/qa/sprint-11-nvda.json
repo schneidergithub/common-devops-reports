@@ -1,0 +1,287 @@
+{
+  "screen_reader": "NVDA on a disposable Windows runner with Chrome",
+  "method": "Guidepup captured NVDA speech during next-item navigation from before each figure through its end. No human participants.",
+  "baseline_run": "https://github.com/schneidergithub/common-devops-reports/actions/runs/47240059085",
+  "candidate_run": "https://github.com/schneidergithub/common-devops-reports/actions/runs/47242837092",
+  "published_html_sha256": "0af7d93df3fa133e60770dab33a2ecf7d9aa679b09680a41276874d71731e7bc",
+  "baseline_and_hidden_list_control": [
+    {
+      "shape": "released",
+      "story": "story-5",
+      "title": "How the update channel exposed server credentials",
+      "phrases": [
+        "figure, How the update channel exposed server credentials",
+        "list, with 4 items, 1",
+        "Billing server compromised",
+        "The attacker gained access to the licensing infrastructure.",
+        "right arrow",
+        "2",
+        "Update key stolen",
+        "The key granted access to update storage.",
+        "right arrow",
+        "3",
+        "Malicious update published",
+        "Customer servers received the attacker’s package.",
+        "right arrow",
+        "4",
+        "Servers ran the update as root",
+        "The script collected server credentials.",
+        "out of list, caption, The stolen key turned a trusted update channel into the route to customer servers.",
+        "out of caption, list, with 3 items, bullet Billing server compromised right arrow Update key stolen.",
+        "bullet Update key stolen right arrow Malicious update published.",
+        "bullet Malicious update published right arrow Servers ran the update as root.",
+        "out of list, out of figure, c P Guard malicious-update impact, list, with 2 items, Customer servers that ran the malicious update"
+      ]
+    },
+    {
+      "shape": "released",
+      "story": "story-2",
+      "title": "How rerouting amplified the outage",
+      "phrases": [
+        "figure, How rerouting amplified the outage",
+        "list, with 3 items, 1",
+        "Less capacity, more traffic",
+        "Routine updates removed nearly 14 percent of gateway capacity. Redirected Teams traffic and peak demand",
+        "added load.",
+        "right arrow",
+        "2",
+        "Gateway failures",
+        "The extra load triggered a Windows defect on newer gateway hardware.",
+        "right arrow",
+        "3",
+        "Traffic reroutes",
+        "Requests moved to the remaining gateways.",
+        "out of list, Adds load, : Traffic reroutes right arrow Less capacity, more traffic.",
+        "caption, Microsoft’s load tests used older machines with fewer cores and different traffic conditions.",
+        "out of caption, list, with 3 items, bullet Less capacity, more traffic right arrow Gateway failures (Exposes the defect).",
+        "bullet Gateway failures right arrow Traffic reroutes (Moves requests).",
+        "bullet Traffic reroutes right arrow Less capacity, more traffic (Adds load).",
+        "out of list, out of figure, Microsoft 365 gateway impact, list, with 2 items, North American gateways unresponsive at peak"
+      ]
+    },
+    {
+      "shape": "released",
+      "story": "terminal-bench-science",
+      "title": "Reconstructing the published finding",
+      "phrases": [
+        "figure, Reconstructing the published finding",
+        "list, with 3 items, 1",
+        "Find the original studies",
+        "Retrieve the relevant papers.",
+        "right arrow",
+        "2",
+        "Apply the inclusion rules",
+        "Select the eligible comparisons.",
+        "right arrow",
+        "3",
+        "Calculate the group differences",
+        "Reconstruct the effect sizes.",
+        "out of list, caption, The workflow connects original research papers to a reproducible calculation.",
+        "out of caption, list, with 2 items, bullet Find the original studies right arrow Apply the inclusion rules.",
+        "bullet Apply the inclusion rules right arrow Calculate the group differences.",
+        "out of list, out of figure, Our December 3 snapshot captured 230 discussion comments and 41 automated job-analysis summaries."
+      ]
+    },
+    {
+      "shape": "description-only",
+      "story": "story-5",
+      "title": "How the update channel exposed server credentials",
+      "phrases": [
+        "figure, How the update channel exposed server credentials",
+        "list, with 4 items, 1",
+        "Billing server compromised",
+        "The attacker gained access to the licensing infrastructure.",
+        "right arrow",
+        "2",
+        "Update key stolen",
+        "The key granted access to update storage.",
+        "right arrow",
+        "3",
+        "Malicious update published",
+        "Customer servers received the attacker’s package.",
+        "right arrow",
+        "4",
+        "Servers ran the update as root",
+        "The script collected server credentials.",
+        "out of list, caption, The stolen key turned a trusted update channel into the route to customer servers.",
+        "out of caption, blank",
+        "out of figure, c P Guard malicious-update impact, list, with 2 items, Customer servers that ran the malicious update"
+      ]
+    },
+    {
+      "shape": "description-only",
+      "story": "story-2",
+      "title": "How rerouting amplified the outage",
+      "phrases": [
+        "figure, How rerouting amplified the outage",
+        "list, with 3 items, 1",
+        "Less capacity, more traffic",
+        "Routine updates removed nearly 14 percent of gateway capacity. Redirected Teams traffic and peak demand",
+        "added load.",
+        "right arrow",
+        "2",
+        "Gateway failures",
+        "The extra load triggered a Windows defect on newer gateway hardware.",
+        "right arrow",
+        "3",
+        "Traffic reroutes",
+        "Requests moved to the remaining gateways.",
+        "out of list, Adds load, : Traffic reroutes right arrow Less capacity, more traffic.",
+        "caption, Microsoft’s load tests used older machines with fewer cores and different traffic conditions.",
+        "out of caption, blank",
+        "out of figure, Microsoft 365 gateway impact, list, with 2 items, North American gateways unresponsive at peak"
+      ]
+    },
+    {
+      "shape": "description-only",
+      "story": "terminal-bench-science",
+      "title": "Reconstructing the published finding",
+      "phrases": [
+        "figure, Reconstructing the published finding",
+        "list, with 3 items, 1",
+        "Find the original studies",
+        "Retrieve the relevant papers.",
+        "right arrow",
+        "2",
+        "Apply the inclusion rules",
+        "Select the eligible comparisons.",
+        "right arrow",
+        "3",
+        "Calculate the group differences",
+        "Reconstruct the effect sizes.",
+        "out of list, caption, The workflow connects original research papers to a reproducible calculation.",
+        "out of caption, blank",
+        "out of figure, Our December 3 snapshot captured 230 discussion comments and 41 automated job-analysis summaries."
+      ]
+    }
+  ],
+  "final_issue_and_rehearsal": [
+    {
+      "id": "story-5-workflow",
+      "title": "How the update channel exposed server credentials",
+      "nodes": [
+        "Billing server compromised",
+        "Update key stolen",
+        "Malicious update published",
+        "Servers ran the update as root"
+      ],
+      "labels": [],
+      "phrases": [
+        "figure, How the update channel exposed server credentials",
+        "list, with 4 items, 1",
+        "Billing server compromised",
+        "The attacker gained access to the licensing infrastructure.",
+        "right arrow",
+        "2",
+        "Update key stolen",
+        "The key granted access to update storage.",
+        "right arrow",
+        "3",
+        "Malicious update published",
+        "Customer servers received the attacker’s package.",
+        "right arrow",
+        "4",
+        "Servers ran the update as root",
+        "The script collected server credentials.",
+        "out of list, caption, The stolen key turned a trusted update channel into the route to customer servers.",
+        "out of caption, out of figure, button, End workflow reading"
+      ]
+    },
+    {
+      "id": "story-2-workflow",
+      "title": "How rerouting amplified the outage",
+      "nodes": [
+        "Less capacity, more traffic",
+        "Gateway failures",
+        "Traffic reroutes"
+      ],
+      "labels": [],
+      "phrases": [
+        "figure, How rerouting amplified the outage",
+        "list, with 3 items, 1",
+        "Less capacity, more traffic",
+        "Routine updates removed nearly 14 percent of gateway capacity. Redirected Teams traffic and peak demand",
+        "added load.",
+        "right arrow",
+        "2",
+        "Gateway failures",
+        "The extra load triggered a Windows defect on newer gateway hardware.",
+        "right arrow",
+        "3",
+        "Traffic reroutes",
+        "Requests moved to the remaining gateways.",
+        "out of list, Adds load, : Traffic reroutes right arrow Less capacity, more traffic.",
+        "caption, Microsoft’s load tests used older machines with fewer cores and different traffic conditions.",
+        "out of caption, list, with 2 items, bullet Less capacity, more traffic right arrow Gateway failures (Exposes the defect).",
+        "bullet Gateway failures right arrow Traffic reroutes (Moves requests).",
+        "out of list, out of figure, button, End workflow reading"
+      ]
+    },
+    {
+      "id": "terminal-bench-science-workflow",
+      "title": "Reconstructing the published finding",
+      "nodes": [
+        "Find the original studies",
+        "Apply the inclusion rules",
+        "Calculate the group differences"
+      ],
+      "labels": [],
+      "phrases": [
+        "figure, Reconstructing the published finding",
+        "list, with 3 items, 1",
+        "Find the original studies",
+        "Retrieve the relevant papers.",
+        "right arrow",
+        "2",
+        "Apply the inclusion rules",
+        "Select the eligible comparisons.",
+        "right arrow",
+        "3",
+        "Calculate the group differences",
+        "Reconstruct the effect sizes.",
+        "out of list, caption, The workflow connects original research papers to a reproducible calculation.",
+        "out of caption, out of figure, button, End workflow reading"
+      ]
+    },
+    {
+      "id": "sample-lab-workflow",
+      "title": "Sample release-evidence validation",
+      "nodes": [
+        "Read the record",
+        "Both fields present?",
+        "Accept the evidence",
+        "Correct the record",
+        "Add to the approved set"
+      ],
+      "labels": [
+        "Yes",
+        "No"
+      ],
+      "phrases": [
+        "figure, Sample release-evidence validation",
+        "list, with 5 items, Read the record",
+        "Inspect its release evidence.",
+        "down arrow",
+        "Both fields present?",
+        "Configuration identity and completed recovery check.",
+        "YES",
+        "Accept the evidence",
+        "Record the validation result.",
+        "down arrow",
+        "NO",
+        "Correct the record",
+        "Supply the missing evidence.",
+        "Add to the approved set",
+        "Retain the record and its review history.",
+        "out of list, Correct and recheck, : Correct the record right arrow Both fields present .",
+        "caption, same page, link, Sample-content method",
+        "out of caption, list, with 5 items, bullet Read the record right arrow Both fields present .",
+        "bullet Both fields present? right arrow Accept the evidence (Yes).",
+        "bullet Both fields present? right arrow Correct the record (No).",
+        "bullet Accept the evidence right arrow Add to the approved set.",
+        "bullet Correct the record right arrow Both fields present? (Correct and recheck).",
+        "out of list, out of figure, button, End workflow reading"
+      ]
+    }
+  ]
+}
