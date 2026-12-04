@@ -103,6 +103,8 @@ def server():
 
 def source_files(source, page, data):
     files = {source, page, PRINT_CSS, SHARE_TEMPLATE, ROOT / "assets/newsletter.css", ROOT / "templates/issue.html", ROOT / "scripts/build_issue.py", Path(__file__).resolve()}
+    if any(story.get("diagram") for story in data["stories"]):
+        files.add(ROOT / "assets/icons/workflow-arrow.svg")
     if any(story.get("video") for story in data["stories"]):
         files.add(ROOT / "assets/newsletter-video.js")
     for story in data["stories"]:

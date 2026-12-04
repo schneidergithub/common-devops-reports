@@ -292,7 +292,9 @@ def model_and_timeline(page, base, output):
     expect(publication).to_have_attribute("datetime", "2026-11-20")
     expect(publication.locator(".timeline-clock")).to_have_count(0)
     loop = page.locator("#story-2 .workflow--feedback")
-    expect(loop.locator(".workflow-return-label")).to_contain_text("Adds load")
+    summary = loop.locator(".workflow-return-summary")
+    expect(summary).to_be_visible()
+    expect(summary).to_contain_text("Back to step 1. Rerouted requests added load to the remaining gateways.")
     relationships = loop.locator(".workflow-relationships").text_content()
     assert "Exposes the defect" in relationships and "Moves requests" in relationships, relationships
     assert "Adds load" not in relationships, relationships

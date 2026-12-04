@@ -1,13 +1,14 @@
 {
   "schema_version": 1,
   "issue": "2026-11",
-  "generated_at_utc": "2026-12-04T04:33:29.278135+00:00",
+  "generated_at_utc": "2026-12-04T05:22:51.363415+00:00",
   "browser_version": "158.0.8127.108",
   "source_sha256": {
-    "assets/newsletter-print.css": "78dfa6a379de03ac7888b707f8408ed994bca073d4d9668ae3ed7896749c2610",
+    "assets/icons/workflow-arrow.svg": "fce5da027254429fe8f60915e538e842c537643fdaa663af02f6026f1bce76d7",
+    "assets/newsletter-print.css": "87af8b091096105229d9c7b2f9688ca8ce206782ba1008e3dba6e136dcc396c6",
     "assets/newsletter-video.js": "0a2fd1cc40795ebc3df5651a57d9b2c69c59f5217f62cee807aff184fbe58f54",
-    "assets/newsletter.css": "4a3d278dd9e0992f252af4f78bbf6a973ebc6c93c2d988aa0be04a4858e26316",
-    "content/issues/2026-11.json": "22c756d7cf3dffd356f3a8bf6114528a8737d21d9809fc995236b2b393b7b953",
+    "assets/newsletter.css": "228b106e586565102b4829cf3c20649df3ffa392352ebe6f6b3c8925bf4cd0cb",
+    "content/issues/2026-11.json": "50270be2ab2d967f8bc5bd6a6f58e436c39b65a3621565cbf377f91facc22454",
     "reports/2026-11/assets/ending-north-american-gateway-interruption.webp": "1cee7f4019aa55a0b3b79b62975b640d39e62b5764209d36648ceaedfe96c4a3",
     "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks-screen.webp": "fa8bbafbc4199917ed580235ab55be89983a186a1401464acfe953918df3ec89",
     "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks.webp": "e48e0fdee78ccf1c0e16820f243d551a4bda579b8f0fdcf13956e51738a821a4",
@@ -23,9 +24,9 @@
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp": "a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp": "75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
-    "reports/2026-11/index.html": "1d39e8ea0a60da25fe76c6a72d4432f7bc841d771b960e2eaf09442127ee4e07",
-    "scripts/build_issue.py": "61d282c97cdacacc9fe4e2cc106f7546fb934cd0b2fbff407326b2fb5a37837e",
-    "scripts/export_issue.py": "c69fa97a94949b54aa60b21a70f2bc356222cfa61278c4cdd8dbca9e7cb51fc9",
+    "reports/2026-11/index.html": "0a32ceb27a312bff7addaf422229d857b86f4703519516240fd7e46825213387",
+    "scripts/build_issue.py": "99cdcd0fd8ad7ec29bf06a39dc197db1acc50c2ddf705809a8cd1b18d25c483c",
+    "scripts/export_issue.py": "84fd87118394d0d6bd32203c94fb8679e466aa717c450e79b8ce1906b7e59646",
     "templates/issue.html": "20719f80687579b038e919fe1eaeb28469ab7ed5223033e29001db5dc1ff6de9",
     "templates/share.html": "7a710884c40b7082b8f887bc7cb2d3c158cd73fa3d8a64c9c283c6573555976e"
   },
@@ -36,7 +37,7 @@
     "local_preview_links": 0,
     "blank_text_pages": []
   },
-  "source_revision": "Sprint 15 from e4ca70a. Exact source hashes recorded.",
+  "source_revision": "Sprint 16 arrow candidate from 5aa5b58. Exact source hashes recorded.",
   "artifacts": {
     "reports/2026-11/common-devops-november-2026-current.pdf": {
       "bytes": 2913213,
@@ -132,11 +133,11 @@
   "visual_review": {
     "status": "accepted",
     "reviewer": "AI-assisted frontend, UI and UX review",
-    "reviewed_at_utc": "2026-12-04T04:35:16.984778+00:00",
+    "reviewed_at_utc": "2026-12-04T05:23:27.278438+00:00",
     "notes": [
-      "At normal zoom on phones, the spacing between sections is 16 CSS pixels. All three dates and return links align on wide desktop. The longest date wraps cleanly on phones.",
-      "All four PDF pages match the prior release pixel-for-pixel at 144 dpi, including 14 bookmarks and 16 link rectangles.",
-      "All eight regenerated promotional PNGs match their previous bytes. Inspected the four 300 × 158 thumbnails."
+      "All four candidate PDF pages matched the approved Sprint 15 PDF at 144 dpi. Page text and link destinations and rectangles also matched. Retained the approved published PDF.",
+      "All eight regenerated promotional PNGs matched the published files byte for byte.",
+      "Checked screen connectors on narrow, wide and forced-color layouts."
     ]
   },
   "print_images": [
