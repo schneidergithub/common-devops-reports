@@ -160,7 +160,8 @@
           {
             "from": "reroute",
             "to": "load",
-            "label": "Adds load"
+            "label": "Adds load",
+            "description": "Rerouted requests added load to the remaining gateways."
           }
         ]
       },

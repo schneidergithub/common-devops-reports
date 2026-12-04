@@ -102,6 +102,50 @@ VISUAL_CONTRACT = r"""({data, media}) => {
   const poster = document.querySelector('.story-film .film-play img.film-poster');
   check(poster?.getAttribute('src') === 'assets/terminal-bench-discussion-poster.jpg',
         'The research video must retain its locally hosted original thumbnail');
+  if (media === 'screen') {
+    const wide = matchMedia('(width > 56.25rem)').matches;
+    const connectors = [...document.querySelectorAll('.workflow-connector')];
+    check(connectors.length === 7, 'November workflows must retain all seven forward connections');
+    for (const connector of connectors) {
+      const rail = connector.getBoundingClientRect();
+      const target = connector.parentElement.nextElementSibling;
+      const stop = target.getBoundingClientRect();
+      const radius = parseFloat(getComputedStyle(target, '::before').width) / 2;
+      const gap = wide ? stop.left - rail.right : stop.top - rail.bottom;
+      const offset = wide ? stop.top + radius - rail.top - rail.height/2
+                          : stop.left + radius - rail.left - rail.width/2;
+      check(visible(connector) && gap >= 2 && gap <= 6 && Math.abs(offset) < 1,
+            'Workflow connector must point at the next numbered stop');
+    }
+    const loop = document.querySelector('.workflow-loop');
+    check(visible(loop) === wide, 'Feedback loop must follow the horizontal layout');
+    if (wide && loop) {
+      const stops = loop.parentElement.querySelectorAll('.workflow-node');
+      const center = stop => stop.getBoundingClientRect().left + parseFloat(getComputedStyle(stop, '::before').width)/2;
+      const route = loop.getBoundingClientRect();
+      check(Math.abs(route.left - center(stops[0])) < 1 &&
+            Math.abs(route.right - center(stops[stops.length - 1])) < 1,
+            'November feedback path must return from step three to step one');
+    }
+    check(visible(document.querySelector('.workflow-return-summary')), 'Missing feedback explanation');
+    if (matchMedia('(min-width:64rem)').matches) {
+      const events = [...document.querySelectorAll('.timeline-figure--incident .timeline-event')];
+      for (const [i, event] of events.entries()) {
+        const rail = getComputedStyle(event, '::after');
+        const next = events[i+1];
+        if (next) {
+          const end = event.getBoundingClientRect().left + parseFloat(rail.left) + parseFloat(rail.width);
+          const marker = getComputedStyle(next, '::before');
+          const markerLeft = next.getBoundingClientRect().left + parseFloat(marker.left);
+          check(end >= markerLeft && end <= markerLeft + parseFloat(marker.width),
+                'Incident timeline rail must reach the next milestone');
+        } else {
+          check(rail.content === 'none' && parseFloat(getComputedStyle(event).borderTopWidth) === 0,
+                'Incident timeline must end at the closure checkmark');
+        }
+      }
+    }
+  }
   const palettes=[
     ['security','rgb(132, 53, 44)','rgb(247, 238, 235)'],
     ['reliability','rgb(38, 91, 85)','rgb(234, 242, 238)'],
@@ -144,6 +188,8 @@ VISUAL_CONTRACT = r"""({data, media}) => {
     const stacked=media==='screen' && matchMedia('(max-width:480px)').matches;
     check(copyRect&&artRect&&(stacked ? artRect.top>=copyRect.bottom-1 : artRect.left>=copyRect.right-1),
           `${key} closing artwork placement changed`);
+    if(stacked)check(copyRect && artRect && Math.abs(artRect.left-copyRect.left)<1,
+                     `${key} stacked art must share the finding’s left edge`);
     const card=ending?.querySelector('.ending-panel')?.getBoundingClientRect();
     const sources=ending?.querySelector('.story-links')?.getBoundingClientRect();
     if(media==='screen' && matchMedia('(min-width:90rem)').matches){

@@ -208,7 +208,7 @@ def video_activation(page, base, output):
     for width, activation in [(375, "pointer"), (1920, "keyboard")]:
         page.set_viewport_size({"width": width, "height": 900})
         load_page(page, f"{base}/{ISSUE}")
-        button = page.get_by_role("button", name=re.compile("^Play video:"))
+        button = page.get_by_role("button", name=re.compile("^Play discussion: .+"))
         button.scroll_into_view_if_needed()
         expect(page.locator(".story-film iframe")).to_have_count(0)
         assert not requests
@@ -292,7 +292,9 @@ def model_and_timeline(page, base, output):
     expect(publication).to_have_attribute("datetime", "2026-11-20")
     expect(publication.locator(".timeline-clock")).to_have_count(0)
     loop = page.locator("#story-2 .workflow--feedback")
-    expect(loop.locator(".workflow-return-label")).to_contain_text("Adds load")
+    summary = loop.locator(".workflow-return-summary")
+    expect(summary).to_be_visible()
+    expect(summary).to_contain_text("Back to step 1. Rerouted requests added load to the remaining gateways.")
     relationships = loop.locator(".workflow-relationships").text_content()
     assert "Exposes the defect" in relationships and "Moves requests" in relationships, relationships
     assert "Adds load" not in relationships, relationships
