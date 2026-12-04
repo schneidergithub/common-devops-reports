@@ -1,0 +1,362 @@
+{
+  "release": "42f15f7993f77f36bdd138b134d950547fc83e69",
+  "verified_at_utc": "2026-12-04T04:38:32.290603+00:00",
+  "passed": true,
+  "public_files_sha256": {
+    "index.html": "369ba08986dce9b6a50729b019814a50bbc665e46526202c7ac08c38509eeee5",
+    "reports/index.html": "90c89779ae00261ebf2d6e764a960cd64982397e8bdaae5b602ceb9c2ac3a537",
+    "reports/2026-11/index.html": "1d39e8ea0a60da25fe76c6a72d4432f7bc841d771b960e2eaf09442127ee4e07",
+    "assets/newsletter.css": "4a3d278dd9e0992f252af4f78bbf6a973ebc6c93c2d988aa0be04a4858e26316",
+    "assets/newsletter-print.css": "78dfa6a379de03ac7888b707f8408ed994bca073d4d9668ae3ed7896749c2610",
+    "assets/newsletter-video.js": "0a2fd1cc40795ebc3df5651a57d9b2c69c59f5217f62cee807aff184fbe58f54",
+    "assets/archive-index.css": "c3a13aed127892dbf6bfb2e798b863ea791d1c4d98ada0a621e0ba799597f0d6",
+    "reports/2026-11/common-devops-november-2026-current.pdf": "74e8374184535bbcd1953d232eed01202a3945a11769b53281eb9e756a825433",
+    "reports/2026-11/assets/november-share-v3.png": "0f1bacf322b17d2bd26b33b738dc71a4da5b770cc5e51122f7efa0ec7bfb9acd",
+    "reports/2026-11/assets/november-share-thumbnail.png": "d3e0bc470012864d6fa5d72d68a1aa88c0233ec786a2c1d98683f85e41cc95c9",
+    "reports/2026-11/assets/november-share-outage.png": "f85f9c4c4c2fc3e1a2db57fe42ad1d15ad6081b0a220acb2ea9225a50fc15092",
+    "reports/2026-11/assets/november-share-outage-thumbnail.png": "83d19aab5ef50bdabcb885f396e7107d938e0dcca1473df97769279b0c73f5fd",
+    "reports/2026-11/assets/november-share-research.png": "dd6d8cd3219d21b41054a5292148e27f9573737b2aab356fc604c9657b344894",
+    "reports/2026-11/assets/november-share-research-thumbnail.png": "cdca7806123f91306599437d2eaa39a5bad6a88d6d4d9491a6a8b332a99eba7a",
+    "reports/2026-11/assets/november-share-models.png": "9b1b3b421833a95b9693afc5a18ef85d171cfbfd6ffefba3cec1deeffb79b10c",
+    "reports/2026-11/assets/november-share-models-thumbnail.png": "d4619d09660cdb7bdcebcc731a83ff688bbc91d9a4d47b07873bfa210943ef72",
+    "reports/2026-11/assets/ending-north-american-gateway-interruption.webp": "1cee7f4019aa55a0b3b79b62975b640d39e62b5764209d36648ceaedfe96c4a3",
+    "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks-screen.webp": "fa8bbafbc4199917ed580235ab55be89983a186a1401464acfe953918df3ec89",
+    "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks.webp": "e48e0fdee78ccf1c0e16820f243d551a4bda579b8f0fdcf13956e51738a821a4",
+    "reports/2026-11/assets/ending-update-reaching-customer-servers.webp": "d61ad2fb9c1951fbea1542ce6fc7105f9d54d6db8d5b281058d545abff23f6fe",
+    "reports/2026-11/assets/fake-update-cover.jpg": "1fc8d6e07dd9d5ff1a9e26395709671ee960ea82995ab02a89229960cebd4122",
+    "reports/2026-11/assets/fake-update-phone.jpg": "ad3b3ddac27e4b9331d69f867f106b311c9349e6dc12ff18e7301fce36f42500",
+    "reports/2026-11/assets/outage-global-color-icons-1200.webp": "4c09144201b635097b87832d04af9eb768aa49404918558a8f1d12c3ac752578",
+    "reports/2026-11/assets/outage-global-color-icons-640.webp": "a04c091038d514c587e7ae32a41eb4af353cf5ab3bc843ee6363afa80e96847b",
+    "reports/2026-11/assets/outage-global-color-icons-960.webp": "c2f4e0fb887a6dc3760a4ff09f2b4c539af717ad435e554f14899b78a23f7299",
+    "reports/2026-11/assets/outage-global-color-icons.jpg": "5eaca9a62da4ae85702b8aa961d61268d6959b4ce90cef5944862443633f59be",
+    "reports/2026-11/assets/terminal-bench-discussion-poster.jpg": "97bc9974c8ccf16e8ee5cfbaa0c69959f79a5a0bf65cdfcd283f91527e101142",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-1536.webp": "d6480f6f3cb62d96dd7587c51b94e297877d04091a03f580e70de03c7c0e3f62",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp": "a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp": "75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d",
+    "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
+    "reports/2026-11/assets/ending-pull-request-open-to-merge.webp": "957f255dec6c8f3dc753fffbd80d18e116fdc389b282b50f95e687f8d86dea52"
+  },
+  "pdf": {
+    "pages": 4,
+    "link_rectangles": 16,
+    "bookmarks": 14
+  },
+  "layout_measurements": [
+    {
+      "viewport": 320,
+      "overflow": 0,
+      "stories": [
+        {
+          "id": "story-5",
+          "heading": 205,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 40,
+          "textGap": 80
+        },
+        {
+          "id": "story-2",
+          "heading": 196,
+          "sameLine": false,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 40,
+          "textGap": 80
+        },
+        {
+          "id": "terminal-bench-science",
+          "heading": 196,
+          "sameLine": false,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 40,
+          "textGap": 86
+        }
+      ],
+      "window": 320,
+      "zoom": 1
+    },
+    {
+      "viewport": 375,
+      "overflow": 0,
+      "stories": [
+        {
+          "id": "story-5",
+          "heading": 205,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 40,
+          "textGap": 80
+        },
+        {
+          "id": "story-2",
+          "heading": 175,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 40,
+          "textGap": 80
+        },
+        {
+          "id": "terminal-bench-science",
+          "heading": 165,
+          "sameLine": false,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 40,
+          "textGap": 86
+        }
+      ],
+      "window": 375,
+      "zoom": 1
+    },
+    {
+      "viewport": 390,
+      "overflow": 0,
+      "stories": [
+        {
+          "id": "story-5",
+          "heading": 175,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 40,
+          "textGap": 80
+        },
+        {
+          "id": "story-2",
+          "heading": 175,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 40,
+          "textGap": 80
+        },
+        {
+          "id": "terminal-bench-science",
+          "heading": 165,
+          "sameLine": false,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 40,
+          "textGap": 86
+        }
+      ],
+      "window": 390,
+      "zoom": 1
+    },
+    {
+      "viewport": 560,
+      "overflow": 0,
+      "stories": [
+        {
+          "id": "story-5",
+          "heading": 144,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 40,
+          "textGap": 80
+        },
+        {
+          "id": "story-2",
+          "heading": 144,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 40,
+          "textGap": 80
+        },
+        {
+          "id": "terminal-bench-science",
+          "heading": 113,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 40,
+          "textGap": 86
+        }
+      ],
+      "window": 560,
+      "zoom": 1
+    },
+    {
+      "viewport": 561,
+      "overflow": 0,
+      "stories": [
+        {
+          "id": "story-5",
+          "heading": 144,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 56,
+          "textGap": 96
+        },
+        {
+          "id": "story-2",
+          "heading": 144,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 56,
+          "textGap": 96
+        },
+        {
+          "id": "terminal-bench-science",
+          "heading": 113,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 56,
+          "textGap": 102
+        }
+      ],
+      "window": 561,
+      "zoom": 1
+    },
+    {
+      "viewport": 1920,
+      "overflow": 0,
+      "stories": [
+        {
+          "id": "story-5",
+          "heading": 172,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 56,
+          "textGap": 132
+        },
+        {
+          "id": "story-2",
+          "heading": 127,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 56,
+          "textGap": 132
+        },
+        {
+          "id": "terminal-bench-science",
+          "heading": 127,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 56,
+          "textGap": 138
+        }
+      ],
+      "window": 1920,
+      "zoom": 1
+    },
+    {
+      "viewport": 2560,
+      "overflow": 0,
+      "stories": [
+        {
+          "id": "story-5",
+          "heading": 172,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 56,
+          "textGap": 132
+        },
+        {
+          "id": "story-2",
+          "heading": 127,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 56,
+          "textGap": 132
+        },
+        {
+          "id": "terminal-bench-science",
+          "heading": 127,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 56,
+          "textGap": 138
+        }
+      ],
+      "window": 2560,
+      "zoom": 1
+    },
+    {
+      "viewport": 3440,
+      "overflow": 0,
+      "stories": [
+        {
+          "id": "story-5",
+          "heading": 172,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 56,
+          "textGap": 132
+        },
+        {
+          "id": "story-2",
+          "heading": 127,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 56,
+          "textGap": 132
+        },
+        {
+          "id": "terminal-bench-science",
+          "heading": 127,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 56,
+          "textGap": 138
+        }
+      ],
+      "window": 3440,
+      "zoom": 1
+    },
+    {
+      "viewport": 640,
+      "overflow": 0,
+      "stories": [
+        {
+          "id": "story-5",
+          "heading": 144,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 56,
+          "textGap": 97
+        },
+        {
+          "id": "story-2",
+          "heading": 144,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 56,
+          "textGap": 97
+        },
+        {
+          "id": "terminal-bench-science",
+          "heading": 113,
+          "sameLine": true,
+          "linkHeight": 44,
+          "contained": true,
+          "ruleGap": 56,
+          "textGap": 102
+        }
+      ],
+      "window": 1280,
+      "zoom": 2
+    }
+  ],
+  "keyboard_return_to_contents_checked_for_all_three_stories": true
+}
