@@ -55,9 +55,7 @@
   .comparison-table tr { break-inside: avoid; }
   .comparison-figure figcaption { break-before: avoid; }
   .workflow--sequence .workflow-steps, .workflow--feedback .workflow-steps { grid-template-columns: repeat(var(--workflow-count), minmax(0, 1fr)); gap: 3mm 6mm; }
-  .workflow--sequence .workflow-node:not(:last-child)::after, .workflow--feedback .workflow-node:not(:last-child)::after { content: "→" / ""; position: absolute; color: var(--story-accent); inset: -.2mm -4.5mm auto auto; font-size: 11pt; }
-  .workflow-return { display: block; height: 7mm; }
-  .workflow-return-label { margin-top: 2mm; font-size: 9pt; }
+  .workflow-return-label, .workflow-return-summary { margin-top: 2mm; font-size: 9pt; }
   .workflow--decision .workflow-steps { gap: 4mm 6mm; }
   .workflow--decision .workflow-branch-label { margin-bottom: 1.5mm; font-size: 8.5pt; }
   .workflow--decision [data-step="input"]::after, .workflow--decision [data-step="pass"]::after { bottom: -4mm; font-size: 11pt; }

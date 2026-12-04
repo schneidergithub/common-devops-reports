@@ -1,14 +1,13 @@
 {
   "schema_version": 1,
   "issue": "2026-11",
-  "generated_at_utc": "2026-12-04T05:49:43.394214+00:00",
+  "generated_at_utc": "2026-12-04T06:06:57.092166+00:00",
   "browser_version": "158.0.8127.108",
   "source_sha256": {
-    "assets/icons/workflow-arrow.svg": "fce5da027254429fe8f60915e538e842c537643fdaa663af02f6026f1bce76d7",
-    "assets/newsletter-print.css": "87af8b091096105229d9c7b2f9688ca8ce206782ba1008e3dba6e136dcc396c6",
+    "assets/newsletter-print.css": "7350730bab64998a50b6b128fb71ea12ef91603eb7177ebda39b78ac5ea92096",
     "assets/newsletter-video.js": "0a2fd1cc40795ebc3df5651a57d9b2c69c59f5217f62cee807aff184fbe58f54",
-    "assets/newsletter.css": "3ee341a99f9dc42e284922c936c3cf797795c8efbf71b38718df2b392eb86b6e",
-    "content/issues/2026-11.json": "55851ce56887bbda036dc0687f4b73e05f8be5d440a13a3db3adb441fce3e411",
+    "assets/newsletter.css": "dc9ed95dace903fec118ffde3cc9b1fa559520c7c8dc7e6cf6aa51767aebaf5b",
+    "content/issues/2026-11.json": "56b677ea5a96683037f2efd7b3d6cac17d7541c41d577f4de525d30891a4526f",
     "reports/2026-11/assets/ending-north-american-gateway-interruption.webp": "1cee7f4019aa55a0b3b79b62975b640d39e62b5764209d36648ceaedfe96c4a3",
     "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks-screen.webp": "fa8bbafbc4199917ed580235ab55be89983a186a1401464acfe953918df3ec89",
     "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks.webp": "e48e0fdee78ccf1c0e16820f243d551a4bda579b8f0fdcf13956e51738a821a4",
@@ -24,9 +23,9 @@
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp": "a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp": "75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
-    "reports/2026-11/index.html": "423a973858228e726d4185e8a87c6a2a203d191054da725b840c3000599b1581",
-    "scripts/build_issue.py": "7e044bec5a64c9145384b73b20be857ca11cd7d20dc9f194d59ce2be2aa0c578",
-    "scripts/export_issue.py": "84fd87118394d0d6bd32203c94fb8679e466aa717c450e79b8ce1906b7e59646",
+    "reports/2026-11/index.html": "badc46b7a1be1a9cb51046cfa4b7d72107b0b6b24ec9773f9eb277ce89d9ac2e",
+    "scripts/build_issue.py": "08dadee007d417423ee19e507b7c24458c8f1db11a2ca5f76a8e2ec8229ae1cf",
+    "scripts/export_issue.py": "c69fa97a94949b54aa60b21a70f2bc356222cfa61278c4cdd8dbca9e7cb51fc9",
     "templates/issue.html": "20719f80687579b038e919fe1eaeb28469ab7ed5223033e29001db5dc1ff6de9",
     "templates/share.html": "7a710884c40b7082b8f887bc7cb2d3c158cd73fa3d8a64c9c283c6573555976e"
   },
@@ -37,11 +36,11 @@
     "local_preview_links": 0,
     "blank_text_pages": []
   },
-  "source_revision": "Sprint 17 release from dc96cb2. Exact source hashes recorded.",
+  "source_revision": "Sprint 18 from 9d0758e. Exact source hashes recorded.",
   "artifacts": {
     "reports/2026-11/common-devops-november-2026-current.pdf": {
-      "bytes": 2915088,
-      "sha256": "cdffc5479654e327fff4b8513a98ddad4afd1663e9a99ee5f62d2e5d50457afc"
+      "bytes": 2902344,
+      "sha256": "fefe2b3d7d28819f26f11a5956dbfa1f16ed2053a7e8c0cefe34d33356d882fa"
     },
     "reports/2026-11/assets/november-share-v3.png": {
       "bytes": 371165,
@@ -133,11 +132,11 @@
   "visual_review": {
     "status": "accepted",
     "reviewer": "AI-assisted frontend, UI and UX review",
-    "reviewed_at_utc": "2026-12-04T05:50:35.095449+00:00",
+    "reviewed_at_utc": "2026-12-04T06:07:50.645791+00:00",
     "notes": [
-      "Inspected the three desktop workflows and the arrow-free numbered phone panels at normal zoom. Verified the browser accessibility tree in the Microsoft workflow.",
-      "All four PDF pages were rendered at 144 dpi. Only the revised return label on page two changed visually. All 14 bookmarks and 16 link destinations and rectangles matched Sprint 16.",
-      "All eight promotional PNGs matched the prior publication byte for byte."
+      "Inspected phone and wide desktop views of the numbered workflows, the illustrated endings with their sources below, and the Lab methods paragraph.",
+      "Rendered all four PDF pages at 144 dpi. The 16 link destinations and 13 remaining bookmarks match the prior PDF. The removed Lab diagram accounts for the retired bookmark.",
+      "All eight promotional PNGs matched the prior release byte for byte. Reviewed the four thumbnails at 300 × 158 pixels."
     ]
   },
   "print_images": [
