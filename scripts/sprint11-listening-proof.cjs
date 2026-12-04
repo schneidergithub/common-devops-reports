@@ -2,39 +2,49 @@ const { nvda } = require("@guidepup/guidepup");
 const { chromium } = require("playwright-core");
 const { pathToFileURL } = require("node:url");
 const path = require("node:path");
-const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+const fs = require("node:fs");
+const { execFileSync } = require("node:child_process");
+function normalized(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
 
 (async () => {
-  const browser = await chromium.launch({channel:"chrome",headless:false});
-  const page = await browser.newPage({ viewport:{width:1280,height:980} });
-  const url = pathToFileURL(path.resolve("reports/2026-11/index.html")).href;
+  const draft = "tmp/rehearsal/2026-12/index.html";
+  fs.mkdirSync(path.dirname(draft), { recursive: true });
+  execFileSync("python", ["scripts/build_issue.py", "templates/issue-starter.json", "--output", draft]);
+  const browser = await chromium.launch({channel:"chrome", headless:false});
+  const page = await browser.newPage();
   await nvda.start();
   try {
-    for (const shape of ["released", "description-only"]) {
-      await page.goto(url);
+    for (const [file, selector] of [["reports/2026-11/index.html", ".workflow"], [draft, ".workflow--decision"]]) {
+      await page.goto(pathToFileURL(path.resolve(file)).href);
       await page.bringToFront();
-      if (shape === "description-only") {
-        await page.locator(".workflow-relationships").evaluateAll(lists => lists.forEach(list => {list.hidden = true;}));
-      }
-      for (const story of ["story-5", "story-2", "terminal-bench-science"]) {
-        const figure = page.locator("#" + story + " .workflow");
-        const title = await figure.locator(".figure-title").textContent();
-        // Start at the end of the preceding content, then navigate the figure in document order.
-        await figure.evaluate(el => {
-          const start = document.createElement("button");
-          start.textContent="Start workflow reading";
-          el.before(start); start.focus();
+      for (const fig of await page.locator(selector).all()) {
+        const meta = await fig.evaluate(e => {
+          const marker = document.createElement("button");
+          marker.textContent = "Start workflow reading"; e.before(marker); marker.focus();
+          const stop = document.createElement("button");
+          stop.textContent = "End workflow reading"; e.after(stop);
+          return {id:e.id, title:e.querySelector(".figure-title").textContent,
+            nodes:Array.from(e.querySelectorAll(".workflow-node > strong"), x=>x.textContent),
+            labels:Array.from(e.querySelectorAll(".workflow-branch-label"), x=>x.textContent)};
         });
         await page.keyboard.press("Escape");
-        await wait(500);
-        const startLog = (await nvda.spokenPhraseLog()).length;
-        for (let i=0;i<44;i++) {
+        await page.waitForTimeout(500);
+        const at=(await nvda.spokenPhraseLog()).length;
+        let phrases=[];
+        for (let i=0;i<64;i++) {
           await nvda.next();
-          const lines = (await nvda.spokenPhraseLog()).slice(startLog);
-          if (i>8 && /Customer servers that ran|North American gateways|Our December 3 snapshot|The 124 trial entries/.test(lines.slice(-1).join(" "))) break;
+          phrases=(await nvda.spokenPhraseLog()).slice(at);
+          if (phrases.some(s=>s.includes("End workflow reading"))) break;
         }
-        console.log("READING",JSON.stringify({shape,story,title,phrases:(await nvda.spokenPhraseLog()).slice(startLog)}));
+        console.log("CANDIDATE",JSON.stringify({...meta,phrases}));
+        const all=normalized(phrases.join(" "));
+        if (!all.includes("end workflow reading") || [...meta.nodes,...meta.labels].some(s=>!all.includes(normalized(s)))) throw Error("Incomplete reading of "+meta.id);
+        if (meta.id==="story-2-workflow") {
+          for (const label of ["Exposes the defect", "Moves requests", "Adds load"]) {
+            if(all.split(normalized(label)).length!==2) throw Error("Expected one announcement for "+label);
+          }
+        } else if (meta.id!=="sample-lab-workflow" && /bullet/.test(all)) throw Error("Repeated step list "+meta.id);
       }
     }
   } finally { await nvda.stop(); await browser.close(); }
-})().catch(error=>{console.error(error);process.exit(1);});
+})().catch(e=>{console.error(e);process.exit(1);});
