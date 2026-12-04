@@ -6,7 +6,7 @@
   "source_sha256": {
     "assets/newsletter-print.css": "7350730bab64998a50b6b128fb71ea12ef91603eb7177ebda39b78ac5ea92096",
     "assets/newsletter-video.js": "0a2fd1cc40795ebc3df5651a57d9b2c69c59f5217f62cee807aff184fbe58f54",
-    "assets/newsletter.css": "b11818c2d22dbe038052c6b6c1a1c5f1244caaf533abbcf2edd6bccf047f2595",
+    "assets/newsletter.css": "362560ecfc7789f42bab55433753c584687098a38bb7ad2f7b31e7b41f136d9e",
     "content/issues/2026-11.json": "a8b9895f774cd97b50754c43a2197d3a3a6142e992f71aa57024ac140fded27a",
     "reports/2026-11/assets/ending-north-american-gateway-interruption.webp": "1cee7f4019aa55a0b3b79b62975b640d39e62b5764209d36648ceaedfe96c4a3",
     "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks-screen.webp": "fa8bbafbc4199917ed580235ab55be89983a186a1401464acfe953918df3ec89",
@@ -23,7 +23,7 @@
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp": "a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp": "75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
-    "reports/2026-11/index.html": "cc0d98b74f8e45ec840a45c048f181d40cc4cbe6429c3fb7b36bd59f7ee74346",
+    "reports/2026-11/index.html": "4e38a2ab141437b80f1c1233e3b398260cb091c1244810dc070e53921f40e370",
     "scripts/build_issue.py": "9b4152bf3934de5b93a40740d93f76ab464c441dab76f883f7fc448cbda26056",
     "scripts/export_issue.py": "c69fa97a94949b54aa60b21a70f2bc356222cfa61278c4cdd8dbca9e7cb51fc9",
     "templates/issue.html": "20719f80687579b038e919fe1eaeb28469ab7ed5223033e29001db5dc1ff6de9",
@@ -197,5 +197,13 @@
       "screen_asset": "reports/2026-11/assets/ending-pull-request-open-to-merge-green-checks-screen.webp",
       "revision": "Generated forest-green check glyphs on cream badge fields and composited only the five badges onto the decoded original. The print master is lossless. The web copy uses WebP quality 86."
     }
-  ]
+  ],
+  "web_source_update": {
+    "sprint": 20,
+    "note": "Only the screen layout changed. The artifacts and visual review above belong to the Sprint 19 export. Its source hashes for the two changed web files are retained here.",
+    "previous_source_sha256": {
+      "assets/newsletter.css": "b11818c2d22dbe038052c6b6c1a1c5f1244caaf533abbcf2edd6bccf047f2595",
+      "reports/2026-11/index.html": "cc0d98b74f8e45ec840a45c048f181d40cc4cbe6429c3fb7b36bd59f7ee74346"
+    }
+  }
 }

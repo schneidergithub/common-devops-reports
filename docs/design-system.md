@@ -9,7 +9,7 @@ The maintained issue format uses repository-authored JSON, one Python builder, o
 | Masthead | Common DevOps wordmark, dark ink background, pale blue accent, explicit month and year |
 | Cover | Condensed headline, a short deck, and existing editorial artwork; one column below 900 CSS pixels |
 | Body | Inter with Arial fallback, 18 px at the browser's default 16 px root size, line height 1.65 |
-| Reading width | Prose is limited to 70 characters; article and media columns may share a wider shell |
+| Reading width | Feature paragraphs, workflow boxes and illustrated endings share a 64rem maximum width. Introductions and captions use a shorter measure. |
 | Headings | One issue h1, story and section h2, brief-item h3; long words and source links can wrap |
 | Spacing | Shared rem-based rhythm; narrow screens retain at least 16 px inner content padding |
 | Boundaries | One restrained rule marks an article boundary; internal figures and statistics use space and type |
@@ -206,6 +206,6 @@ Keep the dark masthead, blue Common DevOps highlight, prominent month/year, Inte
 
 Place the contents beneath the lead deck and before the cover artwork in source order. Each story supplies a concise `nav_label`; fallback is its title. Keep stable story IDs, visible keyboard focus, a focusable contents target, and a return link in the story header, separate from the two final source links. The model module may supply `nav_label`; all records and full access statements remain unchanged.
 
-Use `--measure` for prose, `--editorial-width` for feature layouts/graphics, and `--digest-columns` for aligned desktop bulletin headings and rows. Mobile entries stack. The print timeline uses four chronological columns to keep the outage story, statistic and source links together.
+Use `--editorial-width` for feature paragraphs, workflows and illustrated endings. Use `--measure` for supporting copy and captions, and `--digest-columns` for aligned desktop bulletin headings and rows. On screens up to 36rem, the closing illustration fills the column below the finding. On wider screens it sits beside the finding and grows to 24rem. Mobile digest entries stack. The print timeline uses four chronological columns to keep the outage story, statistic and source links together.
 
 Visual guards run within `qa_site.py`: exact approved art identities, visible rendering, category colors, workflow tints, typography, model-field/source parity and keyboard anchor behavior. Screenshots and actual PDF inspection remain necessary; guards are not a pixel-perfect comparison or full accessibility certification.
