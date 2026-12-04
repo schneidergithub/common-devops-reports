@@ -118,12 +118,18 @@ class ComponentContracts(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "nonempty label"):
             workflow_parts(decision)
 
-    def test_legacy_steps_receive_a_complete_text_relationship(self):
+    def test_sequence_steps_expose_order_and_preserve_meaningful_edge_labels(self):
         data = issue()
         data["stories"][0]["diagram"] = {"title": "Legacy process", "steps": [{"label": "Read"}, {"label": "Publish"}]}
         result = render_issue(data)
         self.assertIn('class="process-figure workflow workflow--sequence"', result)
-        self.assertIn("Read → Publish.", result)
+        self.assertIn('<ol class="process-steps workflow-steps"', result)
+        self.assertLess(result.index("<strong>Read</strong>"), result.index("<strong>Publish</strong>"))
+        self.assertNotIn('class="workflow-relationships', result)
+        data["stories"][0]["diagram"]["connections"] = [
+            {"from": "step-1", "to": "step-2", "label": "On approval"}
+        ]
+        self.assertIn("Read → Publish (On approval).", render_issue(data))
 
     def test_comparison_headers_rows_and_final_links(self):
         data = issue()

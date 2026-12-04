@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "issue": "2026-11",
-  "generated_at_utc": "2026-12-04T00:51:33.474222+00:00",
+  "generated_at_utc": "2026-12-04T01:09:06.386525+00:00",
   "browser_version": "158.0.8127.108",
   "source_sha256": {
     "assets/newsletter-print.css": "359dfda4a479669e0bb08bc704dafcbdfde1ce887a4b6e1f88ee711839577cc0",
@@ -18,8 +18,8 @@
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-640.webp": "a36bd66047bed1db42117a70374f21b8f3b3970ab661d2f2235c1ba28d8b455f",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms-960.webp": "75491739fd57cdaa1b96187c210b890342762ef95bb1458ab0ba85a41c23fb2d",
     "reports/2026-11/assets/terminal-bench-science-book-of-criticisms.jpg": "fd4275b986bf650695c8fe4e212e5ad0bee47dfb28fad072cb2205b95e8195d0",
-    "reports/2026-11/index.html": "40ceb7af9a0e6b131e07f8d4cc0a46ec31f083a50f89bbaee4aee050a9f58b31",
-    "scripts/build_issue.py": "8020eec86f9d7e26d2ec778551f77fe8e690530948f69c80eeb59098856b956b",
+    "reports/2026-11/index.html": "0af7d93df3fa133e60770dab33a2ecf7d9aa679b09680a41276874d71731e7bc",
+    "scripts/build_issue.py": "4ab36f290fa8fad75ddb18e73906d68b483d48123b006ac8516031b4fe15f9d6",
     "scripts/export_issue.py": "ce97152474e0248d9d3147aa29f965ed3f0f9ed7f762daee58b9f2618f28e301",
     "templates/issue.html": "59205135f423dd929ea0fd4a587f49fe4f110a40eb017daabdcca36cfa0bbf2e",
     "templates/share.html": "7a710884c40b7082b8f887bc7cb2d3c158cd73fa3d8a64c9c283c6573555976e"
@@ -35,7 +35,7 @@
   "artifacts": {
     "reports/2026-11/common-devops-november-2026-current.pdf": {
       "bytes": 1288649,
-      "sha256": "36d6e5a019dbe6051775d6075da8c70d64c24b52e76dd5d07b1d41cbcc0ce417"
+      "sha256": "2343cdb678e10a6bf47f0db112f5b509724bd7609851f50aaef017d949659f28"
     },
     "reports/2026-11/assets/november-share-v3.png": {
       "bytes": 371165,
@@ -127,7 +127,7 @@
   "visual_review": {
     "status": "accepted",
     "reviewer": "AI-assisted visual and structural review",
-    "reviewed_at_utc": "2026-12-04T01:00:53.396727+00:00",
+    "reviewed_at_utc": "2026-12-04T01:09:41.844480+00:00",
     "notes": [
       "Reviewed all four rendered pages. Each page matches the Sprint 10 render pixel for pixel. All ten bookmark destinations and all 18 links are identical. Two previously joined words now have their source heading spacing.",
       "All four 1200×630 promotions and all four 300×158 thumbnails match the previous release pixel for pixel. The model thumbnail retains five full names, providers and dates.",

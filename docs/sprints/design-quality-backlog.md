@@ -39,7 +39,7 @@ The [full backlog](https://chatgpt.com/space/page_cc6d3fa24a808191af5489891a6b33
 | NQ28 | Stabilize the opening while the branded font loads | 11 | Design systems and frontend | Candidate verified |
 | NQ29 | Position shared digest links on tall screens | 11 | Interaction and UI | Candidate verified |
 | NQ30 | Restore word spacing in two PDF bookmarks | 11 | Presentation and design engineering | Candidate verified |
-| NQ31 | Check spoken workflow relationships | 11 | UX research and accessibility | Open · spoken-output evidence pending |
+| NQ31 | Check spoken workflow relationships | 11 | UX research and accessibility | Candidate · NVDA baseline confirmed |
 
 ## Sprint goals and planning estimates
 

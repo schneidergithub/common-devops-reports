@@ -154,7 +154,7 @@ def scan_stories(page, base, output):
                         "steps": figure.locator(".process-steps li").all_inner_texts(),
                         "caption": figure.locator("figcaption").inner_text(),
                         "sources": story.locator(".story-links a").evaluate_all("links => links.map(a => ({label:a.textContent,href:a.href}))"),
-                        "relationships": figure.locator(".workflow-relationships").text_content(),
+                        "relationships": figure.locator(".workflow-relationships li").all_text_contents(),
                         "figure_bounds": bounds,
                         "screenshot": snapshot(page, output, f"reader-figure-{index + 1}", figure)})
     width = page.evaluate("({viewport:innerWidth, document:document.documentElement.scrollWidth})")
@@ -293,7 +293,9 @@ def model_and_timeline(page, base, output):
     loop = page.locator("#story-2 .workflow--feedback")
     expect(loop.locator(".workflow-return-label")).to_contain_text("Adds load")
     relationships = loop.locator(".workflow-relationships").text_content()
-    assert "→" in relationships and "Adds load" in relationships, relationships
+    assert "Exposes the defect" in relationships and "Moves requests" in relationships, relationships
+    assert "Adds load" not in relationships, relationships
+    expect(page.locator(".workflow--sequence .workflow-relationships")).to_have_count(0)
     return {"model_entries": entries, "event_types": kinds,
             "duration": timeline.locator(".timeline-interval").inner_text(),
             "feedback_relationships": relationships,
